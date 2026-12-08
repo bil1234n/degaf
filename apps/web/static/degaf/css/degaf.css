@@ -749,8 +749,13 @@ img.avatar { object-fit: cover; }
 .seg-radio label:has(input[value="force"]:checked) span { background: #C92A2A; border-color: #C92A2A; }
 .update-preview { border: 1px solid var(--border, #E3E8EF); border-radius: 20px; padding: 22px 20px; text-align: center;
   background: #fff; box-shadow: 0 10px 30px rgba(15, 29, 64, .08); max-width: 320px; }
-.update-preview .up-icon { width: 54px; height: 54px; border-radius: 16px; margin: 0 auto 10px; display: flex; align-items: center;
-  justify-content: center; background: #FFF6E5; color: #B7791F; font-size: 26px; }
+.update-preview .up-icon { position: relative; width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 12px; display: flex;
+  align-items: center; justify-content: center; background: #F2F5FA; }
+.update-preview .up-icon img { width: 40px; height: 43px; object-fit: contain; }
+/* "Update required": a small red mark on the Degaf logo */
+.update-preview .up-badge { display: none; position: absolute; right: -4px; top: -4px; width: 22px; height: 22px; border-radius: 50%;
+  background: #E03131; color: #fff; font-size: 14px; align-items: center; justify-content: center; border: 2px solid #fff; }
+.update-preview[data-kind="force"] .up-badge { display: flex; }
 .update-preview .up-title { display: block; font-size: 17px; margin-bottom: 6px; }
 .update-preview .up-text, .update-preview .up-msg { font-size: 13px; color: var(--muted, #5B6B84); margin: 0 0 8px; }
 .update-preview .up-msg:empty { display: none; }

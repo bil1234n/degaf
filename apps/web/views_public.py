@@ -48,7 +48,7 @@ def api_not_found(request, *args, **kwargs):
     return JsonResponse({"detail": f"Unknown API address: {request.path}", "code": "not_found_url"}, status=404)
 
 
-LEGAL_UPDATED = "2 December 2026"
+LEGAL_UPDATED = "8 December 2026"
 
 
 def _legal(request, template, title, **extra):

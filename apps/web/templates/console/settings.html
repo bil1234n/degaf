@@ -1,4 +1,4 @@
-{% extends "console/base.html" %}{% load degaf i18n %}
+{% extends "console/base.html" %}{% load degaf i18n static %}
 {% block title %}{% translate "Settings" %}{% endblock %}
 {% block crumbs %}<strong>{% translate "Settings" %}</strong>{% endblock %}
 {% block content %}
@@ -89,7 +89,7 @@ CLOUDINARY_FOLDER=degaf</pre></div></div>{% endif %}
       <div>
         <label class="small muted" style="display:block;margin-bottom:6px">{% translate "Preview (Android)" %}</label>
         <div class="update-preview" id="update-preview">
-          <div class="up-icon"><ion-icon name="arrow-up-circle-outline"></ion-icon></div>
+          <div class="up-icon"><img src="{% static 'degaf/img/logo-mark.png' %}" alt="Degaf"><span class="up-badge"><ion-icon name="alert"></ion-icon></span></div>
           <strong class="up-title" data-force="{% translate 'Update required' %}" data-optional="{% translate 'New version available' %}"></strong>
           <p class="up-text" data-force="{% translate 'This version of Degaf is no longer supported. Update to keep using the app.' %}" data-optional="{% translate 'A new version of Degaf is ready with improvements and fixes.' %}"></p>
           <p class="up-msg"></p>
