@@ -1,0 +1,99 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Add user" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:users' %}">{% translate "All users" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% translate "Add user" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Add user" %}</h1><p>{% translate "Create an account for a customer, professional, agency owner or staff member." %}</p></div>
+</div>
+
+<form method="post" class="card" style="max-width:980px" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert" style="margin:20px 24px 0"><ion-icon name="alert-circle"></ion-icon>{{ form.non_field_errors.0 }}</div>{% endif %}
+
+  <div class="form-section">
+    <h3><ion-icon name="apps-outline"></ion-icon>{% translate "Account type" %}</h3>
+    <p>{% translate "This decides what the person can do on Degaf." %}</p>
+    <div class="role-picker">
+      {% for value, label in form.fields.role.choices %}
+      <label>
+        <input type="radio" name="role" value="{{ value }}" {% if form.role.value == value %}checked{% endif %} onchange="degafRole(this.value)">
+        <div class="ic"><ion-icon name="{% if value == 'customer' %}person-outline{% elif value == 'worker' %}construct-outline{% elif value == 'agency' %}business-outline{% else %}shield-half-outline{% endif %}"></ion-icon></div>
+        <strong>{{ label }}</strong>
+        <span>{% if value == 'customer' %}{% translate "Books and rates professionals in the app." %}{% elif value == 'worker' %}{% translate "Offers services and receives bookings." %}{% elif value == 'agency' %}{% translate "Manages a team of professionals." %}{% else %}{% translate "Can sign in to this console." %}{% endif %}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3><ion-icon name="person-outline"></ion-icon>{% translate "Personal information" %}</h3>
+    <p>{% translate "The phone number is used to sign in." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.first_name %}
+      {% include "console/partials/field.html" with f=form.last_name %}
+      {% include "console/partials/field.html" with f=form.phone %}
+      {% include "console/partials/field.html" with f=form.email %}
+      {% include "console/partials/field.html" with f=form.city %}
+      {% include "console/partials/field.html" with f=form.sub_city %}
+      {% include "console/partials/field.html" with f=form.language %}
+    </div>
+  </div>
+
+  <div class="form-section role-only" data-role="worker">
+    <h3><ion-icon name="construct-outline"></ion-icon>{% translate "Professional profile" %}</h3>
+    <p>{% translate "They can complete the rest of their profile in the app." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.category %}
+      {% include "console/partials/field.html" with f=form.qualification_level %}
+      {% include "console/partials/field.html" with f=form.headline full=True %}
+      {% include "console/partials/field.html" with f=form.years_of_experience %}
+      <div class="form-grid" style="gap:0 12px">
+        {% include "console/partials/field.html" with f=form.rate %}
+        {% include "console/partials/field.html" with f=form.price_unit %}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section role-only" data-role="agency">
+    <h3><ion-icon name="business-outline"></ion-icon>{% translate "Business details" %}</h3>
+    <p>{% translate "The agency is created with this person as the owner." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.agency_name full=True %}
+      {% include "console/partials/field.html" with f=form.agency_type %}
+      {% include "console/partials/field.html" with f=form.license_number %}
+    </div>
+  </div>
+
+  <div class="form-section role-only" data-role="worker agency">
+    <label class="check"><input type="checkbox" name="verify" {% if form.verify.value %}checked{% endif %}>
+      <div><strong>{{ form.verify.label }}</strong><span>{{ form.verify.help_text }}</span></div></label>
+  </div>
+
+  <div class="form-section">
+    <h3><ion-icon name="lock-closed-outline"></ion-icon>{% translate "Password" %}</h3>
+    <p>{% translate "At least 8 characters, not only numbers and not a common password." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.password1 %}
+      {% include "console/partials/field.html" with f=form.password2 %}
+    </div>
+    {% if form.is_superuser %}
+    <div class="role-only" data-role="admin">
+      <label class="check"><input type="checkbox" name="is_superuser" {% if form.is_superuser.value %}checked{% endif %}>
+        <div><strong>{{ form.is_superuser.label }}</strong><span>{{ form.is_superuser.help_text }}</span></div></label>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{% url 'console:users' %}">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary"><ion-icon name="person-add-outline"></ion-icon>{% translate "Create account" %}</button>
+  </div>
+</form>
+<script>
+function degafRole(role) {
+  document.querySelectorAll('.role-only').forEach(el => {
+    el.style.display = el.dataset.role.split(' ').includes(role) ? '' : 'none';
+  });
+}
+degafRole(document.querySelector('input[name=role]:checked')?.value || 'customer');
+</script>
+{% endblock %}

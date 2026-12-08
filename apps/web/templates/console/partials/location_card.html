@@ -1,0 +1,23 @@
+{% load i18n static %}{# include with obj=w pin=pin edit_url=... radius=w.service_radius_km #}
+<div class="card card-pad">
+  <div class="row-between" style="margin-bottom:12px">
+    <h3 style="font-size:15px">{% translate "Map location" %}</h3>
+    <a class="small link" href="{{ edit_url }}#location">{% translate "Change" %}</a>
+  </div>
+  {% if obj.latitude %}
+    <div class="map-preview" id="loc-preview"></div>
+    <div class="row-between mt-sm" style="gap:8px;flex-wrap:wrap">
+      <span class="loc-src loc-{{ obj.location_source }}">{{ obj.get_location_source_display }}</span>
+      <a class="small link" target="_blank" href="https://www.google.com/maps?q={{ obj.latitude }},{{ obj.longitude }}"><ion-icon name="open-outline"></ion-icon> Google Maps</a>
+    </div>
+    <p class="small subtle mt-sm mono">{{ obj.latitude|floatformat:5 }}, {{ obj.longitude|floatformat:5 }}{% if obj.location_updated_at %} · {% translate "updated" %} {{ obj.location_updated_at|timesince }}{% endif %}</p>
+    {{ pin|json_script:"loc-card-pin" }}
+    <link rel="stylesheet" href="{% static 'degaf/vendor/maplibre/maplibre-gl.css' %}">
+    <script src="{% static 'degaf/vendor/maplibre/maplibre-gl.js' %}"></script>
+    <script src="{% static 'degaf/js/maps.js' %}?v=6"></script>
+    <script>DegafMap.preview(document.getElementById('loc-preview'), Object.assign(JSON.parse(document.getElementById('loc-card-pin').textContent),
+      { lat: {{ obj.latitude }}, lng: {{ obj.longitude }}, radiusKm: {{ radius|default:0 }} }));</script>
+  {% else %}
+    <p class="small muted">{% translate "No location yet." %}</p>
+  {% endif %}
+</div>

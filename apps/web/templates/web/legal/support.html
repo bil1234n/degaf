@@ -1,0 +1,14 @@
+{% extends "web/legal/base.html" %}
+{% block legal %}
+<p>We're here to help customers, professionals and agencies.</p>
+<div class="legal-cards">
+  <a class="card card-pad" href="mailto:{{ support_email }}"><ion-icon name="mail-outline"></ion-icon><strong>Email</strong><span>{{ support_email }}</span></a>
+  {% if support_phone %}<a class="card card-pad" href="tel:{{ support_phone }}"><ion-icon name="call-outline"></ion-icon><strong>Phone</strong><span>{{ support_phone }}</span></a>{% endif %}
+</div>
+<h2>Common questions</h2>
+<h3>I forgot my PIN</h3><p>On the PIN screen tap <em>Forgot PIN?</em>. We send a 6-digit code by SMS to your phone; enter it and choose a new PIN.</p>
+<h3>My account is locked</h3><p>After 5 wrong PINs the account locks for 15 minutes. Wait, or reset your PIN with <em>Forgot PIN?</em>.</p>
+<h3>A job went wrong</h3><p>Open the booking and choose <em>Open dispute</em>. Our team calls both sides and records a decision.</p>
+<h3>How do I get the verified badge?</h3><p>Professionals: Profile → Education &amp; certificates, upload your ID and certificates. We review them usually within 2 working days.</p>
+<h3>Delete my account</h3><p>In the app: Profile → Delete account. Or <a href="/account/delete/">request it here</a>.</p>
+{% endblock %}

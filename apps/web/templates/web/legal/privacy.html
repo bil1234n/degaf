@@ -1,0 +1,52 @@
+{% extends "web/legal/base.html" %}
+{% block legal %}
+<p>This policy explains what information the Degaf mobile app and website ("Degaf", "we") collect, why we collect it, and the choices you have. Degaf connects customers with independent professionals (painters, mechanics, photographers, babysitters and others) and the agencies they work for.</p>
+
+<h2>1. Information we collect</h2>
+<ul>
+  <li><strong>Account details:</strong> your phone number, first and last name, chosen language and account type (customer, professional or agency). Your 6-digit PIN is stored only as a one-way encrypted hash.</li>
+  <li><strong>Profile details you add:</strong> profile photo, city and sub-city, address, and for professionals: services, skills, prices, experience, certificates, ID documents and portfolio photos.</li>
+  <li><strong>Bookings:</strong> the service requested, address and time, messages and status updates between customer and professional, ratings and reviews.</li>
+  <li><strong>Payments:</strong> amounts, payment status and references. Online payments are processed by <a href="https://chapa.co" target="_blank" rel="noopener">Chapa</a>. Degaf never receives or stores your card, telebirr or bank credentials.</li>
+  <li><strong>Device information:</strong> a push-notification token (if you allow notifications) and basic technical logs used to keep the service secure.</li>
+</ul>
+<p>You can browse professionals as a guest without giving us any personal information.</p>
+
+<h2>2. How we use information</h2>
+<ul>
+  <li>To create your account and let you sign in.</li>
+  <li>To show professional profiles, take bookings, and send booking updates and notifications.</li>
+  <li>To verify professionals and agencies, and to keep the platform safe from fraud and abuse.</li>
+  <li>To process payments and keep records required by law.</li>
+  <li>To provide support when you contact us.</li>
+</ul>
+<p>We do not sell your personal information and we do not use it for third-party advertising.</p>
+
+<h2>3. Who can see your information</h2>
+<ul>
+  <li><strong>Public:</strong> a professional's or agency's public profile (name, photo, services, prices, ratings, reviews and portfolio).</li>
+  <li><strong>The other side of a booking:</strong> when you book, the professional sees your name, phone number and the job address; you see theirs.</li>
+  <li><strong>Service providers</strong> that run Degaf for us: Chapa (payments), Cloudinary (photo and document storage), our hosting provider, and SMS providers used to send sign-in codes. They may only use the data to provide their service.</li>
+  <li><strong>Authorities</strong> when required by Ethiopian law.</li>
+</ul>
+
+<h2>4. Retention</h2>
+<p>We keep your information while your account is active. When you delete your account we erase your name, phone number, email, photos, documents and portfolio. Completed bookings, reviews and payment records are kept without your name for accounting and legal purposes.</p>
+
+<h2>5. Your choices and rights</h2>
+<ul>
+  <li>View and edit your profile at any time in the app (Profile → Edit profile).</li>
+  <li>Change your language or turn notifications off in the app or phone settings.</li>
+  <li><strong>Delete your account</strong> in the app: Profile → Delete account. You can also <a href="/account/delete/">request deletion on the web</a>.</li>
+  <li>Contact us to ask for a copy of your data or to correct it.</li>
+</ul>
+
+<h2>6. Security</h2>
+<p>Connections are encrypted (HTTPS). PINs are hashed, repeated wrong PINs lock the account temporarily, and staff access is limited to people who need it.</p>
+
+<h2>7. Children</h2>
+<p>Degaf accounts are for people aged 18 or older. Babysitting services are booked by adults; we do not knowingly collect information from children.</p>
+
+<h2>8. Changes and contact</h2>
+<p>We will post updates to this policy here and change the date above. Questions: <a href="mailto:{{ support_email }}">{{ support_email }}</a>.</p>
+{% endblock %}

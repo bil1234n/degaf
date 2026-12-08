@@ -1,0 +1,52 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Reviews" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Reviews" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Reviews" %}</h1><p>{% translate "Hide abusive or fake reviews. Ratings recalculate automatically." %}</p></div></div>
+<div class="grid-2" style="grid-template-columns:320px 1fr;align-items:start">
+  <div class="card card-pad">
+    <h3 style="font-size:15px;margin-bottom:16px">{% translate "Rating distribution" %}</h3>
+    {% for d in distribution %}
+    <a class="row" style="margin-bottom:12px" href="{% query rating=d.stars page=None %}">
+      <span style="width:34px" class="small"><strong>{{ d.stars }}</strong> <span class="stars">★</span></span>
+      <div class="meter gold grow"><span style="width:{{ d.pct }}%"></span></div>
+      <span class="small muted" style="width:34px;text-align:right">{{ d.n }}</span>
+    </a>
+    {% endfor %}
+    <p class="small subtle mt">{% translate "Total reviews" %}: {{ total_reviews }}</p>
+    <div class="field mt" style="margin-bottom:8px"><label>{% translate "Filter by stars" %}</label></div>
+    <div class="star-filter">
+      <a href="{% query rating=None page=None %}" class="{% if not rating %}on{% endif %}">{% translate "All" %}</a>
+      {% for s in star_options %}<a href="{% query rating=s page=None %}" class="{% if rating == s %}on{% endif %}">{{ s }} <span class="s">★</span></a>{% endfor %}
+    </div>
+    <div class="field mt" style="margin-bottom:8px"><label>{% translate "Visibility" %}</label></div>
+    <div class="star-filter">
+      <a href="{% query visibility=None page=None %}" class="{% if not visibility %}on{% endif %}">{% translate "All" %}</a>
+      <a href="{% query visibility='visible' page=None %}" class="{% if visibility == 'visible' %}on{% endif %}">{% translate "Visible" %}</a>
+      <a href="{% query visibility='hidden' page=None %}" class="{% if visibility == 'hidden' %}on{% endif %}">{% translate "Hidden only" %}</a>
+    </div>
+  </div>
+  <div class="card">
+    {% for r in page_obj %}
+    <div class="review-card {% if not r.is_visible %}hidden-review{% endif %}">
+      <div class="row-between">
+        <div class="row">
+          {% avatar r.reviewer "" r.reviewer.pk|tone %}
+          <div><strong>{{ r.reviewer.full_name }}</strong> <span class="subtle">→</span> <a class="link" href="{% url 'console:worker' r.worker.pk %}">{{ r.worker.user.full_name }}</a>
+            <div class="small subtle">{{ r.booking.category|cat }} · <a class="link" href="{% url 'console:booking' r.booking_id %}">{{ r.booking.reference }}</a> · {{ r.created_at|date:"d M Y" }}</div></div>
+        </div>
+        <div class="row">
+          <span class="stars">{{ r.rating|stars }}</span>
+          {% if not r.is_visible %}<span class="badge badge-muted">{% translate "Hidden" %}</span>{% endif %}
+          <form method="post" action="{% url 'console:review-toggle' r.pk %}">{% csrf_token %}
+            <button class="btn btn-sm {% if r.is_visible %}btn-outline{% else %}btn-success{% endif %}"><ion-icon name="{% if r.is_visible %}eye-off-outline{% else %}eye-outline{% endif %}"></ion-icon>{% if r.is_visible %}{% translate "Hide" %}{% else %}{% translate "Show" %}{% endif %}</button></form>
+        </div>
+      </div>
+      {% if r.comment %}<p class="mt-sm">{{ r.comment }}</p>{% endif %}
+      {% if r.worker_reply %}<p class="small muted mt-sm" style="padding:10px 12px;background:var(--bg);border-radius:10px"><strong>{% translate "Reply:" %}</strong> {{ r.worker_reply }}</p>{% endif %}
+    </div>
+    {% empty %}<div class="empty"><ion-icon name="star-outline"></ion-icon><h4>{% translate "No reviews match" %}</h4></div>{% endfor %}
+    {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

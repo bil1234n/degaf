@@ -1,0 +1,16 @@
+{% extends "web/base.html" %}{% load static i18n %}
+{% block title %}{{ title }} · Degaf{% endblock %}
+{% block body %}
+<div class="error-page">
+  <div>
+    <img src="{% static 'degaf/img/logo-mark.svg' %}" style="width:64px;margin:0 auto 18px" alt="Degaf">
+    <div class="code">{{ code }}</div>
+    <h2 style="font-size:26px;margin-top:8px">{{ title }}</h2>
+    <p class="muted" style="margin:8px 0 26px">{{ message }}</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn btn-primary" href="/"><ion-icon name="home-outline"></ion-icon>{% translate "Go to homepage" %}</a>
+      <a class="btn btn-outline" href="/console/">{% translate "Staff console" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

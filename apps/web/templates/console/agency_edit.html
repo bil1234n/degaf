@@ -1,0 +1,55 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Edit agency" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:agencies' %}">{% translate "Agencies" %}</a><ion-icon name="chevron-forward"></ion-icon><a href="{% url 'console:agency' a.pk %}">{{ a.name }}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% translate "Edit" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row" style="gap:16px">
+    {% if a.logo %}<img class="avatar avatar-lg" src="{{ a.logo.url }}" alt="" style="border-radius:14px">{% else %}<div class="avatar avatar-lg t{{ a.pk|tone }}" style="border-radius:14px">{{ a.name|initials }}</div>{% endif %}
+    <div><h1>{% translate "Edit agency" %}</h1><p>{{ a.name }} · {% translate "Owner" %}: {{ a.owner.full_name }}</p></div>
+  </div>
+  <div class="actions"><a class="btn btn-outline" href="{% url 'console:agency' a.pk %}"><ion-icon name="eye-outline"></ion-icon>{% translate "View agency" %}</a></div>
+</div>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:980px" novalidate>{% csrf_token %}
+  <div class="form-section">
+    <h3><ion-icon name="business-outline"></ion-icon>{% translate "Company profile" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/upload.html" with f=form.logo current=a.logo kind="image" round=True %}
+      {% include "console/partials/upload.html" with f=form.cover_image current=a.cover_image kind="image" %}
+      {% include "console/partials/field.html" with f=form.name %}
+      {% include "console/partials/field.html" with f=form.agency_type %}
+      {% include "console/partials/field.html" with f=form.description full=True %}
+      {% include "console/partials/field.html" with f=form.founded_year %}
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="call-outline"></ion-icon>{% translate "Contact & location" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.phone %}
+      {% include "console/partials/field.html" with f=form.email %}
+      {% include "console/partials/field.html" with f=form.website %}
+      {% include "console/partials/field.html" with f=form.city %}
+      {% include "console/partials/field.html" with f=form.sub_city %}
+      {% include "console/partials/field.html" with f=form.address %}
+    </div>
+  </div>
+  <div class="form-section" id="location">
+    <h3><ion-icon name="location-outline"></ion-icon>{% translate "Map location" %}</h3>
+    <p>{% translate "The office location shown on the NearBy map. Team members who chose “use agency location” move with it." %}</p>
+    {% include "console/partials/location_picker.html" with lat=form.latitude lng=form.longitude source=form.location_source %}
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Legal & verification" %}</h3><p>{% translate "Business license and tax details used to verify the company." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.license_number %}
+      {% include "console/partials/field.html" with f=form.tin_number %}
+      {% include "console/partials/upload.html" with f=form.license_document current=a.license_document kind="doc" full=True %}
+      {% include "console/partials/field.html" with f=form.verification_status %}
+    </div>
+    {% include "console/partials/toggle.html" with f=form.is_active %}
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{% url 'console:agency' a.pk %}">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save changes" %}</button>
+  </div>
+</form>
+{% endblock %}

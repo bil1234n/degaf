@@ -1,0 +1,37 @@
+{% extends "web/base.html" %}{% load static i18n degaf %}
+{% block title %}{% translate "Payment" %} · Degaf{% endblock %}
+{% block body %}
+<div class="error-page">
+  <div class="card" style="max-width:460px;width:100%;padding:36px;text-align:center">
+    <img src="{% static 'degaf/img/logo-mark.svg' %}" style="width:52px;margin:0 auto 18px" alt="Degaf">
+    {% if payment.status == 'success' %}
+      <div class="pay-icon ok"><ion-icon name="checkmark"></ion-icon></div>
+      <h2>{% translate "Payment successful" %}</h2>
+      <p class="muted mt-sm">{% translate "Thank you! Your payment has been received and confirmed." %}</p>
+    {% elif payment.status == 'pending' %}
+      <div class="pay-icon wait"><ion-icon name="time-outline"></ion-icon></div>
+      <h2>{% translate "Payment processing" %}</h2>
+      <p class="muted mt-sm">{% translate "We are waiting for confirmation from Chapa. This usually takes a few seconds." %}</p>
+    {% else %}
+      <div class="pay-icon bad"><ion-icon name="close"></ion-icon></div>
+      <h2>{% translate "Payment not completed" %}</h2>
+      <p class="muted mt-sm">{{ payment.failure_reason|default:_("The payment was cancelled or failed. You have not been charged.") }}</p>
+    {% endif %}
+    {% if error %}<p class="small" style="color:var(--danger);margin-top:10px">{{ error }}</p>{% endif %}
+    <dl class="dl mt" style="grid-template-columns:1fr auto;text-align:left;padding:16px;background:var(--bg);border-radius:12px">
+      <dt>{% translate "Amount" %}</dt><dd class="right"><strong>{{ payment.amount|money }}</strong></dd>
+      <dt>{% translate "For" %}</dt><dd class="right">{{ payment.description }}</dd>
+      <dt>{% translate "Reference" %}</dt><dd class="right mono">{{ payment.tx_ref }}</dd>
+      {% if payment.method %}<dt>{% translate "Method" %}</dt><dd class="right">{{ payment.method }}</dd>{% endif %}
+    </dl>
+    <div class="stack mt" style="gap:10px">
+      {% if from_app %}<a class="btn btn-primary btn-lg" href="{{ app_link }}"><ion-icon name="phone-portrait-outline"></ion-icon>{% translate "Return to the Degaf app" %}</a>{% endif %}
+      {% if payment.status == 'pending' %}<a class="btn btn-outline" href="">{% translate "Check again" %}</a>{% endif %}
+      <a class="btn btn-ghost" href="/">{% translate "Go to homepage" %}</a>
+    </div>
+    <p class="small subtle mt"><ion-icon name="lock-closed"></ion-icon> {% translate "Payments are processed securely by Chapa." %}</p>
+  </div>
+</div>
+{% if from_app and payment.status != 'pending' %}<script>setTimeout(function(){ window.location.href = "{{ app_link|escapejs }}"; }, 1500);</script>{% endif %}
+{% if payment.status == 'pending' %}<script>setTimeout(function(){ window.location.reload(); }, 4000);</script>{% endif %}
+{% endblock %}

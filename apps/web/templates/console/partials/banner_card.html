@@ -1,0 +1,9 @@
+{# A banner as it looks in the app. Expects b (Banner) #}
+<div class="app-banner theme-{{ b.theme }}"{% if b.image %} style="background-image:linear-gradient(90deg,rgba(10,20,48,.82),rgba(10,20,48,.15)),url('{{ b.image.url }}')"{% endif %}>
+  <div class="ab-text">
+    <strong>{{ b.title }}</strong>
+    {% if b.subtitle %}<span>{{ b.subtitle }}</span>{% endif %}
+    {% if b.cta_label %}<em>{{ b.cta_label }} <ion-icon name="arrow-forward"></ion-icon></em>{% endif %}
+  </div>
+  {% if not b.image %}<div class="ab-icon"><ion-icon name="{{ b.icon }}"></ion-icon></div>{% endif %}
+</div>

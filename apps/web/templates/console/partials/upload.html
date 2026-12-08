@@ -1,0 +1,22 @@
+{% load i18n degaf %}{# usage: include with f=form.field current=obj.file kind="image"|"doc" full=True round=True #}
+<div class="field{% if full %} full{% endif %}">
+  <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span style="color:var(--danger)">*</span>{% endif %}</label>
+  <label class="dropzone{% if round %} round{% endif %}" for="{{ f.id_for_label }}">
+    <div class="dz-preview" data-kind="{{ kind|default:'image' }}">
+      {% if current %}{% if current.name|is_image %}<img src="{{ current.url }}" alt="">{% else %}<ion-icon name="document-text-outline"></ion-icon>{% endif %}
+      {% else %}<ion-icon name="{% if kind == 'doc' %}document-attach-outline{% else %}image-outline{% endif %}"></ion-icon>{% endif %}
+    </div>
+    <div class="dz-text">
+      <strong>{% if current %}{% translate "Replace file" %}{% else %}{% translate "Click to upload" %}{% endif %}</strong>
+      <span class="dz-name">{% if current %}{{ current.name|filename }}{% else %}{% if kind == 'doc' %}{% translate "JPG, PNG or PDF · max 8 MB" %}{% else %}{% translate "JPG, PNG or WebP · max 8 MB" %}{% endif %}{% endif %}</span>
+    </div>
+    <input type="file" name="{{ f.html_name }}" id="{{ f.id_for_label }}" accept="{{ f.field.widget.attrs.accept|default:'image/*' }}" {% if f.field.required and not current %}required{% endif %}>
+  </label>
+  {% if current %}
+  <div class="row small" style="gap:14px;margin-top:2px">
+    <a class="link" href="{{ current.url }}" target="_blank"><ion-icon name="open-outline"></ion-icon> {% translate "View current file" %}</a>
+    {% if not f.field.required %}<label class="row" style="gap:6px;color:var(--danger);cursor:pointer"><input type="checkbox" name="{{ f.html_name }}-clear"> {% translate "Remove" %}</label>{% endif %}
+  </div>{% endif %}
+  {% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}
+  {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+</div>

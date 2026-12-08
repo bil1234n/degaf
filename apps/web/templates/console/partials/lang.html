@@ -1,0 +1,7 @@
+{% load i18n %}{% get_current_language as LANG %}
+<form method="post" action="{% url 'set-language' %}" class="lang-switch{% if dark %} dark{% endif %}" title="{% translate 'Language' %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <ion-icon name="language-outline"></ion-icon>
+  <button name="language" value="en" class="{% if LANG == 'en' %}on{% endif %}">EN</button>
+  <button name="language" value="am" class="{% if LANG == 'am' %}on{% endif %}">አማ</button>
+</form>

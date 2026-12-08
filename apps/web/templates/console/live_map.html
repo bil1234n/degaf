@@ -1,0 +1,53 @@
+{% extends "console/base.html" %}{% load static i18n %}
+{% block title %}{% translate "Live map" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Live map" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Live map" %}</h1><p>{{ n_workers }} {% translate "professionals" %} · {{ n_agencies }} {% translate "agencies" %} — {% translate "click a pin for details" %}</p></div>
+  <div class="actions row" style="gap:10px;flex-wrap:wrap">
+    <div class="seg" id="kind">
+      <button type="button" class="on" data-v="all">{% translate "All" %}</button>
+      <button type="button" data-v="worker">{% translate "Professionals" %}</button>
+      <button type="button" data-v="agency">{% translate "Agencies" %}</button>
+    </div>
+    <select class="input" id="cat" style="height:38px;width:auto">
+      <option value="">{% translate "All services" %}</option>
+      {% for c in categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}
+    </select>
+    <label class="row small" style="gap:6px"><input type="checkbox" id="verified"> {% translate "Verified only" %}</label>
+    <span class="badge badge-muted" id="count"></span>
+  </div>
+</div>
+<div class="live-map" id="live"></div>
+<p class="small subtle mt-sm">
+  <span class="loc-src loc-gps">{% translate "Current location" %}</span>
+  <span class="loc-src loc-map">{% translate "Pinned on map" %}</span>
+  <span class="loc-src loc-agency">{% translate "Agency location" %}</span>
+  <span class="loc-src loc-area">{% translate "Area default" %}</span>
+</p>
+{{ points|json_script:"points" }}
+<link rel="stylesheet" href="{% static 'degaf/vendor/maplibre/maplibre-gl.css' %}">
+<script src="{% static 'degaf/vendor/maplibre/maplibre-gl.js' %}"></script>
+<script src="{% static 'degaf/js/maps.js' %}?v=6"></script>
+<script>
+(function () {
+  var kind = 'all', handlers = [];
+  document.querySelectorAll('#kind button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      kind = b.dataset.v;
+      document.querySelectorAll('#kind button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      handlers.forEach(function (h) { h(); });
+    });
+  });
+  ['cat', 'verified'].forEach(function (id) { document.getElementById(id).addEventListener('change', function () { handlers.forEach(function (h) { h(); }); }); });
+  DegafMap.live(document.getElementById('live'), JSON.parse(document.getElementById('points').textContent), {
+    kind: function () { return kind; },
+    category: function () { return document.getElementById('cat').value; },
+    verified: function () { return document.getElementById('verified').checked; },
+    count: function (n) { document.getElementById('count').textContent = n + ' {% translate "on the map" %}'; },
+    onChange: function (h) { handlers.push(h); },
+    openLabel: "{% translate 'Open profile' %}"
+  });
+})();
+</script>
+{% endblock %}

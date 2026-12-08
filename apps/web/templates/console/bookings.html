@@ -1,0 +1,50 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Bookings" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Bookings" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Bookings" %}</h1><p>{% translate "Every job on the platform, from request to payment." %}</p></div></div>
+<div class="card">
+  <div class="tabs" data-live-region="tabs">
+    {% for value, label, n in tabs %}<a href="{% query status=value page=None %}" class="{% if status == value %}on{% endif %}">{{ label }} <span>{{ n }}</span></a>{% endfor %}
+  </div>
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">
+    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Reference, customer, professional, phone or address' %}" aria-label="{% translate 'Search bookings' %}"></div>
+    <select class="input" name="category">
+      <option value="">{% translate "All services" %}</option>
+      {% for c in categories %}<option value="{{ c.slug }}" {% if request.GET.category == c.slug %}selected{% endif %}>{{ c|cat }}</option>{% endfor %}
+    </select>
+    <select class="input" name="payment">
+      <option value="">{% translate "Any payment" %}</option>
+      <option value="paid" {% if request.GET.payment == 'paid' %}selected{% endif %}>{% translate "Paid" %}</option>
+      <option value="unpaid" {% if request.GET.payment == 'unpaid' %}selected{% endif %}>{% translate "Unpaid" %}</option>
+    </select>
+    <select class="input" name="money">
+      <option value="">{% translate "All money states" %}</option>
+      <option value="refund_due" {% if money == 'refund_due' %}selected{% endif %}>{% translate "Refund due" %} ({{ refunds_due }})</option>
+      <option value="payout_due" {% if money == 'payout_due' %}selected{% endif %}>{% translate "Payout due" %} ({{ payouts_due }})</option>
+    </select>
+  </form>
+  <div data-live-region="results">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Reference" %}</th><th>{% translate "Job" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Professional" %}</th><th>{% translate "Scheduled" %}</th><th>{% translate "Status" %}</th><th>{% translate "Booking fee" %}</th><th>{% translate "Rest" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+    <tbody>
+    {% for b in page_obj %}
+      <tr>
+        <td><a class="link mono" href="{% url 'console:booking' b.pk %}">{{ b.reference }}</a><div class="small subtle">{{ b.created_at|date:"d M, H:i" }}</div></td>
+        <td><strong>{{ b.title|truncatechars:30 }}</strong><div class="small subtle">{{ b.category|cat }}</div></td>
+        <td>{{ b.customer.full_name }}<div class="small subtle">{{ b.customer.phone }}</div></td>
+        <td><a class="link" href="{% url 'console:worker' b.worker.pk %}">{{ b.worker.user.full_name }}</a>{% if b.agency %}<div class="small subtle">{{ b.agency.name }}</div>{% endif %}</td>
+        <td class="nowrap">{{ b.scheduled_date|date:"d M Y" }}</td>
+        <td>{% status_badge b.status b.get_status_display %}</td>
+        <td class="nowrap">{% if b.fee_status == 'none' %}<span class="subtle">—</span>{% else %}{% status_badge b.fee_status b.get_fee_status_display %}<div class="small subtle">{{ b.commission_amount|money }}</div>{% endif %}</td>
+        <td>{% status_badge b.payment_status b.get_payment_status_display %}{% if b.payout_status == 'due' %}<div class="small" style="color:var(--warning)">{% translate "Payout due" %}</div>{% endif %}</td>
+        <td class="right nowrap"><strong>{{ b.amount_due|money }}</strong></td>
+      </tr>
+    {% empty %}<tr><td colspan="9"><div class="empty"><ion-icon name="calendar-outline"></ion-icon><h4>{% translate "No bookings match" %}</h4><p>{% translate "Try another filter." %}</p></div></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

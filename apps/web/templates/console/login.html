@@ -1,0 +1,55 @@
+{% load static i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Sign in" %} · Degaf {% translate "Console" %}</title>
+  <link rel="icon" href="{% static 'degaf/img/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'degaf/css/degaf.css' %}?v=7">
+  <script src="{% static 'degaf/js/icons.js' %}?v=3"></script>
+</head>
+<body>
+<div class="auth">
+  <section class="auth-art">
+    <img class="big-mark" src="{% static 'degaf/img/logo-mark-white.svg' %}" alt="">
+    <a href="/" class="row" style="gap:12px">
+      <img src="{% static 'degaf/img/logo-mark-white.svg' %}" style="width:44px" alt="Degaf">
+      <strong style="font-size:24px">Degaf</strong>
+    </a>
+    <div>
+      <h2>{% translate "Run the marketplace that" %} <em>{% translate "people trust." %}</em></h2>
+      <p>{% translate "Verify professionals, review credentials, follow every booking and keep ratings honest, all in one place." %}</p>
+      <div class="auth-points">
+        <div><ion-icon name="shield-checkmark"></ion-icon>{% translate "Credential & agency verification" %}</div>
+        <div><ion-icon name="pulse"></ion-icon>{% translate "Live bookings, revenue and disputes" %}</div>
+        <div><ion-icon name="star"></ion-icon>{% translate "Review moderation and rankings" %}</div>
+      </div>
+    </div>
+    <p class="small" style="color:#6E7CA3">© {% now "Y" %} Degaf</p>
+  </section>
+  <section class="auth-form">
+    <div class="auth-lang">{% include "console/partials/lang.html" %}</div>
+    <form class="box" method="post">{% csrf_token %}
+      <img src="{% static 'degaf/img/logo-mark.svg' %}" style="width:52px;margin-bottom:22px" alt="">
+      <h1>{% translate "Welcome back" %}</h1>
+      <p class="muted" style="margin:6px 0 28px">{% translate "Sign in to the Degaf staff console." %}</p>
+      {% if form.non_field_errors %}<div class="alert"><ion-icon name="alert-circle"></ion-icon>{{ form.non_field_errors.0 }}</div>{% endif %}
+      {% for m in messages %}<div class="alert" style="background:var(--success-bg);color:var(--success)"><ion-icon name="checkmark-circle"></ion-icon>{{ m }}</div>{% endfor %}
+      <div class="field">
+        <label for="id_identifier">{% translate "Phone or email" %}</label>
+        <div class="input-icon"><ion-icon name="call-outline"></ion-icon>
+          <input class="input" id="id_identifier" name="identifier" value="{{ form.identifier.value|default:'' }}" placeholder="+251 9XX XXX XXX" autocomplete="username" autofocus required></div>
+      </div>
+      <div class="field">
+        <label for="id_password">{% translate "Password" %}</label>
+        <div class="input-icon"><ion-icon name="lock-closed-outline"></ion-icon>
+          <input class="input" id="id_password" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" onclick="const i=document.getElementById('id_password');i.type=i.type==='password'?'text':'password';this.firstElementChild.setAttribute('name',i.type==='password'?'eye-outline':'eye-off-outline')"><ion-icon name="eye-outline"></ion-icon></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" style="width:100%;margin-top:6px">{% translate "Sign in" %}<ion-icon name="arrow-forward"></ion-icon></button>
+      <p class="small subtle" style="margin-top:20px;text-align:center">{% translate "Only staff accounts can access the console." %}<br>{% translate "Customers and professionals use the Degaf mobile app." %}</p>
+    </form>
+  </section>
+</div>
+</body>
+</html>

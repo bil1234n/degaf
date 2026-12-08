@@ -1,0 +1,16 @@
+{% extends "web/base.html" %}{% load static i18n %}
+{% block title %}{{ page_title }} · Degaf{% endblock %}
+{% block body %}
+<header class="legal-top">
+  <div class="legal-wrap row-between">
+    <a href="/" class="row" style="gap:10px"><img src="{% static 'degaf/img/logo-mark.svg' %}" style="width:34px" alt=""><strong style="font-size:18px;color:var(--navy)">Degaf</strong></a>
+    <nav class="row small" style="gap:18px"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
+  </div>
+</header>
+<main class="legal-wrap legal">
+  <h1>{{ page_title }}</h1>
+  <p class="muted">Last updated: {{ updated }}</p>
+  {% block legal %}{% endblock %}
+</main>
+<footer class="legal-wrap legal-foot small muted">© {% now "Y" %} Degaf · Addis Ababa, Ethiopia · <a href="mailto:{{ support_email }}">{{ support_email }}</a></footer>
+{% endblock %}

@@ -1,0 +1,4 @@
+<div class="field full"><label>{{ f.label }}</label>
+  <div class="chip-checks">{% for opt in f %}<label class="chip-check">{{ opt.tag }}<span>{{ opt.choice_label }}</span></label>{% endfor %}</div>
+  {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+</div>

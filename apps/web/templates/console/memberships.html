@@ -1,0 +1,54 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Memberships" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Memberships" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Memberships" %}</h1><p>{% translate "Paid plans for professionals and agencies." %}</p></div>
+  <div class="actions">
+    <div class="card" style="padding:10px 18px"><span class="small muted">{% translate "Active paid subscriptions value" %}</span><div style="font-size:20px;font-weight:800">{{ revenue|money }}</div></div>
+    <a class="btn btn-primary" href="{% url 'console:plan-new' %}"><ion-icon name="add"></ion-icon>{% translate "New plan" %}</a>
+  </div>
+</div>
+<div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">
+  {% for p in plans %}
+  <div class="card plan-card">
+    <div class="row-between"><strong>{{ p.name }}</strong><span class="badge {% if p.tier == 'free' %}badge-muted{% elif p.tier == 'platinum' %}badge-violet{% else %}badge-gold{% endif %} badge-plain">{% if p.audience == "agency" %}{% translate "Agency" %}{% else %}{% translate "Worker" %}{% endif %}</span></div>
+    <div class="price">{% if p.price_monthly %}{{ p.price_monthly|money }}<small> {% translate "/month" %}</small>{% else %}{% translate "Free" %}{% endif %}</div>
+    <div class="small muted">{{ p.commission_percent|floatformat:"-2" }}% {% translate "fee" %} · {% if p.max_active_bookings %}{{ p.max_active_bookings }} {% translate "active jobs" %}{% else %}{% translate "unlimited jobs" %}{% endif %}</div>
+    <div class="row-between small" style="padding-top:10px;border-top:1px solid var(--border-2)"><span class="muted">{% translate "Active members" %}</span><strong>{{ p.active }}</strong></div>
+    <a class="btn btn-ghost btn-sm" href="{% url 'console:plan-edit' p.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit plan" %}</a>
+  </div>
+  {% endfor %}
+</div>
+<div class="card mt">
+  <div class="tabs">
+    <a href="?" class="{% if not status %}on{% endif %}">{% translate "All" %}</a>
+    {% for v, l in status_choices %}<a href="?status={{ v }}" class="{% if status == v %}on{% endif %}">{{ l }}{% if v == 'pending_payment' and nav.pending_subs %} <span>{{ nav.pending_subs }}</span>{% endif %}</a>{% endfor %}
+  </div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Member" %}</th><th>{% translate "Plan" %}</th><th>{% translate "Cycle" %}</th><th>{% translate "Amount" %}</th><th>{% translate "Payment ref" %}</th><th>{% translate "Period" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for s in page_obj %}
+      <tr>
+        <td><div class="person">{% avatar s.user "" s.user.pk|tone %}<div><strong>{{ s.user.full_name }}</strong><span>{{ s.user.get_role_display }}</span></div></div></td>
+        <td><strong>{{ s.plan.name }}</strong></td>
+        <td>{{ s.get_billing_cycle_display }}</td>
+        <td>{{ s.amount|money }}<div class="small subtle">{{ s.payment_method|default:"" }}</div></td>
+        <td class="mono">{{ s.payment_reference }}</td>
+        <td class="nowrap small">{% if s.started_at %}{{ s.started_at|date:"d M Y" }} → {{ s.expires_at|date:"d M Y"|default:"no expiry" }}{% else %}<span class="subtle">—</span>{% endif %}</td>
+        <td>{% status_badge s.status s.get_status_display %}</td>
+        <td class="right nowrap">
+          {% if s.status == 'pending_payment' %}
+          <form class="inline-form" method="post" action="{% url 'console:subscription-action' s.pk 'activate' %}">{% csrf_token %}<button class="btn btn-success btn-sm">{% translate "Confirm payment" %}</button></form>
+          {% endif %}
+          {% if s.status == 'active' or s.status == 'pending_payment' %}
+          <form class="inline-form" method="post" action="{% url 'console:subscription-action' s.pk 'cancel' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% translate "Cancel" %}</button></form>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="8"><div class="empty"><ion-icon name="diamond-outline"></ion-icon><h4>{% translate "No subscriptions" %}</h4></div></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+</div>
+{% endblock %}

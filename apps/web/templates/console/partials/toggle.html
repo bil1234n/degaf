@@ -1,0 +1,2 @@
+<label class="check"><input type="checkbox" name="{{ f.html_name }}" {% if f.value %}checked{% endif %}>
+  <div><strong>{{ f.label }}</strong>{% if hint %}<span>{{ hint }}</span>{% elif f.help_text %}<span>{{ f.help_text }}</span>{% endif %}</div></label>

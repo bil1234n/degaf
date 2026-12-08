@@ -1,0 +1,85 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Commission" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Commission" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Commission & booking fee" %}</h1>
+    <p>{% translate "Customers send a free request. When the professional accepts, the customer pays the booking fee online to book them. The rest of the job price goes straight to the professional after the job, in cash or with Chapa." %}</p></div>
+</div>
+
+<div class="card card-pad" style="margin-bottom:20px">
+  <div class="flow-steps">
+    <div class="flow-step"><span class="flow-n">1</span><div><strong>{% translate "Request" %}</strong><span class="small muted">{% translate "Free. The professional sees the job, the area and the distance, not the exact place." %}</span></div></div>
+    <div class="flow-step"><span class="flow-n">2</span><div><strong>{% translate "Professional accepts" %}</strong><span class="small muted">{% translate "Their live location is shared with the customer." %}</span></div></div>
+    <div class="flow-step"><span class="flow-n">3</span><div><strong>{% translate "Customer pays the booking fee" %}</strong><span class="small muted">{% translate "Booked: phone numbers and the exact place are shared. Not refundable unless turned on below." %}</span></div></div>
+    <div class="flow-step"><span class="flow-n">4</span><div><strong>{% translate "Job done · rest paid" %}</strong><span class="small muted">{% translate "Cash to the professional, or Chapa split to their account." %}</span></div></div>
+  </div>
+</div>
+
+<div class="kpis" style="margin-bottom:20px">
+  <div class="kpi"><div class="label">{% translate "Fees collected this month" %}</div><div class="value">{{ stats.fees_month|money }}</div>
+    <div class="foot"><span>{% translate "All time" %}: <b>{{ stats.fees_total|money }}</b> · {{ stats.paid_bookings }} {% translate "bookings" %}</span></div></div>
+  <div class="kpi"><div class="label">{% translate "Refunds due" %}</div><div class="value">{{ stats.refunds_due }}</div>
+    <div class="foot"><span>{% translate "Refunded so far" %}: <b>{{ stats.refunded|money }}</b> · <a class="link" href="{% url 'console:bookings' %}?money=refund_due">{% translate "Open list" %}</a></span></div></div>
+  <div class="kpi"><div class="label">{% translate "Payouts due" %}</div><div class="value">{{ stats.payouts_due }}</div>
+    <div class="foot"><span>{% translate "Paid online, no payout account" %} · <a class="link" href="{% url 'console:bookings' %}?money=payout_due">{% translate "Open list" %}</a></span></div></div>
+  <div class="kpi"><div class="label">{% translate "Waiting for the fee" %}</div><div class="value">{{ stats.awaiting }}</div>
+    <div class="foot">{% blocktranslate with m=cfg.payment_window_minutes %}Closed if not paid {{ m }} minutes after acceptance{% endblocktranslate %}</div></div>
+</div>
+
+<div class="grid-2" style="align-items:start">
+  <form method="post" class="card card-pad">{% csrf_token %}
+    <h3 style="font-size:16px;margin-bottom:4px">{% translate "Booking fee" %}</h3>
+    <p class="small muted" style="margin-bottom:16px">{% translate "Charged on the estimated job price. The customer pays it after the professional accepts." %}</p>
+    <div class="form-grid">
+      {% for f in form %}{% if f.name in "booking_fee_percent min_booking_fee max_booking_fee payment_window_minutes" %}
+      <div class="field"><label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}
+        {% if f.help_text %}<span class="help">{{ f.help_text }}</span>{% endif %}{% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+      {% endif %}{% endfor %}
+    </div>
+    <h3 style="font-size:16px;margin:18px 0 10px">{% translate "Rules" %}</h3>
+    <div class="stack" style="gap:10px">
+      {% for f in form %}{% if f.name not in "booking_fee_percent min_booking_fee max_booking_fee payment_window_minutes" %}
+      <label class="row" style="gap:10px;align-items:flex-start">{{ f }}<span><strong style="font-size:14px">{{ f.label|capfirst }}</strong>{% if f.help_text %}<span class="small muted" style="display:block">{{ f.help_text }}</span>{% endif %}</span></label>
+      {% endif %}{% endfor %}
+    </div>
+    {% if not chapa_ready %}<div class="alert info mt"><ion-icon name="information-circle-outline"></ion-icon><div>{% translate "Chapa is not connected yet. On a DEBUG server the app uses a test checkout so you can try the whole flow; add the Chapa keys on Settings before going live." %}</div></div>{% endif %}
+    <div class="form-actions"><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save commission settings" %}</button></div>
+  </form>
+
+  <div class="stack" style="gap:20px">
+    <div class="card card-pad">
+      <h3 style="font-size:16px;margin-bottom:12px">{% translate "Example" %}</h3>
+      <div class="field"><label>{% translate "Job price (ETB)" %}</label><input class="input" id="ex-price" type="number" value="15000" min="0" step="100"></div>
+      <dl class="dl" style="grid-template-columns:1fr auto">
+        <dt>{% translate "Customer pays after acceptance" %}</dt><dd class="right"><strong id="ex-fee" style="color:var(--gold)"></strong></dd>
+        <dt>{% translate "Paid to the professional after the job" %}</dt><dd class="right"><strong id="ex-rest"></strong></dd>
+      </dl>
+      <p class="small subtle mt-sm">{% translate "Service overrides below change the rate for that service." %}</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Service overrides" %}</h3><a class="btn btn-ghost btn-sm" href="{% url 'console:categories' %}">{% translate "Edit services" %}</a></div>
+      {% for c in overrides %}
+      <a class="row-between" href="{% url 'console:category-edit' c.pk %}" style="padding:12px 20px;border-bottom:1px solid var(--border-2)"><span>{{ c|cat }}</span><strong>{{ c.booking_fee_percent|floatformat:"-2" }}%</strong></a>
+      {% empty %}<p class="muted" style="padding:16px 20px">{% translate "No overrides: every service uses the default rate. Set one on a service's edit page." %}</p>{% endfor %}
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var pct = document.getElementById('{{ form.booking_fee_percent.id_for_label }}'), lo = document.getElementById('{{ form.min_booking_fee.id_for_label }}'),
+      hi = document.getElementById('{{ form.max_booking_fee.id_for_label }}'), price = document.getElementById('ex-price');
+  function fmt(n) { return n.toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' ETB'; }
+  function calc() {
+    var p = parseFloat(price.value) || 0, r = parseFloat(pct.value) || 0, fee = r > 0 && p > 0 ? Math.round(p * r) / 100 : 0;
+    if (fee > 0 && lo.value) fee = Math.max(fee, parseFloat(lo.value) || 0);
+    if (fee > 0 && hi.value) fee = Math.min(fee, parseFloat(hi.value));
+    fee = Math.min(fee, p);
+    document.getElementById('ex-fee').textContent = fmt(fee);
+    document.getElementById('ex-rest').textContent = fmt(p - fee);
+  }
+  [pct, lo, hi, price].forEach(function (el) { el && el.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+{% endblock %}

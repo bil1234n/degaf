@@ -1,0 +1,48 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% if plan %}{% translate "Edit plan" %}{% else %}{% translate "New plan" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:memberships' %}">{% translate "Memberships" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% if plan %}{{ plan.name }}{% else %}{% translate "New plan" %}{% endif %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if plan %}{% translate "Edit plan" %}{% else %}{% translate "New membership plan" %}{% endif %}</h1>
+  <p>{% translate "Prices, commission and benefits. Changes apply to new subscriptions." %}</p></div></div>
+<form method="post" class="card" style="max-width:980px" novalidate>{% csrf_token %}
+  <div class="form-section">
+    <h3><ion-icon name="diamond-outline"></ion-icon>{% translate "Plan" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.name %}
+      {% include "console/partials/field.html" with f=form.slug %}
+      {% include "console/partials/field.html" with f=form.audience %}
+      {% include "console/partials/field.html" with f=form.tier %}
+      {% include "console/partials/field.html" with f=form.tagline full=True %}
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="cash-outline"></ion-icon>{% translate "Pricing" %}</h3><p>{% translate "Paid online through Chapa. Set both prices to 0 for a free plan." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.price_monthly %}
+      {% include "console/partials/field.html" with f=form.price_yearly %}
+      {% include "console/partials/field.html" with f=form.commission_percent %}
+      {% include "console/partials/field.html" with f=form.sort_order %}
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="options-outline"></ion-icon>{% translate "Limits & benefits" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.max_active_bookings %}
+      {% include "console/partials/field.html" with f=form.max_categories %}
+      {% include "console/partials/field.html" with f=form.max_workers %}
+      {% include "console/partials/field.html" with f=form.priority_boost %}
+      {% include "console/partials/field.html" with f=form.features full=True %}
+    </div>
+    <div class="grid-2" style="gap:12px">
+      {% include "console/partials/toggle.html" with f=form.featured_listing %}
+      {% include "console/partials/toggle.html" with f=form.verified_badge %}
+      {% include "console/partials/toggle.html" with f=form.analytics %}
+      {% include "console/partials/toggle.html" with f=form.is_active %}
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{% url 'console:memberships' %}">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save plan" %}</button>
+  </div>
+</form>
+{% endblock %}

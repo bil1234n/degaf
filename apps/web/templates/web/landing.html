@@ -1,0 +1,189 @@
+{% extends "web/base.html" %}{% load static degaf i18n %}
+{% block body %}
+<header class="site-nav">
+  <div class="container">
+    <a class="logo" href="/"><img src="{% static 'degaf/img/logo-horizontal.svg' %}" alt="Degaf"></a>
+    <nav>
+      <a href="#services">{% translate "Services" %}</a>
+      <a href="#how">{% translate "How it works" %}</a>
+      <a href="#pros">{% translate "Top professionals" %}</a>
+      <a href="#join">{% translate "For professionals" %}</a>
+    </nav>
+    <div class="cta">
+      {% include "console/partials/lang.html" %}
+      <a class="btn btn-ghost" href="{% url 'console:login' %}">{% translate "Staff login" %}</a>
+      <a class="btn btn-primary" href="#download"><ion-icon name="download-outline"></ion-icon>{% translate "Get the app" %}</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="eyebrow"><ion-icon name="shield-checkmark"></ion-icon>{% translate "Verified professionals in Addis Ababa" %}</span>
+      <h1>{% translate "The right hands for" %} <em>{% translate "every job." %}</em></h1>
+      <p class="lead">{% translate "Book trusted painters, mechanics, décor specialists, photographers, babysitters and more. Every professional is rated by real customers, and their success rate is shown up front." %}</p>
+      <div class="buttons" id="download">
+        <a class="store-btn" href="#"><ion-icon name="logo-google-playstore"></ion-icon><span><small>{% translate "Get it on" %}</small>{% translate "Google Play" %}</span></a>
+        <a class="store-btn dark" href="#"><ion-icon name="logo-apple"></ion-icon><span><small>{% translate "Download on the" %}</small>{% translate "App Store" %}</span></a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>{{ stats.workers }}+</strong>{% translate "professionals" %}</div>
+        <div><strong>{{ stats.jobs }}+</strong>{% translate "jobs completed" %}</div>
+        <div><strong>{% if stats.rating %}{{ stats.rating|floatformat:1 }}★{% else %}{% translate "New" %}{% endif %}</strong>{% translate "average rating" %}</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="glow"></div>
+      <img class="mark" src="{% static 'degaf/img/logo-mark-white.svg' %}" alt="">
+      <div class="float-card a"><div class="ic tone-green"><ion-icon name="checkmark-done"></ion-icon></div><div><strong>{% translate "Job completed" %}</strong><span class="muted">{% translate "Interior painting · 5★" %}</span></div></div>
+      <div class="float-card b"><div class="ic tone-gold"><ion-icon name="ribbon"></ion-icon></div><div><strong>{{ stats.verified }} {% translate "verified pros" %}</strong><span class="muted">{% translate "Degrees, COC & licenses checked" %}</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{% translate "Services" %}</span>
+      <h2>{% translate "Whatever you need, someone skilled is ready" %}</h2>
+      <p>{% translate "From fixing your car to decorating your wedding, find skilled professionals for every service." %}</p>
+    </div>
+    <div class="cat-grid">
+      {% for c in categories %}
+      <div class="cat">
+        <div class="ic" style="background:{{ c.color }}1A;color:{{ c.color }}"><ion-icon name="{{ c.icon }}"></ion-icon></div>
+        <div><strong>{{ c|cat }}</strong><span>{% if c.n %}{{ c.n }} {% translate "professionals" %}{% else %}{{ c.description|truncatechars:34 }}{% endif %}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{% translate "How it works" %}</span>
+      <h2>{% translate "Book with confidence in three steps" %}</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="ic"><ion-icon name="search"></ion-icon></div><h3>{% translate "Find" %}</h3>
+        <p>{% translate "Search by service and filter by verified status, education, rating, price, or agency vs. independent." %}</p></div>
+      <div class="step"><div class="ic"><ion-icon name="calendar"></ion-icon></div><h3>{% translate "Book" %}</h3>
+        <p>{% translate "Pick a date, describe the job and see the estimated price. The professional confirms, and then you can call them directly." %}</p></div>
+      <div class="step"><div class="ic"><ion-icon name="star"></ion-icon></div><h3>{% translate "Pay & rate" %}</h3>
+        <p>{% translate "Pay with cash, telebirr, CBE Birr or Chapa once the job is done, then rate it to help others choose." %}</p></div>
+    </div>
+  </div>
+</section>
+
+{% if top %}
+<section class="section" id="pros">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">{% translate "Top rated" %}</span>
+      <h2>{% translate "Professionals customers love" %}</h2>
+      <p>{% translate "Ranked by rating, reliability, experience and verification." %}</p>
+    </div>
+    <div class="pros">
+      {% for w in top %}
+      <div class="pro">
+        <div class="top">
+          <div class="avatar t{{ w.pk|tone }}">{{ w.user.full_name|initials }}</div>
+          <div class="grow">
+            <h4>{{ w.user.full_name }}{% if w.is_verified %}<ion-icon name="checkmark-circle"></ion-icon>{% endif %}</h4>
+            <span class="muted small">{{ w.primary_category|cat }} · {{ w.years_of_experience }} {% translate "yrs experience" %}</span>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">{{ w.get_qualification_level_display|truncatechars:26 }}</span>
+          {% if w.agency %}<span class="tag">{{ w.agency.name|truncatechars:22 }}</span>{% else %}<span class="tag">{% translate "Independent" %}</span>{% endif %}
+        </div>
+        <div class="stats">
+          <div><strong>★ {{ w.average_rating }}</strong><span>{{ w.total_reviews }} {% translate "reviews" %}</span></div>
+          <div><strong>{{ w.completed_jobs }}</strong><span>{% translate "jobs done" %}</span></div>
+          <div><strong>{{ w.success_rate|floatformat:0 }}%</strong><span>{% translate "success" %}</span></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section alt" id="join">
+  <div class="container">
+    <div class="features">
+      <div>
+        <div class="section-head" style="text-align:left;margin:0">
+          <span class="kicker">{% translate "For professionals & agencies" %}</span>
+          <h2>{% translate "Grow your work with Degaf" %}</h2>
+          <p>{% translate "Degree holder, TVET graduate or skilled by experience: if you're good at what you do, there's a place for you." %}</p>
+        </div>
+        <ul>
+          <li><div class="ic"><ion-icon name="ribbon"></ion-icon></div><div><strong>{% translate "Show your credentials" %}</strong><span>{% translate "Upload degrees, COC certificates and licenses to earn the verified badge." %}</span></div></li>
+          <li><div class="ic"><ion-icon name="trending-up"></ion-icon></div><div><strong>{% translate "Build your reputation" %}</strong><span>{% translate "Every completed job raises your rating, success rate and ranking." %}</span></div></li>
+          <li><div class="ic"><ion-icon name="business"></ion-icon></div><div><strong>{% translate "Agencies & companies welcome" %}</strong><span>{% translate "Manage your whole team, their bookings and revenue in one dashboard." %}</span></div></li>
+        </ul>
+      </div>
+      <div class="feature-panel">
+        <div class="row" style="margin-bottom:18px"><img src="{% static 'degaf/img/logo-mark-white.svg' %}" style="width:34px" alt=""><strong style="font-size:18px">{% translate "Your Degaf profile" %}</strong></div>
+        <div class="row-between"><span style="color:#AEB9D6">{% translate "Rating" %}</span><strong>★ 4.8</strong></div>
+        <div class="row-between"><span style="color:#AEB9D6">{% translate "Success rate" %}</span><strong>98%</strong></div>
+        <div class="row-between"><span style="color:#AEB9D6">{% translate "Verification" %}</span><span class="badge badge-success">{% translate "Verified" %}</span></div>
+        <div class="row-between"><span style="color:#AEB9D6">{% translate "Membership" %}</span><span class="badge badge-gold">{% translate "Gold" %}</span></div>
+        <div class="row-between"><span style="color:#AEB9D6">{% translate "This month" %}</span><strong style="color:var(--gold)">12,450 ETB</strong></div>
+      </div>
+    </div>
+
+    {% if plans %}
+    <div class="section-head" style="margin-top:88px">
+      <span class="kicker">{% translate "Membership" %}</span>
+      <h2>{% translate "Plans that grow with you" %}</h2>
+      <p>{% translate "Start free. Upgrade to pay less commission, get featured and take more jobs." %}</p>
+    </div>
+    <div class="plans">
+      {% for p in plans %}
+      <div class="plan {% if p.tier == 'gold' %}pop{% endif %}">
+        <h3>{{ p.name }}</h3>
+        <span class="muted small">{{ p.tagline }}</span>
+        <div class="price">{% if p.price_monthly %}{{ p.price_monthly|money }}<small> {% translate "/mo" %}</small>{% else %}{% translate "Free" %}{% endif %}</div>
+        <span class="small muted">{{ p.commission_percent|floatformat:"-2" }}% {% translate "platform fee per job" %}</span>
+        <ul>{% for f in p.features %}<li><ion-icon name="checkmark-circle"></ion-icon>{{ f }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{% translate "Get the job done by someone you can trust." %}</h2>
+        <p>{% translate "Download Degaf and book a verified professional in minutes." %}</p>
+      </div>
+      <div class="buttons" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="store-btn" href="#"><ion-icon name="logo-google-playstore"></ion-icon><span><small>{% translate "Get it on" %}</small>{% translate "Google Play" %}</span></a>
+        <a class="store-btn dark" href="#"><ion-icon name="logo-apple"></ion-icon><span><small>{% translate "Download on the" %}</small>{% translate "App Store" %}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <img src="{% static 'degaf/img/logo-mark-white.svg' %}" style="width:44px;margin-bottom:14px" alt="Degaf">
+        <p style="max-width:300px">{% translate "Degaf connects customers with skilled, verified professionals and the agencies they work for." %}</p>
+      </div>
+      <div><h5>{% translate "Customers" %}</h5><a href="#services">{% translate "Browse services" %}</a><a href="#how">{% translate "How it works" %}</a><a href="#pros">{% translate "Top professionals" %}</a></div>
+      <div><h5>{% translate "Professionals" %}</h5><a href="#join">{% translate "Join Degaf" %}</a><a href="#join">{% translate "Membership plans" %}</a><a href="#join">{% translate "For agencies" %}</a></div>
+      <div><h5>{% translate "Platform" %}</h5><a href="/api/docs/">{% translate "API documentation" %}</a><a href="{% url 'console:login' %}">{% translate "Staff console" %}</a><a href="mailto:hello@degaf.com">hello@degaf.com</a></div>
+    </div>
+    <div class="bottom"><span>© {% now "Y" %} Degaf. {% translate "All rights reserved." %} · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/support/">Support</a></span><span>{% translate "Made in Addis Ababa 🇪🇹" %}</span></div>
+  </div>
+</footer>
+{% endblock %}

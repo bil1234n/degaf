@@ -1,0 +1,15 @@
+{% load i18n %}{# usage: include with obj=worker_or_agency #}
+<div class="card card-pad">
+  <div class="row-between"><h3 style="font-size:15px">{% translate "Payout account" %}</h3>
+    {% if obj.chapa_subaccount_id %}<span class="badge badge-success">{% translate "Chapa split ready" %}</span>
+    {% elif obj.payout_account_number %}<span class="badge badge-warning">{% translate "Saved, not registered" %}</span>
+    {% else %}<span class="badge badge-muted">{% translate "Not set" %}</span>{% endif %}</div>
+  {% if obj.payout_account_number %}
+  <dl class="dl mt-sm">
+    <dt>{% translate "Bank / wallet" %}</dt><dd>{{ obj.payout_bank_name }}</dd>
+    <dt>{% translate "Account name" %}</dt><dd>{{ obj.payout_account_name }}</dd>
+    <dt>{% translate "Account number" %}</dt><dd class="mono">{{ obj.payout_account_number }}</dd>
+  </dl>
+  {% endif %}
+  <p class="small muted mt-sm">{% translate "When a customer pays the rest of a job online, Chapa sends it straight to this account. Without one, it shows as “payout due” for Degaf to pay." %}</p>
+</div>

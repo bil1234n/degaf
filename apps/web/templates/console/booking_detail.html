@@ -1,0 +1,178 @@
+{% extends "console/base.html" %}{% load degaf i18n static %}
+{% block title %}{{ b.reference }}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:bookings' %}">{% translate "Bookings" %}</a><ion-icon name="chevron-forward"></ion-icon><strong class="mono">{{ b.reference }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="row" style="gap:10px"><h1>{{ b.title }}</h1>{% status_badge b.status b.get_status_display %}</div>
+    <p><span class="mono">{{ b.reference }}</span> · {{ b.category|cat }} · {% translate "created" %} {{ b.created_at|date:"d M Y, H:i" }}</p>
+  </div>
+</div>
+<div class="grid-2">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="grid-2-even">
+      <div class="card card-pad">
+        <p class="small subtle" style="margin-bottom:10px">{% translate "CUSTOMER" %}</p>
+        <div class="person row">{% avatar b.customer "" b.customer.pk|tone %}<div><strong>{{ b.customer.full_name }}</strong><div class="small muted">{{ b.customer.phone }}</div></div></div>
+      </div>
+      <a class="card card-pad" href="{% url 'console:worker' b.worker.pk %}">
+        <p class="small subtle" style="margin-bottom:10px">{% translate "PROFESSIONAL" %}</p>
+        <div class="person row">{% avatar b.worker.user "" b.worker.pk|tone %}<div><strong>{{ b.worker.user.full_name }}</strong><div class="small muted">{{ b.worker.user.phone }}{% if b.agency %} · {{ b.agency.name }}{% endif %}</div></div></div>
+      </a>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Job details" %}</h3>
+      <dl class="dl">
+        <dt>{% translate "Service" %}</dt><dd>{{ b.category|cat }}</dd>
+        <dt>{% translate "Scheduled" %}</dt><dd>{{ b.scheduled_date|date:"l, d F Y" }}{% if b.scheduled_time %} at {{ b.scheduled_time|time:"H:i" }}{% endif %}</dd>
+        <dt>{% translate "Address" %}</dt><dd>{{ b.address }}, {{ b.city }}</dd>
+        <dt>{% translate "Estimate" %}</dt><dd>{{ b.estimated_units|floatformat:"-2" }} {{ b.price_unit }}(s) at {{ b.unit_rate|money }}</dd>
+        {% if b.description %}<dt>{% translate "Description" %}</dt><dd>{{ b.description }}</dd>{% endif %}
+        {% if b.worker_note %}<dt>{% translate "Worker note" %}</dt><dd>{{ b.worker_note }}</dd>{% endif %}
+        {% if b.cancellation_reason %}<dt>{% translate "Cancelled" %}</dt><dd>{{ b.cancellation_reason }} <span class="subtle">(by {{ b.cancelled_by }})</span></dd>{% endif %}
+        {% if b.work_done_at %}<dt>{% translate "Job done" %}</dt><dd>{{ b.work_done_at|date:"d M Y, H:i" }}</dd>{% endif %}
+        {% if b.dispute_reason %}<dt>{% translate "Problem reported" %}</dt><dd><strong>{{ b.get_dispute_reason_display }}</strong>
+          <span class="subtle">· {% if b.disputed_by == 'worker' %}{% translate "by the professional" %}{% elif b.disputed_by == 'customer' %}{% translate "by the customer" %}{% else %}{% translate "by Degaf" %}{% endif %}{% if b.disputed_at %}, {{ b.disputed_at|date:"d M Y, H:i" }}{% endif %}</span>
+          {% if b.dispute_details %}<div class="muted mt-sm">“{{ b.dispute_details }}”</div>{% endif %}</dd>{% endif %}
+      </dl>
+    </div>
+    {% if job_point %}
+    <div class="card">
+      <div class="card-head"><h3>{% if b.is_tracking %}{% translate "Live trip" %}{% else %}{% translate "Job location" %}{% endif %}</h3>
+        <span class="small muted" id="trip-status">{% if b.location_source %}{{ b.location_source|upper }}{% endif %}</span></div>
+      <div id="trip-map" class="map-preview" style="height:300px;border-radius:0 0 16px 16px"></div>
+    </div>
+    {% endif %}
+    {% if review %}
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Customer review" %}</h3>{% if not review.is_visible %}<span class="badge badge-muted">{% translate "Hidden" %}</span>{% endif %}</div>
+      <div class="review-card">
+        <div class="row"><span class="stars" style="font-size:18px">{{ review.rating|stars }}</span><strong>{{ review.rating }}/5</strong></div>
+        {% if review.comment %}<p class="muted mt-sm">“{{ review.comment }}”</p>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:18px">{% translate "Timeline" %}</h3>
+      <div class="timeline">
+        {% for e in events %}
+        <div class="ev"><strong>{% if e.note %}{{ e.note }}{% else %}{{ e.to_status|status_label }}{% endif %}</strong><span class="small subtle">{{ e.actor.full_name|default:"System" }} · {{ e.created_at|date:"d M Y, H:i" }}</span></div>
+        {% empty %}<p class="muted">{% translate "No events." %}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Money" %}</h3>
+      <dl class="dl" style="grid-template-columns:1fr auto">
+        <dt>{% translate "Quoted price" %}</dt><dd class="right">{{ b.quoted_price|money }}</dd>
+        {% if b.final_price is not None %}<dt>{% translate "Final price" %}</dt><dd class="right">{{ b.final_price|money }}</dd>{% endif %}
+      </dl>
+      <div class="money-step">
+        <div class="row-between"><span><strong>{% translate "1 · Booking fee" %}</strong> <span class="small subtle">({{ b.commission_percent|floatformat:"-2" }}%)</span></span><strong>{{ b.commission_amount|money }}</strong></div>
+        <div class="row-between small mt-sm"><span class="muted">{% translate "Paid online after the professional accepts" %}</span>{% status_badge b.fee_status b.get_fee_status_display %}</div>
+        {% if b.fee_paid_at %}<div class="small subtle">{% translate "Paid" %} {{ b.fee_paid_at|date:"d M Y, H:i" }}</div>{% endif %}
+        {% if b.fee_refund_note %}<div class="small subtle">{{ b.fee_refund_note }}</div>{% endif %}
+        {% if b.fee_status == 'paid' %}
+        <form method="post" action="{% url 'console:booking-action' b.pk 'refund' %}" class="mt-sm" onsubmit="return confirm('{% translate "Give the booking fee back to the customer? Chapa keeps its own transaction fee." %}')">{% csrf_token %}
+          <button class="btn btn-ghost btn-sm"><ion-icon name="return-down-back-outline"></ion-icon>{% translate "Refund (staff decision)" %}</button></form>
+        {% endif %}
+      </div>
+      <div class="money-step">
+        <div class="row-between"><strong>{% translate "2 · Rest to the professional" %}</strong><strong>{{ b.balance_due|money }}</strong></div>
+        <div class="row-between small mt-sm"><span class="muted">{{ b.get_payment_method_display }}</span>{% status_badge b.payment_status b.get_payment_status_display %}</div>
+        {% if b.paid_at %}<div class="small subtle">{% translate "Paid" %} {{ b.paid_at|date:"d M Y, H:i" }}</div>{% endif %}
+        {% if b.status == 'payment_due' %}<div class="small mt-sm" style="color:var(--warning)">{% translate "The booking is completed once this is paid." %}</div>{% endif %}
+        {% if b.payout_status != 'none' %}<div class="row-between small mt-sm"><span class="muted">{% translate "Payout" %}</span>{% status_badge b.payout_status b.get_payout_status_display %}</div>{% endif %}
+        {% if b.payout_reference %}<div class="small subtle">{% translate "Reference" %}: {{ b.payout_reference }}</div>{% endif %}
+      </div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border-2)" class="row-between">
+        <span class="muted">{% translate "Professional earns" %}</span><strong style="font-size:20px">{{ b.worker_earning|money }}</strong>
+      </div>
+    </div>
+    {% if b.fee_status == 'refund_due' %}
+    <div class="card card-pad">
+      <div class="row"><ion-icon name="return-down-back-outline" style="color:var(--danger);font-size:20px"></ion-icon><strong>{% translate "Refund the booking fee" %}</strong></div>
+      <p class="small muted mt-sm">{% blocktranslate with fee=b.commission_amount|money %}{{ fee }} must go back to the customer. Chapa's own transaction fee is not refunded by Chapa.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'console:booking-action' b.pk 'refund' %}" class="mt-sm">{% csrf_token %}
+        <button class="btn btn-primary btn-block"><ion-icon name="flash-outline"></ion-icon>{% translate "Refund through Chapa" %}</button></form>
+      <form method="post" action="{% url 'console:booking-action' b.pk 'refunded' %}" class="mt-sm">{% csrf_token %}
+        <div class="field"><input name="note" placeholder="{% translate 'How it was refunded (e.g. telebirr transfer ref)' %}"></div>
+        <button class="btn btn-outline btn-block">{% translate "I refunded it manually" %}</button></form>
+    </div>
+    {% endif %}
+    {% if b.payout_status == 'due' %}
+    <form class="card card-pad" method="post" action="{% url 'console:booking-action' b.pk 'payout' %}">{% csrf_token %}
+      <div class="row"><ion-icon name="send-outline" style="color:var(--warning);font-size:20px"></ion-icon><strong>{% blocktranslate with amount=b.balance_due|money %}Pay {{ amount }} to the professional{% endblocktranslate %}</strong></div>
+      <p class="small muted mt-sm">{% translate "The customer paid the rest online, but the professional has no payout account yet. Send the money, then record it here." %}</p>
+      {% if b.worker.payout_account_number %}<p class="small mt-sm"><strong>{{ b.worker.payout_bank_name }}</strong> · {{ b.worker.payout_account_name }} · <span class="mono">{{ b.worker.payout_account_number }}</span></p>{% endif %}
+      <div class="field mt-sm"><input name="reference" placeholder="{% translate 'Transfer reference' %}"></div>
+      <button class="btn btn-success btn-block"><ion-icon name="checkmark-done-outline"></ion-icon>{% translate "Mark as paid out" %}</button>
+    </form>
+    {% endif %}
+    {% if can_pay %}
+    <form class="card card-pad" method="post" action="{% url 'console:booking-action' b.pk 'pay' %}">{% csrf_token %}
+      <h3 style="font-size:15px;margin-bottom:6px">{% translate "Record payment" %}</h3>
+      <p class="small muted" style="margin-bottom:12px">{% translate "For cash or bank transfers received outside the app. Online payments are confirmed by Chapa automatically." %}</p>
+      <div class="field"><select name="method">{% for v, l in payment_methods %}{% if v == 'cash' or v == 'bank_transfer' %}<option value="{{ v }}">{{ l }}</option>{% endif %}{% endfor %}</select></div>
+      <button class="btn btn-success" style="width:100%"><ion-icon name="cash-outline"></ion-icon>{% translate "Mark as paid" %}</button>
+    </form>
+    {% endif %}
+    {% if online_payments %}
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Online payment attempts" %}</h3></div>
+      {% for p in online_payments %}
+      <a class="row-between" href="{% url 'console:payment' p.tx_ref %}" style="padding:12px 20px;border-bottom:1px solid var(--border-2)">
+        <span><span class="mono small">{{ p.tx_ref }}</span><div class="small subtle">{{ p.created_at|date:"d M, H:i" }}{% if p.method %} · {{ p.method }}{% endif %}</div></span>
+        {% status_badge p.status p.get_status_display %}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if can_cancel %}
+    <form class="card card-pad" method="post" action="{% url 'console:booking-action' b.pk 'cancel' %}">{% csrf_token %}
+      <h3 style="font-size:15px;margin-bottom:6px">{% translate "Cancel booking" %}</h3>
+      <p class="small muted" style="margin-bottom:12px">{% translate "Both the customer and the professional will be notified." %}</p>
+      <div class="field"><input name="reason" placeholder="{% translate 'Reason' %}" value="Cancelled by Degaf support"></div>
+      <button class="btn btn-danger" style="width:100%">{% translate "Cancel booking" %}</button>
+    </form>
+    {% endif %}
+    {% if b.status == 'disputed' %}
+    <div class="card card-pad">
+      <div class="row"><ion-icon name="alert-circle" style="color:var(--danger);font-size:22px"></ion-icon><strong>{% translate "Resolve dispute" %}</strong></div>
+      {% if b.dispute_reason %}
+      <div class="alert warn mt-sm"><ion-icon name="alert-circle"></ion-icon><div>
+        <strong>{{ b.get_dispute_reason_display }}</strong>
+        <div class="small">{% if b.disputed_by == 'worker' %}{% translate "Reported by the professional" %}{% else %}{% translate "Reported by the customer" %}{% endif %}{% if b.disputed_at %} · {{ b.disputed_at|date:"d M Y, H:i" }}{% endif %}</div>
+        {% if b.dispute_details %}<div class="mt-sm">“{{ b.dispute_details }}”</div>{% endif %}
+      </div></div>
+      {% endif %}
+      <p class="small muted mt-sm">{% translate "Call both parties, then record the decision. Both will be notified." %}</p>
+      <form method="post" class="mt-sm" id="resolve-form">{% csrf_token %}
+        <div class="field"><textarea name="note" rows="3" placeholder="{% translate 'Decision notes (shared with both parties)' %}"></textarea></div>
+        <div class="resolve-box stack" style="gap:10px">
+          <button class="btn btn-success btn-block" formaction="{% url 'console:booking-resolve' b.pk 'complete' %}" onclick="return confirm('{% translate "Mark the job as done?" %}')"><ion-icon name="checkmark-circle-outline"></ion-icon>{% translate "Side with professional · job is done" %}</button>
+          {% if b.payment_status != 'paid' and b.balance_due > 0 %}<p class="small subtle" style="margin:-4px 0 0">{% blocktranslate with amount=b.balance_due|money %}The customer still pays {{ amount }}; the booking is completed once that is paid.{% endblocktranslate %}</p>{% endif %}
+          <button class="btn btn-danger btn-block" formaction="{% url 'console:booking-resolve' b.pk 'cancel' %}" onclick="return confirm('{% translate "Cancel this booking?" %}')"><ion-icon name="close-circle-outline"></ion-icon>{% translate "Side with customer · cancel booking" %}</button>
+          {% if b.payment_status == 'paid' %}<label class="row small" style="gap:8px"><input type="checkbox" name="refund" checked> {% translate "Mark the payment as refunded when cancelling" %}</label>{% endif %}
+        </div>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% if job_point %}
+<link rel="stylesheet" href="{% static 'degaf/vendor/maplibre/maplibre-gl.css' %}">
+<script src="{% static 'degaf/vendor/maplibre/maplibre-gl.js' %}"></script>
+<script src="{% static 'degaf/js/maps.js' %}?v=6"></script>
+{{ pro_pin|json_script:"pro-pin" }}
+<script>
+  DegafMap.trip(document.getElementById('trip-map'), {
+    job: { lat: {{ job_point.0 }}, lng: {{ job_point.1 }} },
+    pro: JSON.parse(document.getElementById('pro-pin').textContent),
+    url: "{% url 'console:booking-tracking' b.pk %}", live: {{ b.is_tracking|yesno:"true,false" }},
+    statusEl: document.getElementById('trip-status'),
+    labels: { left: "{% translate 'left' %}", min: "{% translate 'min' %}", updated: "{% translate 'updated' %}" }
+  });
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% if instance %}{% translate "Edit service" %}{% else %}{% translate "New service" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:categories' %}">{% translate "Services" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% if instance %}{{ instance.name }}{% else %}{% translate "New service" %}{% endif %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if instance %}{% translate "Edit service" %}{% else %}{% translate "New service" %}{% endif %}</h1><p>{% translate "Shown in the app's service grid and search filters." %}</p></div></div>
+<div class="editor">
+<form class="card" method="post" enctype="multipart/form-data" novalidate id="cat-form">{% csrf_token %}
+  <div class="form-section">
+    <h3><ion-icon name="pricetag-outline"></ion-icon>{% translate "Service" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.name %}
+      {% include "console/partials/field.html" with f=form.name_am %}
+      {% include "console/partials/field.html" with f=form.description full=True %}
+      {% include "console/partials/field.html" with f=form.sort_order %}
+    </div>
+    {% include "console/partials/toggle.html" with f=form.is_active %}
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="image-outline"></ion-icon>{% translate "Look in the app" %}</h3>
+    <p>{% translate "Upload an illustration (a square PNG with a transparent background looks best, e.g. a 3D icon). Without one, the icon and colour below are used." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/upload.html" with f=form.image current=instance.image kind="image" full=True %}
+      <div class="field"><label for="id_color">{{ form.color.label }}</label>{{ form.color }}</div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label for="id_booking_fee_percent">{{ form.booking_fee_percent.label }}</label>{{ form.booking_fee_percent }}
+        <span class="help">{{ form.booking_fee_percent.help_text }} <a class="link" href="{% url 'console:commission' %}">{% translate "Commission settings" %}</a></span>
+        {% for e in form.booking_fee_percent.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+    </div>
+    <div class="field"><label>{{ form.icon.label }}</label>
+      <input type="hidden" name="icon" id="id_icon" value="{{ form.icon.value|default:'briefcase' }}">
+      <div class="icon-grid">
+        {% for name in icon_choices %}<button type="button" class="icon-pick{% if form.icon.value == name or form.icon.value == name|add:'-outline' %} on{% endif %}" data-icon="{{ name }}" title="{{ name }}"><ion-icon name="{{ name }}"></ion-icon></button>{% endfor %}
+      </div>
+      <span class="help">{% translate "Or type any Ionicons name:" %} <input class="input" style="display:inline-block;width:200px;height:32px;margin-left:6px" id="icon-text" value="{{ form.icon.value|default:'' }}"> <a class="link" href="https://ionic.io/ionicons" target="_blank">{% translate "Browse icons ↗" %}</a></span>
+      {% for e in form.icon.errors %}<span class="err">{{ e }}</span>{% endfor %}
+    </div>
+  </div>
+  <div class="form-actions"><a class="btn btn-ghost" href="{% url 'console:categories' %}">{% translate "Cancel" %}</a><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save service" %}</button></div>
+</form>
+<aside class="editor-side">
+  <div class="card card-pad" style="text-align:center">
+    <p class="small muted" style="margin-bottom:14px">{% translate "Preview in the app" %}</p>
+    <div class="cat-preview">
+      <div class="cat-tile" id="pv-tile" style="background: {{ form.color.value|default:'#0F1D40' }}1f">
+        {% if instance.image %}<img src="{{ instance.image.url }}" alt="" id="pv-img">{% else %}<img alt="" id="pv-img" style="display:none">{% endif %}
+        <ion-icon id="pv-icon" name="{{ form.icon.value|default:'briefcase' }}" style="color: {{ form.color.value|default:'#0F1D40' }};{% if instance.image %}display:none{% endif %}"></ion-icon>
+      </div>
+      <strong id="pv-name">{{ form.name.value|default:"Service" }}</strong>
+      <span class="cat-pill">{{ instance.workers.count|default:0 }} {% translate "pros" %}</span>
+    </div>
+  </div>
+</aside>
+</div>
+<script>
+(function () {
+  var hidden = document.getElementById('id_icon'), text = document.getElementById('icon-text'),
+      pvIcon = document.getElementById('pv-icon'), pvTile = document.getElementById('pv-tile'), pvImg = document.getElementById('pv-img'),
+      color = document.getElementById('id_color'), name = document.getElementById('id_name');
+  function setIcon(v) { hidden.value = v; text.value = v; pvIcon.setAttribute('name', v);
+    document.querySelectorAll('.icon-pick').forEach(function (b) { b.classList.toggle('on', b.dataset.icon === v); }); }
+  document.querySelectorAll('.icon-pick').forEach(function (b) { b.addEventListener('click', function () { setIcon(b.dataset.icon); }); });
+  text.addEventListener('input', function () { setIcon(text.value.trim()); });
+  color.addEventListener('input', function () { pvIcon.style.color = color.value; pvTile.style.background = color.value + '1f'; });
+  name.addEventListener('input', function () { document.getElementById('pv-name').textContent = name.value || 'Service'; });
+  var file = document.querySelector('input[name="image"]');
+  if (file) file.addEventListener('change', function () {
+    var f = file.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function (e) { pvImg.src = e.target.result; pvImg.style.display = 'block'; pvIcon.style.display = 'none'; }; r.readAsDataURL(f);
+  });
+})();
+</script>
+{% endblock %}

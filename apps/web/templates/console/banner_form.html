@@ -1,0 +1,69 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% if banner %}{% translate "Edit banner" %}{% else %}{% translate "New banner" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:banners' %}">{% translate "App banners" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% if banner %}{{ banner.title }}{% else %}{% translate "New banner" %}{% endif %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if banner %}{% translate "Edit banner" %}{% else %}{% translate "New banner" %}{% endif %}</h1></div></div>
+<div class="editor">
+<form class="card" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  <div class="form-section">
+    <h3><ion-icon name="text-outline"></ion-icon>{% translate "Text" %}</h3><p>{% translate "Keep it short: the title fits on two lines on a phone." %}</p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.title %}
+      {% include "console/partials/field.html" with f=form.title_am %}
+      {% include "console/partials/field.html" with f=form.subtitle %}
+      {% include "console/partials/field.html" with f=form.subtitle_am %}
+      {% include "console/partials/field.html" with f=form.cta_label %}
+      {% include "console/partials/field.html" with f=form.cta_label_am %}
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="color-palette-outline"></ion-icon>{% translate "Design" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/upload.html" with f=form.image current=banner.image kind="image" full=True %}
+      {% include "console/partials/field.html" with f=form.theme %}
+    </div>
+    <div class="field"><label>{{ form.icon.label }}</label>
+      <input type="hidden" name="icon" id="id_icon" value="{{ form.icon.value|default:'sparkles' }}">
+      <div class="icon-grid">{% for name in icon_choices %}<button type="button" class="icon-pick{% if form.icon.value == name %} on{% endif %}" data-icon="{{ name }}"><ion-icon name="{{ name }}"></ion-icon></button>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="link-outline"></ion-icon>{% translate "Link & audience" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.link_type %}
+      {% include "console/partials/field.html" with f=form.link_value %}
+      {% include "console/partials/field.html" with f=form.audience %}
+      {% include "console/partials/field.html" with f=form.sort_order %}
+      {% include "console/partials/field.html" with f=form.starts_at %}
+      {% include "console/partials/field.html" with f=form.ends_at %}
+    </div>
+    {% include "console/partials/toggle.html" with f=form.is_active %}
+  </div>
+  <div class="form-actions"><a class="btn btn-ghost" href="{% url 'console:banners' %}">{% translate "Cancel" %}</a><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save banner" %}</button></div>
+</form>
+<aside class="editor-side">
+  <div class="card card-pad"><p class="small muted" style="margin-bottom:12px">{% translate "Preview in the app" %}</p>
+    <div id="pv" class="app-banner theme-{{ form.theme.value|default:'navy' }}">
+      <div class="ab-text"><strong id="pv-t">{{ form.title.value|default:"Title" }}</strong><span id="pv-s">{{ form.subtitle.value|default:"" }}</span><em id="pv-c">{{ form.cta_label.value|default:"" }} <ion-icon name="arrow-forward"></ion-icon></em></div>
+      <div class="ab-icon" id="pv-iw"><ion-icon id="pv-i" name="{{ form.icon.value|default:'sparkles' }}"></ion-icon></div>
+    </div>
+  </div>
+</aside>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, pv = $('pv');
+  function bind(field, target) { var el = $('id_' + field); if (el) el.addEventListener('input', function () { $(target).textContent = el.value; }); }
+  bind('title', 'pv-t'); bind('subtitle', 'pv-s'); bind('cta_label', 'pv-c');
+  $('id_theme').addEventListener('change', function () { pv.className = 'app-banner theme-' + this.value; });
+  document.querySelectorAll('.icon-pick').forEach(function (b) { b.addEventListener('click', function () {
+    $('id_icon').value = b.dataset.icon; $('pv-i').setAttribute('name', b.dataset.icon);
+    document.querySelectorAll('.icon-pick').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+  var file = document.querySelector('input[name="image"]');
+  if (file) file.addEventListener('change', function () { var f = file.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function (e) { pv.style.backgroundImage = 'linear-gradient(90deg,rgba(10,20,48,.82),rgba(10,20,48,.15)),url(' + e.target.result + ')'; $('pv-iw').style.display = 'none'; };
+    r.readAsDataURL(f); });
+  {% if banner.image %}pv.style.backgroundImage = "linear-gradient(90deg,rgba(10,20,48,.82),rgba(10,20,48,.15)),url('{{ banner.image.url }}')"; $('pv-iw').style.display = 'none';{% endif %}
+})();
+</script>
+{% endblock %}

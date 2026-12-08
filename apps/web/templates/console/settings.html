@@ -1,0 +1,139 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Settings" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Settings" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Settings & integrations" %}</h1><p>{% translate "Keys are read from the server's .env file and never shown in full." %}</p></div></div>
+<div class="grid-2" style="align-items:start">
+  <div class="card card-pad">
+    <div class="integration">
+      <div class="logo" style="background:#E9F8EF;color:#1FA971"><ion-icon name="card-outline"></ion-icon></div>
+      <div class="grow">
+        <div class="row-between"><h3 style="font-size:16px">Chapa</h3>
+          <span class="row small" style="gap:8px"><span class="status-dot {% if chapa.configured %}on{% else %}off{% endif %}"></span>{% if chapa.configured %}{% if chapa.test_mode %}{% translate "Connected · test mode" %}{% else %}{% translate "Connected · live" %}{% endif %}{% else %}{% translate "Not connected" %}{% endif %}</span></div>
+        <p class="small muted">{% translate "Online payments for bookings and memberships: telebirr, CBE Birr, M-Pesa, Amole and cards." %}</p>
+      </div>
+    </div>
+    <dl class="dl mt">
+      <dt>{% translate "Secret key" %}</dt><dd class="mono">{{ chapa.secret|default:"—" }}</dd>
+      <dt>{% translate "Public key" %}</dt><dd class="mono">{{ chapa.public|default:"—" }}</dd>
+      <dt>{% translate "Webhook secret" %}</dt><dd>{% if chapa.webhook %}<span class="badge badge-success">{% translate "Set" %}</span>{% else %}<span class="badge badge-warning">{% translate "Not set" %}</span>{% endif %}</dd>
+    </dl>
+    <div class="field mt"><label>{% translate "Webhook URL — paste this in the Chapa dashboard" %}</label>
+      <div class="code-line"><span>{{ webhook_url }}</span><button type="button" data-copy="{{ webhook_url }}" title="{% translate 'Copy' %}"><ion-icon name="copy-outline"></ion-icon></button></div></div>
+    <div class="field"><label>{% translate "Return page" %}</label><div class="code-line"><span>{{ return_url }}</span></div></div>
+    {% if not chapa.configured %}
+    <div class="alert info"><ion-icon name="information-circle-outline"></ion-icon><div>{% translate "Add these lines to backend/.env and restart the server:" %}
+<pre class="mono small" style="margin:8px 0 0;white-space:pre-wrap">CHAPA_SECRET_KEY=CHASECK_TEST-xxxxxxxx
+CHAPA_PUBLIC_KEY=CHAPUBK_TEST-xxxxxxxx
+CHAPA_WEBHOOK_SECRET=your-webhook-secret
+SITE_URL={{ site_url }}</pre></div></div>{% endif %}
+  </div>
+
+  <div class="card card-pad">
+    <div class="integration">
+      <div class="logo" style="background:#EEF4FF;color:#3448C5"><ion-icon name="cloud-upload-outline"></ion-icon></div>
+      <div class="grow">
+        <div class="row-between"><h3 style="font-size:16px">Cloudinary</h3>
+          <span class="row small" style="gap:8px"><span class="status-dot {% if cloudinary.enabled %}on{% else %}off{% endif %}"></span>{% if cloudinary.enabled %}{% translate "Connected" %}{% else %}{% translate "Not connected" %}{% endif %}</span></div>
+        <p class="small muted">{% translate "Stores profile photos, certificates, ID documents, portfolio and agency logos." %}</p>
+      </div>
+    </div>
+    <dl class="dl mt">
+      <dt>{% translate "Cloud name" %}</dt><dd class="mono">{{ cloudinary.cloud|default:"—" }}</dd>
+      <dt>{% translate "Folder" %}</dt><dd class="mono">{{ cloudinary.folder }}</dd>
+      <dt>{% translate "Storage now" %}</dt><dd>{% if cloudinary.enabled %}Cloudinary CDN{% else %}{% translate "Local server disk (media/)" %}{% endif %}</dd>
+    </dl>
+    {% if not cloudinary.enabled %}
+    <div class="alert info mt"><ion-icon name="information-circle-outline"></ion-icon><div>{% translate "Copy the API environment variable from the Cloudinary dashboard into backend/.env:" %}
+<pre class="mono small" style="margin:8px 0 0;white-space:pre-wrap">CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+CLOUDINARY_FOLDER=degaf</pre></div></div>{% endif %}
+  </div>
+
+  <form method="post" class="card card-pad span-2" id="app-updates" novalidate>{% csrf_token %}
+    <div class="integration">
+      <div class="logo" style="background:#FFF6E5;color:#B7791F"><ion-icon name="cloud-download-outline"></ion-icon></div>
+      <div class="grow">
+        <h3 style="font-size:16px">{% translate "App updates" %}</h3>
+        <p class="small muted">{% translate "When a new version is in the Play Store or App Store, set it here. People with an older version see a popup with a button to the store: Notify lets them close it, Force update blocks the app until they update." %}</p>
+      </div>
+    </div>
+    <div class="grid-2 mt" style="align-items:start">
+            <div class="release-col">
+        <div class="row" style="gap:8px;margin-bottom:10px"><ion-icon name="logo-google-playstore" style="color:#1FA971;font-size:20px"></ion-icon><strong>{% translate "Android · Play Store" %}</strong></div>
+        <div class="field"><label for="{{ app_form.android_version.id_for_label }}">{{ app_form.android_version.label|capfirst }}</label>{{ app_form.android_version }}
+          {% for e in app_form.android_version.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+        <div class="field"><label>{{ app_form.android_update.label|capfirst }}</label>
+          <div class="seg-radio" data-preview="android">{% for r in app_form.android_update %}<label>{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div></div>
+        <div class="field"><label for="{{ app_form.android_url.id_for_label }}">{{ app_form.android_url.label|capfirst }}</label>{{ app_form.android_url }}
+          {% for e in app_form.android_url.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+      </div>
+      <div class="release-col">
+        <div class="row" style="gap:8px;margin-bottom:10px"><ion-icon name="logo-apple" style="color:#0F1D40;font-size:20px"></ion-icon><strong>{% translate "iPhone · App Store" %}</strong></div>
+        <div class="field"><label for="{{ app_form.ios_version.id_for_label }}">{{ app_form.ios_version.label|capfirst }}</label>{{ app_form.ios_version }}
+          {% for e in app_form.ios_version.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+        <div class="field"><label>{{ app_form.ios_update.label|capfirst }}</label>
+          <div class="seg-radio" data-preview="ios">{% for r in app_form.ios_update %}<label>{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div></div>
+        <div class="field"><label for="{{ app_form.ios_url.id_for_label }}">{{ app_form.ios_url.label|capfirst }}</label>{{ app_form.ios_url }}
+          {% if app_form.ios_url.help_text %}<span class="help">{{ app_form.ios_url.help_text }}</span>{% endif %}
+          {% for e in app_form.ios_url.errors %}<span class="err">{{ e }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div>
+        <div class="field"><label for="{{ app_form.message.id_for_label }}">{{ app_form.message.label|capfirst }}</label>{{ app_form.message }}
+          <span class="help">{{ app_form.message.help_text }}</span></div>
+        <div class="field"><label for="{{ app_form.message_am.id_for_label }}">{{ app_form.message_am.label|capfirst }}</label>{{ app_form.message_am }}</div>
+        <div class="form-actions" style="justify-content:flex-start"><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save app update settings" %}</button>
+          {% if release.updated_at and release.updated_by %}<span class="small subtle">{% translate "Last saved" %} {{ release.updated_at|date:"d M Y, H:i" }} · {{ release.updated_by.full_name }}</span>{% endif %}</div>
+      </div>
+      <div>
+        <label class="small muted" style="display:block;margin-bottom:6px">{% translate "Preview (Android)" %}</label>
+        <div class="update-preview" id="update-preview">
+          <div class="up-icon"><ion-icon name="arrow-up-circle-outline"></ion-icon></div>
+          <strong class="up-title" data-force="{% translate 'Update required' %}" data-optional="{% translate 'New version available' %}"></strong>
+          <p class="up-text" data-force="{% translate 'This version of Degaf is no longer supported. Update to keep using the app.' %}" data-optional="{% translate 'A new version of Degaf is ready with improvements and fixes.' %}"></p>
+          <p class="up-msg"></p>
+          <span class="up-btn">{% translate "Update now" %}</span>
+          <span class="up-later">{% translate "Later" %}</span>
+          <span class="up-none">{% translate "No popup is shown." %}</span>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="card card-pad">
+    <h3 style="font-size:16px;margin-bottom:14px">{% translate "Platform" %}</h3>
+    <dl class="dl">
+      <dt>{% translate "Site address" %}</dt><dd class="mono">{{ site_url }}</dd>
+      <dt>{% translate "Currency" %}</dt><dd>{{ platform.CURRENCY }}</dd>
+      <dt>{% translate "Default commission" %}</dt><dd>{{ platform.DEFAULT_COMMISSION_PERCENT }}%</dd>
+      <dt>{% translate "Review window" %}</dt><dd>{{ platform.REVIEW_WINDOW_DAYS }} {% translate "days" %}</dd>
+      <dt>{% translate "Active plans" %}</dt><dd>{{ plans }} · <a class="link" href="{% url 'console:memberships' %}">{% translate "Manage" %}</a></dd>
+    </dl>
+  </div>
+  <div class="card card-pad">
+    <h3 style="font-size:16px;margin-bottom:14px">{% translate "System" %}</h3>
+    <dl class="dl">
+      <dt>{% translate "Mode" %}</dt><dd>{% if debug %}<span class="badge badge-warning">{% translate "Development (DEBUG)" %}</span>{% else %}<span class="badge badge-success">{% translate "Production" %}</span>{% endif %}</dd>
+      <dt>{% translate "Push notifications" %}</dt><dd>{% if push %}<span class="badge badge-success">{% translate "On" %}</span>{% else %}<span class="badge badge-muted">{% translate "Off" %}</span>{% endif %}</dd>
+      <dt>{% translate "Developer admin" %}</dt><dd>{% if django_admin %}<a class="link" href="/system/django-admin/" target="_blank">/system/django-admin/</a>{% else %}<span class="badge badge-muted">{% translate "Off" %}</span>{% endif %}</dd>
+      <dt>API</dt><dd><a class="link" href="/api/docs/" target="_blank">/api/docs/</a></dd>
+    </dl>
+  </div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('update-preview'); if (!box) return;
+  var msg = document.getElementById('{{ app_form.message.id_for_label }}');
+  function render() {
+    var on = document.querySelector('[data-preview="android"] input:checked'), kind = on ? on.value : 'none';
+    box.dataset.kind = kind;
+    ['up-title', 'up-text'].forEach(function (c) { var el = box.querySelector('.' + c); el.textContent = el.dataset[kind === 'force' ? 'force' : 'optional']; });
+    box.querySelector('.up-msg').textContent = msg.value;
+  }
+  document.querySelectorAll('[data-preview] input').forEach(function (i) { i.addEventListener('change', render); });
+  msg.addEventListener('input', render);
+  render();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Users" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "All users" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "All users" %}</h1><p>{% translate "Customers, professionals, agency owners and staff." %}</p></div>
+  <a class="btn btn-primary" href="{% url 'console:user-new' %}"><ion-icon name="person-add-outline"></ion-icon>{% translate "Add user" %}</a></div>
+<div class="card">
+  <div class="tabs" data-live-region="tabs">{% for value, label, n in role_tabs %}<a href="{% query role=value page=None %}" class="{% if role == value %}on{% endif %}">{{ label }} <span>{{ n }}</span></a>{% endfor %}</div>
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">{% if role %}<input type="hidden" name="role" value="{{ role }}">{% endif %}
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Name, phone, email or area' %}" aria-label="{% translate 'Search users' %}"></div></form>
+  <div data-live-region="results">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "User" %}</th><th>{% translate "Role" %}</th><th>{% translate "Email" %}</th><th>{% translate "Location" %}</th><th>{% translate "Bookings" %}</th><th>{% translate "Joined" %}</th><th>{% translate "Last login" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for u in page_obj %}
+      <tr>
+        <td><div class="person">{% avatar u "" u.pk|tone %}<div><strong>{{ u.full_name }}</strong><span>{{ u.phone }}</span></div></div></td>
+        <td>
+          {% if u.role == 'worker' and u.worker_profile %}<a class="tag" href="{% url 'console:worker' u.worker_profile.pk %}">{{ u.get_role_display }}</a>
+          {% elif u.role == 'agency' and u.owned_agency %}<a class="tag" href="{% url 'console:agency' u.owned_agency.pk %}">{{ u.get_role_display }}</a>
+          {% else %}<span class="tag">{{ u.get_role_display }}</span>{% endif %}
+          {% if u.is_staff %}<span class="badge badge-gold badge-plain">{% translate "Staff" %}</span>{% endif %}
+        </td>
+        <td class="muted">{{ u.email|default:"—" }}</td>
+        <td class="muted">{{ u.sub_city|default:u.city }}</td>
+        <td>{{ u.n_bookings }}</td>
+        <td class="nowrap">{{ u.date_joined|date:"d M Y" }}</td>
+        <td class="nowrap muted">{{ u.last_login|date:"d M Y"|default:"Never" }}</td>
+        <td>{% if u.is_active %}{% status_badge 'active' 'Active' %}{% else %}<span class="badge badge-danger">{% translate "Deactivated" %}</span>{% endif %}</td>
+        <td class="right nowrap"><a class="btn btn-outline btn-sm" href="{% url 'console:user-edit' u.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit" %}</a>
+          {% if u != request.user %}<form class="inline-form" method="post" action="{% url 'console:user-action' u.pk 'toggle-active' %}">{% csrf_token %}
+          <button class="btn btn-ghost btn-sm">{% if u.is_active %}{% translate "Deactivate" %}{% else %}{% translate "Activate" %}{% endif %}</button></form>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="9"><div class="empty"><ion-icon name="people-outline"></ion-icon><h4>{% translate "No users found" %}</h4></div></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

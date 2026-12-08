@@ -1,0 +1,22 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Services" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Services" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Services" %}</h1><p>{% translate "The categories customers browse in the app." %}</p></div>
+  <a class="btn btn-primary" href="{% url 'console:category-new' %}"><ion-icon name="add"></ion-icon>{% translate "New service" %}</a></div>
+<div class="card"><div class="table-wrap"><table class="table">
+  <thead><tr><th>{% translate "Service" %}</th><th>{% translate "Amharic" %}</th><th>{% translate "Description" %}</th><th>{% translate "Professionals" %}</th><th>{% translate "Bookings" %}</th><th>{% translate "Order" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for c in categories %}
+    <tr>
+      <td><div class="person"><div class="swatch" style="background:{{ c.color }}1A;color:{{ c.color }};overflow:hidden">{% if c.image %}<img src="{{ c.image.url }}" alt="" style="width:30px;height:30px;object-fit:contain">{% else %}<ion-icon name="{{ c.icon }}"></ion-icon>{% endif %}</div><strong>{{ c.name }}</strong></div></td>
+      <td>{{ c.name_am|default:"—" }}</td>
+      <td class="muted">{{ c.description|truncatechars:48 }}</td>
+      <td>{{ c.n_workers }}</td><td>{{ c.n_bookings }}</td><td>{{ c.sort_order }}</td>
+      <td>{% if c.is_active %}{% status_badge 'active' 'Visible' %}{% else %}<span class="badge badge-muted">{% translate "Hidden" %}</span>{% endif %}</td>
+      <td class="right"><a class="btn btn-outline btn-sm" href="{% url 'console:category-edit' c.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit" %}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div></div>
+{% endblock %}

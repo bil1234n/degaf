@@ -1,0 +1,47 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{{ p.tx_ref }}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:payments' %}">{% translate "Payments" %}</a><ion-icon name="chevron-forward"></ion-icon><strong class="mono">{{ p.tx_ref }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="row" style="gap:12px">{{ p.amount|money }} {% status_badge p.status p.get_status_display %}</h1>
+    <p>{{ p.description }} · {{ p.created_at|date:"d M Y, H:i" }}</p></div>
+  <div class="actions">
+    {% if p.status != 'success' and configured %}
+    <form method="post" action="{% url 'console:payment-verify' p.tx_ref %}">{% csrf_token %}<button class="btn btn-primary"><ion-icon name="refresh-outline"></ion-icon>{% translate "Verify with Chapa" %}</button></form>{% endif %}
+    {% if p.checkout_url and p.status == 'pending' %}<a class="btn btn-outline" href="{{ p.checkout_url }}" target="_blank"><ion-icon name="open-outline"></ion-icon>{% translate "Checkout page" %}</a>{% endif %}
+  </div>
+</div>
+<div class="grid-2" style="align-items:start">
+  <div class="card card-pad">
+    <h3 style="font-size:15px;margin-bottom:16px">{% translate "Transaction" %}</h3>
+    <dl class="dl">
+      <dt>{% translate "Reference" %}</dt><dd class="mono">{{ p.tx_ref }}</dd>
+      <dt>{% translate "Chapa reference" %}</dt><dd class="mono">{{ p.provider_reference|default:"—" }}</dd>
+      <dt>{% translate "Amount" %}</dt><dd>{{ p.amount|money }}</dd>
+      <dt>{% translate "Gateway fee" %}</dt><dd>{{ p.charge|money }}</dd>
+      <dt>{% translate "Method" %}</dt><dd>{{ p.method|default:"—" }}</dd>
+      <dt>{% translate "Purpose" %}</dt><dd>{{ p.get_purpose_display }}</dd>
+      <dt>{% translate "Created" %}</dt><dd>{{ p.created_at|date:"d M Y, H:i" }}</dd>
+      <dt>{% translate "Paid" %}</dt><dd>{{ p.paid_at|date:"d M Y, H:i"|default:"—" }}</dd>
+      <dt>{% translate "Last verified" %}</dt><dd>{{ p.verified_at|date:"d M Y, H:i"|default:"—" }}</dd>
+      {% if p.failure_reason %}<dt>{% translate "Reason" %}</dt><dd style="color:var(--danger)">{{ p.failure_reason }}</dd>{% endif %}
+    </dl>
+  </div>
+  <div class="stack" style="gap:20px">
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:16px">{% translate "Payer" %}</h3>
+      <div class="person">{% avatar p.user "" p.user.pk|tone %}<div><strong>{{ p.user.full_name }}</strong><span>{{ p.user.phone }}{% if p.user.email %} · {{ p.user.email }}{% endif %}</span></div></div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:16px">{% translate "Paid for" %}</h3>
+      {% if p.booking %}
+        <a class="link mono" href="{% url 'console:booking' p.booking_id %}">{{ p.booking.reference }}</a>
+        <p class="small muted mt-sm">{{ p.booking.title }} · {% translate "Payment" %}: {% status_badge p.booking.payment_status %}</p>
+      {% elif p.subscription %}
+        <strong>{{ p.subscription.plan.name }}</strong> · {{ p.subscription.get_billing_cycle_display }}
+        <p class="small muted mt-sm">{% translate "Membership" %}: {% status_badge p.subscription.status p.subscription.get_status_display %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

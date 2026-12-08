@@ -1,0 +1,3044 @@
+msgid ""
+msgstr "Project-Id-Version: Degaf 1.0\nLanguage: am\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Console"
+msgstr "ኮንሶል"
+
+msgid "Overview"
+msgstr "አጠቃላይ እይታ"
+
+msgid "Dashboard"
+msgstr "ዳሽቦርድ"
+
+msgid "Bookings"
+msgstr "ቀጠሮዎች"
+
+msgid "Open disputes"
+msgstr "ክፍት ቅሬታዎች"
+
+msgid "People"
+msgstr "ሰዎች"
+
+msgid "Professionals"
+msgstr "ባለሙያዎች"
+
+msgid "Verifications"
+msgstr "ማረጋገጫዎች"
+
+msgid "Agencies"
+msgstr "ኤጀንሲዎች"
+
+msgid "All users"
+msgstr "ሁሉም ተጠቃሚዎች"
+
+msgid "Quality & revenue"
+msgstr "ጥራት እና ገቢ"
+
+msgid "Reviews"
+msgstr "ግምገማዎች"
+
+msgid "Memberships"
+msgstr "አባልነቶች"
+
+msgid "Services"
+msgstr "አገልግሎቶች"
+
+msgid "System"
+msgstr "ሲስተም"
+
+msgid "My profile"
+msgstr "የእኔ መገለጫ"
+
+msgid "API docs"
+msgstr "የAPI ሰነዶች"
+
+msgid "Django admin"
+msgstr "Django አስተዳደር"
+
+msgid "Public website"
+msgstr "ይፋዊ ድረ-ገጽ"
+
+msgid "View profile"
+msgstr "መገለጫ ይመልከቱ"
+
+msgid "Sign out"
+msgstr "ውጣ"
+
+msgid "Search booking ref, customer…"
+msgstr "የቀጠሮ ቁጥር ወይም ደንበኛ ይፈልጉ…"
+
+msgid "Language"
+msgstr "ቋንቋ"
+
+msgid "Prev"
+msgstr "ቀዳሚ"
+
+msgid "Next"
+msgstr "ቀጣይ"
+
+msgid "Page"
+msgstr "ገጽ"
+
+msgid "Showing %(a)s–%(b)s of %(n)s"
+msgstr "ከ%(n)s ውስጥ %(a)s–%(b)s"
+
+msgid "Sign in"
+msgstr "ግባ"
+
+msgid "Run the marketplace that"
+msgstr "ሰዎች የሚያምኑትን"
+
+msgid "people trust."
+msgstr "ገበያ ያስተዳድሩ።"
+
+msgid "Verify professionals, review credentials, follow every booking and keep ratings honest, all in one place."
+msgstr "ባለሙያዎችን ያረጋግጡ፣ ማስረጃዎችን ይገምግሙ፣ እያንዳንዱን ቀጠሮ ይከታተሉ እና ደረጃዎችን ታማኝ ያድርጉ፤ ሁሉንም በአንድ ቦታ።"
+
+msgid "Credential & agency verification"
+msgstr "የማስረጃ እና የኤጀንሲ ማረጋገጫ"
+
+msgid "Live bookings, revenue and disputes"
+msgstr "ቀጥታ ቀጠሮዎች፣ ገቢ እና ቅሬታዎች"
+
+msgid "Review moderation and rankings"
+msgstr "የግምገማ ቁጥጥር እና ደረጃ አሰጣጥ"
+
+msgid "Welcome back"
+msgstr "እንኳን በደህና ተመለሱ"
+
+msgid "Sign in to the Degaf staff console."
+msgstr "ወደ ደጋፍ የሰራተኞች ኮንሶል ይግቡ።"
+
+msgid "Phone or email"
+msgstr "ስልክ ወይም ኢሜይል"
+
+msgid "Password"
+msgstr "የይለፍ ቃል"
+
+msgid "Only staff accounts can access the console."
+msgstr "ኮንሶሉን መጠቀም የሚችሉት የሰራተኛ መለያዎች ብቻ ናቸው።"
+
+msgid "Customers and professionals use the Degaf mobile app."
+msgstr "ደንበኞች እና ባለሙያዎች የደጋፍ ሞባይል መተግበሪያን ይጠቀማሉ።"
+
+msgid "Your account does not have access to the console."
+msgstr "መለያዎ ኮንሶሉን የመጠቀም ፈቃድ የለውም።"
+
+msgid "Incorrect phone/email or password."
+msgstr "ስልክ/ኢሜይል ወይም የይለፍ ቃል ትክክል አይደለም።"
+
+msgid "This account is not a staff account. Use the mobile app instead."
+msgstr "ይህ የሰራተኛ መለያ አይደለም። እባክዎ የሞባይል መተግበሪያውን ይጠቀሙ።"
+
+msgid "You have been signed out."
+msgstr "ወጥተዋል።"
+
+msgid "Good morning"
+msgstr "እንደምን አደሩ"
+
+msgid "Good afternoon"
+msgstr "እንደምን ዋሉ"
+
+msgid "Good evening"
+msgstr "እንደምን አመሹ"
+
+msgid "Here's what's happening on Degaf today."
+msgstr "ዛሬ በደጋፍ ላይ እየሆነ ያለው ይኸው።"
+
+msgid "Review verifications"
+msgstr "ማረጋገጫዎችን ይገምግሙ"
+
+msgid "All bookings"
+msgstr "ሁሉም ቀጠሮዎች"
+
+msgid "Total job value (completed)"
+msgstr "ጠቅላላ የስራ ዋጋ (የተጠናቀቁ)"
+
+msgid "Platform fees earned:"
+msgstr "የተገኘ የመድረክ ክፍያ፦"
+
+msgid "Total bookings"
+msgstr "ጠቅላላ ቀጠሮዎች"
+
+msgid "active now"
+msgstr "አሁን ንቁ"
+
+msgid "completed"
+msgstr "ተጠናቋል"
+
+msgid "verified"
+msgstr "የተረጋገጡ"
+
+msgid "agencies"
+msgstr "ኤጀንሲዎች"
+
+msgid "Customers"
+msgstr "ደንበኞች"
+
+msgid "new users this week"
+msgstr "በዚህ ሳምንት አዲስ ተጠቃሚዎች"
+
+msgid "Bookings, last 14 days"
+msgstr "ቀጠሮዎች፣ ያለፉት 14 ቀናት"
+
+msgid "new bookings"
+msgstr "አዲስ ቀጠሮዎች"
+
+msgid "completed this month"
+msgstr "በዚህ ወር የተጠናቀቀ"
+
+msgid "Daily"
+msgstr "በየቀኑ"
+
+msgid "Booking status"
+msgstr "የቀጠሮ ሁኔታ"
+
+msgid "View all →"
+msgstr "ሁሉንም ይመልከቱ →"
+
+msgid "bookings"
+msgstr "ቀጠሮዎች"
+
+msgid "Verification queue"
+msgstr "የማረጋገጫ ወረፋ"
+
+msgid "Open queue →"
+msgstr "ወረፋውን ክፈት →"
+
+msgid "All caught up"
+msgstr "ሁሉም ተጠናቋል"
+
+msgid "No documents waiting for review."
+msgstr "ለግምገማ የሚጠብቅ ሰነድ የለም።"
+
+msgid "Top services"
+msgstr "ዋና አገልግሎቶች"
+
+msgid "by bookings"
+msgstr "በቀጠሮ ብዛት"
+
+msgid "Top professionals"
+msgstr "ምርጥ ባለሙያዎች"
+
+msgid "Ranking →"
+msgstr "ደረጃ →"
+
+msgid "jobs"
+msgstr "ስራዎች"
+
+msgid "success"
+msgstr "ስኬት"
+
+msgid "No rated professionals yet."
+msgstr "እስካሁን ደረጃ የተሰጠው ባለሙያ የለም።"
+
+msgid "Recent bookings"
+msgstr "የቅርብ ጊዜ ቀጠሮዎች"
+
+msgid "View all"
+msgstr "ሁሉንም ይመልከቱ"
+
+msgid "Date"
+msgstr "ቀን"
+
+msgid "%(t)s ago"
+msgstr "ከ%(t)s በፊት"
+
+msgid "Name"
+msgstr "ስም"
+
+msgid "Type"
+msgstr "አይነት"
+
+msgid "Owner"
+msgstr "ባለቤት"
+
+msgid "License"
+msgstr "ፈቃድ"
+
+msgid "Team"
+msgstr "ቡድን"
+
+msgid "Rating"
+msgstr "ደረጃ"
+
+msgid "Jobs done"
+msgstr "የተሰሩ ስራዎች"
+
+msgid "jobs done"
+msgstr "የተሰሩ ስራዎች"
+
+msgid "Status"
+msgstr "ሁኔታ"
+
+msgid "New"
+msgstr "አዲስ"
+
+msgid "Suspended"
+msgstr "ታግዷል"
+
+msgid "Suspend"
+msgstr "አግድ"
+
+msgid "Reactivate"
+msgstr "እንደገና አንቃ"
+
+msgid "Phone"
+msgstr "ስልክ"
+
+msgid "Email"
+msgstr "ኢሜይል"
+
+msgid "Address"
+msgstr "አድራሻ"
+
+msgid "Website"
+msgstr "ድረ-ገጽ"
+
+msgid "Verified"
+msgstr "የተረጋገጠ"
+
+msgid "Reject"
+msgstr "ውድቅ አድርግ"
+
+msgid "About"
+msgstr "ስለ"
+
+msgid "professionals"
+msgstr "ባለሙያዎች"
+
+msgid "Professional"
+msgstr "ባለሙያ"
+
+msgid "Service"
+msgstr "አገልግሎት"
+
+msgid "Jobs"
+msgstr "ስራዎች"
+
+msgid "Reference"
+msgstr "ማጣቀሻ"
+
+msgid "Customer"
+msgstr "ደንበኛ"
+
+msgid "Amount"
+msgstr "መጠን"
+
+msgid "No bookings yet."
+msgstr "እስካሁን ቀጠሮ የለም።"
+
+msgid "All"
+msgstr "ሁሉም"
+
+msgid "Edit"
+msgstr "አስተካክል"
+
+msgid "Cancel"
+msgstr "ሰርዝ"
+
+msgid "Clear"
+msgstr "አጽዳ"
+
+msgid "Yes"
+msgstr "አዎ"
+
+msgid "No"
+msgstr "አይ"
+
+msgid "Details"
+msgstr "ዝርዝሮች"
+
+msgid "Reason"
+msgstr "ምክንያት"
+
+msgid "reviews"
+msgstr "ግምገማዎች"
+
+msgid "since"
+msgstr "ከ"
+
+msgid "created"
+msgstr "የተፈጠረ"
+
+msgid "Hidden"
+msgstr "የተደበቀ"
+
+msgid "Show"
+msgstr "አሳይ"
+
+msgid "Hide"
+msgstr "ደብቅ"
+
+msgid "Visible"
+msgstr "የሚታይ"
+
+msgid "Agencies & companies"
+msgstr "ኤጀንሲዎች እና ኩባንያዎች"
+
+msgid "Verify business licenses and monitor team performance."
+msgstr "የንግድ ፈቃዶችን ያረጋግጡ እና የቡድን አፈጻጸምን ይከታተሉ።"
+
+msgid "Team invitations"
+msgstr "የቡድን ግብዣዎች"
+
+msgid "Name, owner phone or license"
+msgstr "ስም፣ የባለቤት ስልክ ወይም ፈቃድ"
+
+msgid "Any verification"
+msgstr "ማንኛውም ማረጋገጫ"
+
+msgid "Companies"
+msgstr "ኩባንያዎች"
+
+msgid "No agencies found"
+msgstr "ኤጀንሲ አልተገኘም"
+
+msgid "Verify agency"
+msgstr "ኤጀንሲውን አረጋግጥ"
+
+msgid "team members"
+msgstr "የቡድን አባላት"
+
+msgid "platform fee"
+msgstr "የመድረክ ክፍያ"
+
+msgid "Business details"
+msgstr "የንግድ ዝርዝሮች"
+
+msgid "License no."
+msgstr "የፈቃድ ቁጥር"
+
+msgid "TIN"
+msgstr "የግብር ከፋይ መለያ ቁጥር"
+
+msgid "Business license"
+msgstr "የንግድ ፈቃድ"
+
+msgid "Reject verification"
+msgstr "ማረጋገጫን ውድቅ አድርግ"
+
+msgid "Reason sent to the owner"
+msgstr "ለባለቤቱ የሚላክ ምክንያት"
+
+msgid "No team members yet."
+msgstr "እስካሁን የቡድን አባል የለም።"
+
+msgid "Recent team bookings"
+msgstr "የቅርብ ጊዜ የቡድን ቀጠሮዎች"
+
+msgid "Agencies inviting professionals, and professionals asking to join."
+msgstr "ባለሙያዎችን የሚጋብዙ ኤጀንሲዎች እና መቀላቀል የሚጠይቁ ባለሙያዎች።"
+
+msgid "Agency"
+msgstr "ኤጀንሲ"
+
+msgid "Direction"
+msgstr "አቅጣጫ"
+
+msgid "Message"
+msgstr "መልዕክት"
+
+msgid "Sent"
+msgstr "የተላከ"
+
+msgid "No invitations yet"
+msgstr "እስካሁን ግብዣ የለም"
+
+msgid "Agency page"
+msgstr "የኤጀንሲ ገጽ"
+
+msgid "CUSTOMER"
+msgstr "ደንበኛ"
+
+msgid "PROFESSIONAL"
+msgstr "ባለሙያ"
+
+msgid "Job details"
+msgstr "የስራ ዝርዝሮች"
+
+msgid "Scheduled"
+msgstr "የተያዘለት ቀን"
+
+msgid "Estimate"
+msgstr "ግምት"
+
+msgid "Description"
+msgstr "መግለጫ"
+
+msgid "Worker note"
+msgstr "የባለሙያው ማስታወሻ"
+
+msgid "Cancelled"
+msgstr "ተሰርዟል"
+
+msgid "Customer review"
+msgstr "የደንበኛ ግምገማ"
+
+msgid "Quality"
+msgstr "ጥራት"
+
+msgid "Punctuality"
+msgstr "ሰዓት አክባሪነት"
+
+msgid "Communication"
+msgstr "ግንኙነት"
+
+msgid "Professionalism"
+msgstr "ሙያዊ ስነምግባር"
+
+msgid "Timeline"
+msgstr "የጊዜ ሰሌዳ"
+
+msgid "No events."
+msgstr "ምንም ክስተት የለም።"
+
+msgid "Payment"
+msgstr "ክፍያ"
+
+msgid "Quoted price"
+msgstr "የቀረበ ዋጋ"
+
+msgid "Final price"
+msgstr "የመጨረሻ ዋጋ"
+
+msgid "Platform fee"
+msgstr "የመድረክ ክፍያ"
+
+msgid "Professional earns"
+msgstr "ባለሙያው የሚያገኘው"
+
+msgid "Method"
+msgstr "ዘዴ"
+
+msgid "Paid at"
+msgstr "የተከፈለበት ጊዜ"
+
+msgid "Amount due"
+msgstr "የሚከፈል መጠን"
+
+msgid "Record payment"
+msgstr "ክፍያ መዝግብ"
+
+msgid "Mark as paid"
+msgstr "እንደተከፈለ ምልክት አድርግ"
+
+msgid "Cancel booking"
+msgstr "ቀጠሮውን ሰርዝ"
+
+msgid "Both the customer and the professional will be notified."
+msgstr "ደንበኛውም ባለሙያውም ማሳወቂያ ይደርሳቸዋል።"
+
+msgid "Open dispute"
+msgstr "ክፍት ቅሬታ"
+
+msgid "Contact both parties by phone to resolve it. Refunds and adjustments are recorded in the Django admin."
+msgstr "ለመፍታት ሁለቱንም ወገኖች በስልክ ያነጋግሩ። ተመላሽ ገንዘብ እና ማስተካከያዎች በDjango አስተዳደር ይመዘገባሉ።"
+
+msgid "Open in admin"
+msgstr "በአስተዳደር ክፈት"
+
+msgid "Every job on the platform, from request to payment."
+msgstr "በመድረኩ ላይ ያለ እያንዳንዱ ስራ፣ ከጥያቄ እስከ ክፍያ።"
+
+msgid "Reference, title, customer or professional"
+msgstr "ማጣቀሻ፣ ርዕስ፣ ደንበኛ ወይም ባለሙያ"
+
+msgid "All services"
+msgstr "ሁሉም አገልግሎቶች"
+
+msgid "Any payment"
+msgstr "ማንኛውም ክፍያ"
+
+msgid "Paid"
+msgstr "ተከፍሏል"
+
+msgid "Unpaid"
+msgstr "ያልተከፈለ"
+
+msgid "Job"
+msgstr "ስራ"
+
+msgid "No bookings match"
+msgstr "የሚዛመድ ቀጠሮ የለም"
+
+msgid "Try another filter."
+msgstr "ሌላ ማጣሪያ ይሞክሩ።"
+
+msgid "The categories customers browse in the app."
+msgstr "ደንበኞች በመተግበሪያው የሚያስሱዋቸው ምድቦች።"
+
+msgid "New service"
+msgstr "አዲስ አገልግሎት"
+
+msgid "Amharic"
+msgstr "አማርኛ"
+
+msgid "Order"
+msgstr "ቅደም ተከተል"
+
+msgid "Edit service"
+msgstr "አገልግሎቱን አስተካክል"
+
+msgid "Shown in the app's service grid and search filters."
+msgstr "በመተግበሪያው የአገልግሎት ዝርዝር እና የፍለጋ ማጣሪያዎች ላይ ይታያል።"
+
+msgid "Visible in the app"
+msgstr "በመተግበሪያው ላይ ይታያል"
+
+msgid "Browse icons ↗"
+msgstr "አዶዎችን ያስሱ ↗"
+
+msgid "Save service"
+msgstr "አገልግሎቱን አስቀምጥ"
+
+msgid "Name (English)"
+msgstr "ስም (እንግሊዝኛ)"
+
+msgid "Name (Amharic)"
+msgstr "ስም (አማርኛ)"
+
+msgid "Short description"
+msgstr "አጭር መግለጫ"
+
+msgid "Icon"
+msgstr "አዶ"
+
+msgid "Color"
+msgstr "ቀለም"
+
+msgid "Display order"
+msgstr "የማሳያ ቅደም ተከተል"
+
+msgid "Ionicons name, e.g. construct-outline, camera-outline, car-outline."
+msgstr "የIonicons ስም፣ ለምሳሌ construct-outline፣ camera-outline፣ car-outline።"
+
+msgid "“%(name)s” saved."
+msgstr "“%(name)s” ተቀምጧል።"
+
+msgid "Review degrees, TVET/COC certificates, licenses and trainings uploaded by professionals."
+msgstr "ባለሙያዎች የጫኗቸውን ዲግሪዎች፣ የቴክኒክና ሙያ/COC ሰርተፊኬቶች፣ ፈቃዶች እና ስልጠናዎች ይገምግሙ።"
+
+msgid "Waiting for review"
+msgstr "ግምገማ በመጠባበቅ ላይ"
+
+msgid "Approved"
+msgstr "ጸድቋል"
+
+msgid "Rejected"
+msgstr "ውድቅ ተደርጓል"
+
+msgid "reviewed by"
+msgstr "የገመገመው"
+
+msgid "Document"
+msgstr "ሰነድ"
+
+msgid "No file"
+msgstr "ፋይል የለም"
+
+msgid "Approve"
+msgstr "አጽድቅ"
+
+msgid "Rejection reason"
+msgstr "ውድቅ የተደረገበት ምክንያት"
+
+msgid "Nothing here"
+msgstr "እዚህ ምንም የለም"
+
+msgid "No credentials in this list."
+msgstr "በዚህ ዝርዝር ውስጥ ማስረጃ የለም።"
+
+msgid "uploaded %(t)s ago"
+msgstr "ከ%(t)s በፊት የተጫነ"
+
+msgid "Paid plans for professionals and agencies."
+msgstr "ለባለሙያዎች እና ለኤጀንሲዎች የሚከፈልባቸው እቅዶች።"
+
+msgid "Active paid subscriptions value"
+msgstr "የንቁ የሚከፈልባቸው ምዝገባዎች ዋጋ"
+
+msgid "Worker"
+msgstr "ባለሙያ"
+
+msgid "/month"
+msgstr "/በወር"
+
+msgid "/mo"
+msgstr "/በወር"
+
+msgid "Free"
+msgstr "ነጻ"
+
+msgid "fee"
+msgstr "ክፍያ"
+
+msgid "active jobs"
+msgstr "ንቁ ስራዎች"
+
+msgid "unlimited jobs"
+msgstr "ያልተገደበ ስራ"
+
+msgid "Active members"
+msgstr "ንቁ አባላት"
+
+msgid "Edit plan"
+msgstr "እቅዱን አስተካክል"
+
+msgid "Member"
+msgstr "አባል"
+
+msgid "Plan"
+msgstr "እቅድ"
+
+msgid "Cycle"
+msgstr "ዙር"
+
+msgid "Payment ref"
+msgstr "የክፍያ ማጣቀሻ"
+
+msgid "Period"
+msgstr "ጊዜ"
+
+msgid "Confirm payment"
+msgstr "ክፍያውን አረጋግጥ"
+
+msgid "No subscriptions"
+msgstr "ምዝገባ የለም"
+
+msgid "Membership"
+msgstr "አባልነት"
+
+msgid "Membership plans"
+msgstr "የአባልነት እቅዶች"
+
+msgid "Full administrator"
+msgstr "ሙሉ አስተዳዳሪ"
+
+msgid "Staff member"
+msgstr "የሰራተኛ አባል"
+
+msgid "Member since"
+msgstr "አባል ከሆኑ ጀምሮ"
+
+msgid "Last sign-in"
+msgstr "ለመጨረሻ ጊዜ የገቡት"
+
+msgid "Personal information"
+msgstr "የግል መረጃ"
+
+msgid "This is how you appear to the rest of the team."
+msgstr "ለሌሎች የቡድን አባላት የሚታዩት በዚህ መልኩ ነው።"
+
+msgid "Profile photo"
+msgstr "የመገለጫ ፎቶ"
+
+msgid "JPG or PNG, square works best."
+msgstr "JPG ወይም PNG፤ ካሬ ቅርጽ ይመረጣል።"
+
+msgid "Upload"
+msgstr "ጫን"
+
+msgid "Used for the console and for notifications you receive."
+msgstr "ለኮንሶሉ እና ለሚደርሱዎት ማሳወቂያዎች ጥቅም ላይ ይውላል።"
+
+msgid "Save changes"
+msgstr "ለውጦችን አስቀምጥ"
+
+msgid "Security"
+msgstr "ደህንነት"
+
+msgid "Change your password. You will stay signed in on this device."
+msgstr "የይለፍ ቃልዎን ይቀይሩ። በዚህ መሳሪያ ላይ እንደገቡ ይቆያሉ።"
+
+msgid "Change password"
+msgstr "የይለፍ ቃል ቀይር"
+
+msgid "Account"
+msgstr "መለያ"
+
+msgid "Role"
+msgstr "ሚና"
+
+msgid "Credentials you reviewed"
+msgstr "የገመገሟቸው ማስረጃዎች"
+
+msgid "Phone verified"
+msgstr "ስልክ ተረጋግጧል"
+
+msgid "Your profile has been updated."
+msgstr "መገለጫዎ ተዘምኗል።"
+
+msgid "Your password has been changed."
+msgstr "የይለፍ ቃልዎ ተቀይሯል።"
+
+msgid "Hide abusive or fake reviews. Ratings recalculate automatically."
+msgstr "ተሳዳቢ ወይም ሐሰተኛ ግምገማዎችን ይደብቁ። ደረጃዎች በራስ-ሰር እንደገና ይሰላሉ።"
+
+msgid "Rating distribution"
+msgstr "የደረጃ ስርጭት"
+
+msgid "Total reviews"
+msgstr "ጠቅላላ ግምገማዎች"
+
+msgid "Hidden only"
+msgstr "የተደበቁ ብቻ"
+
+msgid "Reply:"
+msgstr "ምላሽ፦"
+
+msgid "No reviews match"
+msgstr "የሚዛመድ ግምገማ የለም"
+
+msgid "Review shown; rating recalculated."
+msgstr "ግምገማው ታይቷል፤ ደረጃው እንደገና ተሰልቷል።"
+
+msgid "Review hidden; rating recalculated."
+msgstr "ግምገማው ተደብቋል፤ ደረጃው እንደገና ተሰልቷል።"
+
+msgid "Edit user"
+msgstr "ተጠቃሚን አስተካክል"
+
+msgid "Joined"
+msgstr "የተቀላቀሉት"
+
+msgid "Professional profile"
+msgstr "የባለሙያ መገለጫ"
+
+msgid "Access"
+msgstr "መዳረሻ"
+
+msgid "Control whether this person can sign in, and whether they can open the console."
+msgstr "ይህ ሰው መግባት ይችል እንደሆነ እና ኮንሶሉን መክፈት ይችል እንደሆነ ይቆጣጠሩ።"
+
+msgid "You can't change this for your own account."
+msgstr "ይህንን ለራስዎ መለያ መቀየር አይችሉም።"
+
+msgid "Reset password"
+msgstr "የይለፍ ቃል ዳግም አስጀምር"
+
+msgid "Add user"
+msgstr "ተጠቃሚ ጨምር"
+
+msgid "Create an account for a customer, professional, agency owner or staff member."
+msgstr "ለደንበኛ፣ ለባለሙያ፣ ለኤጀንሲ ባለቤት ወይም ለሰራተኛ መለያ ይፍጠሩ።"
+
+msgid "Account type"
+msgstr "የመለያ አይነት"
+
+msgid "This decides what the person can do on Degaf."
+msgstr "ይህ ሰውዬው በደጋፍ ላይ ምን ማድረግ እንደሚችል ይወስናል።"
+
+msgid "Books and rates professionals in the app."
+msgstr "በመተግበሪያው ባለሙያዎችን ይቀጥራል እና ደረጃ ይሰጣል።"
+
+msgid "Offers services and receives bookings."
+msgstr "አገልግሎት ይሰጣል እና ቀጠሮዎችን ይቀበላል።"
+
+msgid "Manages a team of professionals."
+msgstr "የባለሙያዎችን ቡድን ያስተዳድራል።"
+
+msgid "Can sign in to this console."
+msgstr "ወደዚህ ኮንሶል መግባት ይችላል።"
+
+msgid "The phone number is used to sign in."
+msgstr "ለመግባት ስልክ ቁጥሩ ጥቅም ላይ ይውላል።"
+
+msgid "They can complete the rest of their profile in the app."
+msgstr "የቀረውን መገለጫቸውን በመተግበሪያው ማጠናቀቅ ይችላሉ።"
+
+msgid "The agency is created with this person as the owner."
+msgstr "ኤጀንሲው ይህን ሰው ባለቤት አድርጎ ይፈጠራል።"
+
+msgid "At least 8 characters, not only numbers and not a common password."
+msgstr "ቢያንስ 8 ቁምፊዎች፣ ቁጥሮች ብቻ ያልሆነ እና የተለመደ ያልሆነ የይለፍ ቃል።"
+
+msgid "Create account"
+msgstr "መለያ ፍጠር"
+
+msgid "Users"
+msgstr "ተጠቃሚዎች"
+
+msgid "Customers, professionals, agency owners and staff."
+msgstr "ደንበኞች፣ ባለሙያዎች፣ የኤጀንሲ ባለቤቶች እና ሰራተኞች።"
+
+msgid "Name, phone or email"
+msgstr "ስም፣ ስልክ ወይም ኢሜይል"
+
+msgid "User"
+msgstr "ተጠቃሚ"
+
+msgid "Location"
+msgstr "አካባቢ"
+
+msgid "Last login"
+msgstr "ለመጨረሻ ጊዜ የገቡት"
+
+msgid "Staff"
+msgstr "ሰራተኛ"
+
+msgid "Deactivated"
+msgstr "ተሰናክሏል"
+
+msgid "Deactivate"
+msgstr "አሰናክል"
+
+msgid "Activate"
+msgstr "አንቃ"
+
+msgid "No users found"
+msgstr "ተጠቃሚ አልተገኘም"
+
+msgid "Account created for %(name)s."
+msgstr "ለ%(name)s መለያ ተፈጥሯል።"
+
+msgid "Only a full administrator can edit this account."
+msgstr "ይህንን መለያ ማስተካከል የሚችለው ሙሉ አስተዳዳሪ ብቻ ነው።"
+
+msgid "Changes saved for %(name)s."
+msgstr "የ%(name)s ለውጦች ተቀምጠዋል።"
+
+msgid "You cannot deactivate your own account."
+msgstr "የራስዎን መለያ ማሰናከል አይችሉም።"
+
+msgid "%(name)s activated."
+msgstr "%(name)s ነቅቷል።"
+
+msgid "%(name)s deactivated."
+msgstr "%(name)s ተሰናክሏል።"
+
+msgid "Recalculate stats"
+msgstr "ስታቲስቲክስ እንደገና አስላ"
+
+msgid "Suspend profile"
+msgstr "መገለጫውን አግድ"
+
+msgid "Verify professional"
+msgstr "ባለሙያውን አረጋግጥ"
+
+msgid "success rate"
+msgstr "የስኬት መጠን"
+
+msgid "completed jobs"
+msgstr "የተጠናቀቁ ስራዎች"
+
+msgid "ranking score"
+msgstr "የደረጃ ነጥብ"
+
+msgid "Education"
+msgstr "ትምህርት"
+
+msgid "Experience"
+msgstr "ልምድ"
+
+msgid "years"
+msgstr "ዓመት"
+
+msgid "Rate"
+msgstr "ዋጋ"
+
+msgid "Works for"
+msgstr "የሚሰራበት"
+
+msgid "Independent"
+msgstr "ራሱን የቻለ"
+
+msgid "Available"
+msgstr "ዝግጁ"
+
+msgid "Languages"
+msgstr "ቋንቋዎች"
+
+msgid "Profile views"
+msgstr "የመገለጫ እይታዎች"
+
+msgid "View ID document"
+msgstr "የመታወቂያ ሰነድ ይመልከቱ"
+
+msgid "Reason sent to the worker"
+msgstr "ለባለሙያው የሚላክ ምክንያት"
+
+msgid "Education & certificates"
+msgstr "ትምህርት እና ሰርተፊኬቶች"
+
+msgid "documents"
+msgstr "ሰነዶች"
+
+msgid "View document ↗"
+msgstr "ሰነዱን ይመልከቱ ↗"
+
+msgid "Skilled, no certificates uploaded"
+msgstr "ክህሎት ያለው፣ ሰርተፊኬት አልተጫነም"
+
+msgid "Verify skilled workers after checking their ID."
+msgstr "ክህሎት ያላቸውን ባለሙያዎች መታወቂያቸውን ካረጋገጡ በኋላ ያረጋግጡ።"
+
+msgid "All →"
+msgstr "ሁሉም →"
+
+msgid "Latest reviews"
+msgstr "የቅርብ ጊዜ ግምገማዎች"
+
+msgid "Moderate →"
+msgstr "ቁጥጥር →"
+
+msgid "No reviews yet."
+msgstr "እስካሁን ግምገማ የለም።"
+
+msgid "worker profiles"
+msgstr "የባለሙያ መገለጫዎች"
+
+msgid "verify, suspend and inspect performance."
+msgstr "ያረጋግጡ፣ ያግዱ እና አፈጻጸምን ይመርምሩ።"
+
+msgid "Name, phone or headline"
+msgstr "ስም፣ ስልክ ወይም ርዕስ"
+
+msgid "Any education"
+msgstr "ማንኛውም ትምህርት"
+
+msgid "Independent & agency"
+msgstr "ራሳቸውን የቻሉ እና የኤጀንሲ"
+
+msgid "Newest"
+msgstr "አዲሶቹ"
+
+msgid "Ranking"
+msgstr "ደረጃ"
+
+msgid "Most jobs"
+msgstr "ብዙ ስራ የሰሩ"
+
+msgid "Success rate"
+msgstr "የስኬት መጠን"
+
+msgid "Success"
+msgstr "ስኬት"
+
+msgid "No professionals found"
+msgstr "ባለሙያ አልተገኘም"
+
+msgid "Try a different search or filter."
+msgstr "ሌላ ፍለጋ ወይም ማጣሪያ ይሞክሩ።"
+
+msgid "%(name)s is now verified."
+msgstr "%(name)s አሁን ተረጋግጠዋል።"
+
+msgid "Verification rejected for %(name)s."
+msgstr "የ%(name)s ማረጋገጫ ውድቅ ተደርጓል።"
+
+msgid "Profile activated."
+msgstr "መገለጫው ነቅቷል።"
+
+msgid "Profile suspended."
+msgstr "መገለጫው ታግዷል።"
+
+msgid "Rating, success rate and ranking recalculated."
+msgstr "ደረጃ፣ የስኬት መጠን እና ደረጃ አሰጣጥ እንደገና ተሰልተዋል።"
+
+msgid "Approved “%(title)s”."
+msgstr "“%(title)s” ጸድቋል።"
+
+msgid "Rejected “%(title)s”."
+msgstr "“%(title)s” ውድቅ ተደርጓል።"
+
+msgid "%(name)s verified."
+msgstr "%(name)s ተረጋግጧል።"
+
+msgid "%(name)s rejected."
+msgstr "%(name)s ውድቅ ተደርጓል።"
+
+msgid "%(name)s suspended."
+msgstr "%(name)s ታግዷል።"
+
+msgid "%(ref)s cancelled."
+msgstr "%(ref)s ተሰርዟል።"
+
+msgid "Payment recorded for %(ref)s."
+msgstr "ለ%(ref)s ክፍያ ተመዝግቧል።"
+
+msgid "%(plan)s activated for %(name)s."
+msgstr "%(plan)s ለ%(name)s ነቅቷል።"
+
+msgid "Subscription cancelled."
+msgstr "ምዝገባው ተሰርዟል።"
+
+msgid "Go to homepage"
+msgstr "ወደ መነሻ ገጽ"
+
+msgid "Staff console"
+msgstr "የሰራተኞች ኮንሶል"
+
+msgid "How it works"
+msgstr "እንዴት እንደሚሰራ"
+
+msgid "For professionals"
+msgstr "ለባለሙያዎች"
+
+msgid "Staff login"
+msgstr "የሰራተኞች መግቢያ"
+
+msgid "Get the app"
+msgstr "መተግበሪያውን ያውርዱ"
+
+msgid "Verified professionals in Addis Ababa"
+msgstr "በአዲስ አበባ የተረጋገጡ ባለሙያዎች"
+
+msgid "The right hands for"
+msgstr "ለእያንዳንዱ ስራ"
+
+msgid "every job."
+msgstr "ትክክለኛ እጆች።"
+
+msgid "Book trusted painters, mechanics, décor specialists, photographers, babysitters and more. Every professional is rated by real customers, and their success rate is shown up front."
+msgstr "የታመኑ ቀለም ቀቢዎችን፣ መካኒኮችን፣ የዲኮር ባለሙያዎችን፣ ፎቶግራፈሮችን፣ ሞግዚቶችን እና ሌሎችንም ይቅጠሩ። እያንዳንዱ ባለሙያ በእውነተኛ ደንበኞች ደረጃ የተሰጠው ሲሆን የስኬት መጠኑም ከመጀመሪያው ይታያል።"
+
+msgid "Get it on"
+msgstr "ያውርዱ ከ"
+
+msgid "Google Play"
+msgstr "Google Play"
+
+msgid "Download on the"
+msgstr "ያውርዱ ከ"
+
+msgid "App Store"
+msgstr "App Store"
+
+msgid "jobs completed"
+msgstr "የተጠናቀቁ ስራዎች"
+
+msgid "average rating"
+msgstr "አማካይ ደረጃ"
+
+msgid "Job completed"
+msgstr "ስራው ተጠናቋል"
+
+msgid "Interior painting · 5★"
+msgstr "የቤት ውስጥ ቀለም ቅብ · 5★"
+
+msgid "verified pros"
+msgstr "የተረጋገጡ ባለሙያዎች"
+
+msgid "Degrees, COC & licenses checked"
+msgstr "ዲግሪዎች፣ COC እና ፈቃዶች ተረጋግጠዋል"
+
+msgid "Whatever you need, someone skilled is ready"
+msgstr "የሚፈልጉት ምንም ይሁን፣ ብቁ ባለሙያ ዝግጁ ነው"
+
+msgid "From fixing your car to decorating your wedding, find skilled professionals for every service."
+msgstr "መኪናዎን ከማስጠገን እስከ ሰርግዎን ማስዋብ ድረስ፣ ለእያንዳንዱ አገልግሎት ብቁ ባለሙያዎችን ያግኙ።"
+
+msgid "Book with confidence in three steps"
+msgstr "በሶስት ደረጃዎች በልበ ሙሉነት ይቅጠሩ"
+
+msgid "Find"
+msgstr "ያግኙ"
+
+msgid "Search by service and filter by verified status, education, rating, price, or agency vs. independent."
+msgstr "በአገልግሎት ይፈልጉ፣ በማረጋገጫ፣ በትምህርት፣ በደረጃ፣ በዋጋ ወይም በኤጀንሲ/በግል ያጣሩ።"
+
+msgid "Book"
+msgstr "ይቅጠሩ"
+
+msgid "Pick a date, describe the job and see the estimated price. The professional confirms, and then you can call them directly."
+msgstr "ቀን ይምረጡ፣ ስራውን ይግለጹ እና የሚገመተውን ዋጋ ይመልከቱ። ባለሙያው ሲያረጋግጥ በቀጥታ መደወል ይችላሉ።"
+
+msgid "Pay & rate"
+msgstr "ይክፈሉ እና ደረጃ ይስጡ"
+
+msgid "Pay with cash, telebirr, CBE Birr or Chapa once the job is done, then rate it to help others choose."
+msgstr "ስራው ሲጠናቀቅ በጥሬ ገንዘብ፣ በቴሌብር፣ በCBE ብር ወይም በቻፓ ይክፈሉ፤ ከዚያም ሌሎች እንዲመርጡ ደረጃ ይስጡ።"
+
+msgid "Top rated"
+msgstr "ከፍተኛ ደረጃ"
+
+msgid "Professionals customers love"
+msgstr "ደንበኞች የሚወዷቸው ባለሙያዎች"
+
+msgid "Ranked by rating, reliability, experience and verification."
+msgstr "በደረጃ፣ በአስተማማኝነት፣ በልምድ እና በማረጋገጫ የተደረደሩ።"
+
+msgid "yrs experience"
+msgstr "ዓመት ልምድ"
+
+msgid "For professionals & agencies"
+msgstr "ለባለሙያዎች እና ለኤጀንሲዎች"
+
+msgid "Grow your work with Degaf"
+msgstr "ስራዎን በደጋፍ ያሳድጉ"
+
+msgid "Degree holder, TVET graduate or skilled by experience: if you're good at what you do, there's a place for you."
+msgstr "የዲግሪ ባለቤት፣ የቴክኒክና ሙያ ምሩቅ ወይም በልምድ የተካኑ ይሁኑ፤ በሙያዎ ጎበዝ ከሆኑ ቦታ አለዎት።"
+
+msgid "Show your credentials"
+msgstr "ማስረጃዎችዎን ያሳዩ"
+
+msgid "Upload degrees, COC certificates and licenses to earn the verified badge."
+msgstr "የተረጋገጠ ምልክት ለማግኘት ዲግሪዎችን፣ የCOC ሰርተፊኬቶችን እና ፈቃዶችን ይጫኑ።"
+
+msgid "Build your reputation"
+msgstr "ስምዎን ይገንቡ"
+
+msgid "Every completed job raises your rating, success rate and ranking."
+msgstr "እያንዳንዱ የተጠናቀቀ ስራ ደረጃዎን፣ የስኬት መጠንዎን እና ደረጃ አሰጣጥዎን ያሳድጋል።"
+
+msgid "Agencies & companies welcome"
+msgstr "ኤጀንሲዎች እና ኩባንያዎች እንኳን ደህና መጡ"
+
+msgid "Manage your whole team, their bookings and revenue in one dashboard."
+msgstr "ቡድንዎን፣ ቀጠሮዎቻቸውን እና ገቢያቸውን በአንድ ዳሽቦርድ ያስተዳድሩ።"
+
+msgid "Your Degaf profile"
+msgstr "የደጋፍ መገለጫዎ"
+
+msgid "Verification"
+msgstr "ማረጋገጫ"
+
+msgid "Gold"
+msgstr "ወርቅ"
+
+msgid "This month"
+msgstr "በዚህ ወር"
+
+msgid "Plans that grow with you"
+msgstr "ከእርስዎ ጋር የሚያድጉ እቅዶች"
+
+msgid "Start free. Upgrade to pay less commission, get featured and take more jobs."
+msgstr "በነጻ ይጀምሩ። ያነሰ ኮሚሽን ለመክፈል፣ ጎልተው ለመታየት እና ብዙ ስራ ለመውሰድ ያሳድጉ።"
+
+msgid "platform fee per job"
+msgstr "የመድረክ ክፍያ በአንድ ስራ"
+
+msgid "Get the job done by someone you can trust."
+msgstr "ስራዎን በሚያምኑት ሰው ያሰሩ።"
+
+msgid "Download Degaf and book a verified professional in minutes."
+msgstr "ደጋፍን ያውርዱ እና የተረጋገጠ ባለሙያ በደቂቃዎች ውስጥ ይቅጠሩ።"
+
+msgid "Degaf connects customers with skilled, verified professionals and the agencies they work for."
+msgstr "ደጋፍ ደንበኞችን ከብቁ፣ ከተረጋገጡ ባለሙያዎች እና ከሚሰሩባቸው ኤጀንሲዎች ጋር ያገናኛል።"
+
+msgid "Browse services"
+msgstr "አገልግሎቶችን ያስሱ"
+
+msgid "Join Degaf"
+msgstr "ደጋፍን ይቀላቀሉ"
+
+msgid "For agencies"
+msgstr "ለኤጀንሲዎች"
+
+msgid "Platform"
+msgstr "መድረክ"
+
+msgid "API documentation"
+msgstr "የAPI ሰነዶች"
+
+msgid "All rights reserved."
+msgstr "መብቱ በህግ የተጠበቀ ነው።"
+
+msgid "Made in Addis Ababa 🇪🇹"
+msgstr "በአዲስ አበባ የተሰራ 🇪🇹"
+
+msgid "Worker / Professional"
+msgstr "ባለሙያ"
+
+msgid "Agency / Company"
+msgstr "ኤጀንሲ / ኩባንያ"
+
+msgid "Platform Admin"
+msgstr "የመድረክ አስተዳዳሪ"
+
+msgid "English"
+msgstr "English"
+
+msgid "አማርኛ (Amharic)"
+msgstr "አማርኛ"
+
+msgid "Pending review"
+msgstr "ግምገማ በመጠባበቅ ላይ"
+
+msgid "Company"
+msgstr "ኩባንያ"
+
+msgid "Agency invited worker"
+msgstr "ኤጀንሲው ባለሙያውን ጋብዟል"
+
+msgid "Worker requested to join"
+msgstr "ባለሙያው ለመቀላቀል ጠይቋል"
+
+msgid "Pending"
+msgstr "በመጠባበቅ ላይ"
+
+msgid "Accepted"
+msgstr "ተቀባይነት አግኝቷል"
+
+msgid "Declined"
+msgstr "ውድቅ ተደርጓል"
+
+msgid "In progress"
+msgstr "በሂደት ላይ"
+
+msgid "Completed"
+msgstr "ተጠናቋል"
+
+msgid "Disputed"
+msgstr "ቅሬታ ቀርቧል"
+
+msgid "Cash"
+msgstr "ጥሬ ገንዘብ"
+
+msgid "telebirr"
+msgstr "ቴሌብር"
+
+msgid "CBE Birr"
+msgstr "CBE ብር"
+
+msgid "Chapa"
+msgstr "ቻፓ"
+
+msgid "Bank transfer"
+msgstr "የባንክ ዝውውር"
+
+msgid "Refunded"
+msgstr "ተመላሽ ተደርጓል"
+
+msgid "Admin"
+msgstr "አስተዳዳሪ"
+
+msgid "Silver"
+msgstr "ብር"
+
+msgid "Platinum"
+msgstr "ፕላቲኒየም"
+
+msgid "Workers"
+msgstr "ባለሙያዎች"
+
+msgid "Agencies & Companies"
+msgstr "ኤጀንሲዎች እና ኩባንያዎች"
+
+msgid "Pending payment"
+msgstr "ክፍያ በመጠባበቅ ላይ"
+
+msgid "Active"
+msgstr "ንቁ"
+
+msgid "Expired"
+msgstr "ጊዜው አልፎበታል"
+
+msgid "Monthly"
+msgstr "ወርሃዊ"
+
+msgid "Yearly"
+msgstr "ዓመታዊ"
+
+msgid "Booking"
+msgstr "ቀጠሮ"
+
+msgid "Review"
+msgstr "ግምገማ"
+
+msgid "Skilled (no formal certificate)"
+msgstr "ክህሎት ያለው (መደበኛ ሰርተፊኬት የሌለው)"
+
+msgid "Short training certificate"
+msgstr "የአጭር ጊዜ ስልጠና ሰርተፊኬት"
+
+msgid "TVET / Vocational certificate"
+msgstr "የቴክኒክና ሙያ ሰርተፊኬት"
+
+msgid "Diploma"
+msgstr "ዲፕሎማ"
+
+msgid "Bachelor's degree"
+msgstr "የመጀመሪያ ዲግሪ"
+
+msgid "Master's degree or higher"
+msgstr "ሁለተኛ ዲግሪ ወይም ከዚያ በላይ"
+
+msgid "Under an agency"
+msgstr "በኤጀንሲ ስር"
+
+msgid "Under a company"
+msgstr "በኩባንያ ስር"
+
+msgid "per hour"
+msgstr "በሰዓት"
+
+msgid "per day"
+msgstr "በቀን"
+
+msgid "per job"
+msgstr "በስራ"
+
+msgid "Unverified"
+msgstr "ያልተረጋገጠ"
+
+msgid "University degree"
+msgstr "የዩኒቨርሲቲ ዲግሪ"
+
+msgid "Certificate (TVET / COC)"
+msgstr "ሰርተፊኬት (ቴክኒክና ሙያ / COC)"
+
+msgid "Training / Course"
+msgstr "ስልጠና / ኮርስ"
+
+msgid "Professional / Driving license"
+msgstr "የሙያ / የመንጃ ፈቃድ"
+
+msgid "Award / Recognition"
+msgstr "ሽልማት / እውቅና"
+
+msgid "Other"
+msgstr "ሌላ"
+
+msgid "Professional / worker"
+msgstr "ባለሙያ"
+
+msgid "Agency or company owner"
+msgstr "የኤጀንሲ ወይም የኩባንያ ባለቤት"
+
+msgid "Staff member (console access)"
+msgstr "ሰራተኛ (የኮንሶል መዳረሻ)"
+
+msgid "Another account already uses this %(field)s."
+msgstr "ሌላ መለያ ይህንን %(field)s እየተጠቀመ ነው።"
+
+msgid "phone number"
+msgstr "ስልክ ቁጥር"
+
+msgid "email"
+msgstr "ኢሜይል"
+
+msgid "First name"
+msgstr "ስም"
+
+msgid "Last name"
+msgstr "የአባት ስም"
+
+msgid "Phone number"
+msgstr "ስልክ ቁጥር"
+
+msgid "City"
+msgstr "ከተማ"
+
+msgid "Sub-city"
+msgstr "ክፍለ ከተማ"
+
+msgid "Confirm password"
+msgstr "የይለፍ ቃል ያረጋግጡ"
+
+msgid "Full administrator rights"
+msgstr "ሙሉ የአስተዳዳሪ መብቶች"
+
+msgid "Can manage everything, including other staff."
+msgstr "ሌሎች ሰራተኞችን ጨምሮ ሁሉንም ማስተዳደር ይችላል።"
+
+msgid "Main service"
+msgstr "ዋና አገልግሎት"
+
+msgid "Professional headline"
+msgstr "የሙያ ርዕስ"
+
+msgid "Years of experience"
+msgstr "የልምድ ዓመታት"
+
+msgid "Rate (ETB)"
+msgstr "ዋጋ (ብር)"
+
+msgid "Charged"
+msgstr "የሚከፈለው"
+
+msgid "Agency / company name"
+msgstr "የኤጀንሲ / የኩባንያ ስም"
+
+msgid "Business type"
+msgstr "የንግድ አይነት"
+
+msgid "Business license number"
+msgstr "የንግድ ፈቃድ ቁጥር"
+
+msgid "Mark as verified now"
+msgstr "አሁን እንደተረጋገጠ ምልክት አድርግ"
+
+msgid "Only if you have already checked their documents."
+msgstr "ሰነዶቻቸውን አስቀድመው ካረጋገጡ ብቻ።"
+
+msgid "The two passwords don't match."
+msgstr "ሁለቱ የይለፍ ቃሎች አይመሳሰሉም።"
+
+msgid "Choose the main service for this professional."
+msgstr "ለዚህ ባለሙያ ዋናውን አገልግሎት ይምረጡ።"
+
+msgid "Enter the agency or company name."
+msgstr "የኤጀንሲውን ወይም የኩባንያውን ስም ያስገቡ።"
+
+msgid "New password"
+msgstr "አዲስ የይለፍ ቃል"
+
+msgid "Leave empty to keep the current password."
+msgstr "የአሁኑን የይለፍ ቃል ለማቆየት ባዶ ይተዉት።"
+
+msgid "Account is active"
+msgstr "መለያው ንቁ ነው"
+
+msgid "Can access the console"
+msgstr "ኮንሶሉን መጠቀም ይችላል"
+
+msgid "Phone number verified"
+msgstr "ስልክ ቁጥሩ ተረጋግጧል"
+
+msgid "Edit agency"
+msgstr "ኤጀንሲውን አርትዕ"
+
+msgid "View agency"
+msgstr "ኤጀንሲውን ይመልከቱ"
+
+msgid "Company profile"
+msgstr "የድርጅት መገለጫ"
+
+msgid "Contact & location"
+msgstr "አድራሻ እና አካባቢ"
+
+msgid "Legal & verification"
+msgstr "ሕጋዊ ሰነዶች እና ማረጋገጫ"
+
+msgid "Business license and tax details used to verify the company."
+msgstr "ድርጅቱን ለማረጋገጥ የሚያገለግሉ የንግድ ፈቃድ እና የግብር መረጃዎች።"
+
+msgid "Payments"
+msgstr "ክፍያዎች"
+
+msgid "Broadcast"
+msgstr "የጅምላ መልዕክት"
+
+msgid "Settings"
+msgstr "ቅንብሮች"
+
+msgid "For cash or bank transfers received outside the app. Online payments are confirmed by Chapa automatically."
+msgstr "ከመተግበሪያው ውጭ ለተቀበሉ ጥሬ ገንዘብ ወይም የባንክ ዝውውሮች። የኦንላይን ክፍያዎች በቻፓ በራስ-ሰር ይረጋገጣሉ።"
+
+msgid "Online payment attempts"
+msgstr "የኦንላይን ክፍያ ሙከራዎች"
+
+msgid "Resolve dispute"
+msgstr "ቅሬታውን ይፍቱ"
+
+msgid "Call both parties, then record the decision. Both will be notified."
+msgstr "ሁለቱንም ወገኖች ደውለው ያነጋግሩ፣ ከዚያም ውሳኔውን ይመዝግቡ። ሁለቱም ማሳወቂያ ይደርሳቸዋል።"
+
+msgid "Decision notes (shared with both parties)"
+msgstr "የውሳኔ ማስታወሻ (ለሁለቱም ወገኖች ይላካል)"
+
+msgid "Mark the job as completed?"
+msgstr "ሥራው እንደተጠናቀቀ ይመዝገብ?"
+
+msgid "Side with professional · mark completed"
+msgstr "ለባለሙያው ይወስኑ · እንደተጠናቀቀ ይመዝገብ"
+
+msgid "Cancel this booking?"
+msgstr "ይህ ቀጠሮ ይሰረዝ?"
+
+msgid "Side with customer · cancel booking"
+msgstr "ለደንበኛው ይወስኑ · ቀጠሮውን ይሰርዙ"
+
+msgid "Mark the payment as refunded when cancelling"
+msgstr "ሲሰረዝ ክፍያው እንደተመለሰ ይመዝገብ"
+
+msgid "Broadcast message"
+msgstr "የጅምላ መልዕክት"
+
+msgid "Send an in-app notification (and push, when enabled) to a group of users."
+msgstr "ለተጠቃሚዎች ቡድን የመተግበሪያ ማሳወቂያ ይላኩ (ፑሽ ሲበራ በፑሽም)።"
+
+msgid "Send this message now?"
+msgstr "ይህ መልዕክት አሁን ይላክ?"
+
+msgid "Audience"
+msgstr "ተቀባዮች"
+
+msgid "Send message"
+msgstr "መልዕክት ላክ"
+
+msgid "Recent broadcasts"
+msgstr "የቅርብ ጊዜ መልዕክቶች"
+
+msgid "recipients"
+msgstr "ተቀባዮች"
+
+msgid "read"
+msgstr "ተነብቧል"
+
+msgid "No broadcasts yet."
+msgstr "እስካሁን ምንም መልዕክት አልተላከም።"
+
+msgid "New plan"
+msgstr "አዲስ ጥቅል"
+
+msgid "Replace file"
+msgstr "ፋይሉን ይቀይሩ"
+
+msgid "Click to upload"
+msgstr "ለመጫን ይጫኑ"
+
+msgid "JPG, PNG or PDF · max 8 MB"
+msgstr "JPG, PNG ወይም PDF · እስከ 8 MB"
+
+msgid "JPG, PNG or WebP · max 8 MB"
+msgstr "JPG, PNG ወይም WebP · እስከ 8 MB"
+
+msgid "View current file"
+msgstr "አሁን ያለውን ፋይል ይመልከቱ"
+
+msgid "Remove"
+msgstr "አስወግድ"
+
+msgid "Verify with Chapa"
+msgstr "በቻፓ አረጋግጥ"
+
+msgid "Checkout page"
+msgstr "የክፍያ ገጽ"
+
+msgid "Transaction"
+msgstr "ግብይት"
+
+msgid "Chapa reference"
+msgstr "የቻፓ መለያ ቁጥር"
+
+msgid "Gateway fee"
+msgstr "የክፍያ መግቢያ ክፍያ"
+
+msgid "Purpose"
+msgstr "ዓላማ"
+
+msgid "Created"
+msgstr "የተፈጠረበት"
+
+msgid "Last verified"
+msgstr "መጨረሻ የተረጋገጠው"
+
+msgid "Payer"
+msgstr "ከፋይ"
+
+msgid "Paid for"
+msgstr "የተከፈለው ለ"
+
+msgid "Online payments through Chapa: telebirr, CBE Birr, M-Pesa and cards."
+msgstr "በቻፓ የሚፈጸሙ የኦንላይን ክፍያዎች፦ ቴሌብር፣ ሲቢኢ ብር፣ ኤም-ፔሳ እና ካርዶች።"
+
+msgid "Gateway settings"
+msgstr "የክፍያ መግቢያ ቅንብሮች"
+
+msgid "Chapa is not connected yet. Add CHAPA_SECRET_KEY to the .env file to accept online payments."
+msgstr "ቻፓ ገና አልተገናኘም። የኦንላይን ክፍያ ለመቀበል CHAPA_SECRET_KEY ን በ .env ፋይል ውስጥ ያክሉ።"
+
+msgid "How to connect"
+msgstr "እንዴት እንደሚገናኝ"
+
+msgid "Total collected"
+msgstr "ጠቅላላ የተሰበሰበ"
+
+msgid "successful payments"
+msgstr "የተሳኩ ክፍያዎች"
+
+msgid "waiting for confirmation"
+msgstr "ማረጋገጫ በመጠባበቅ ላይ"
+
+msgid "Gateway fees"
+msgstr "የክፍያ መግቢያ ክፍያዎች"
+
+msgid "Reference, customer, phone or booking"
+msgstr "መለያ ቁጥር፣ ደንበኛ፣ ስልክ ወይም ቀጠሮ"
+
+msgid "All payments"
+msgstr "ሁሉም ክፍያዎች"
+
+msgid "For"
+msgstr "ለ"
+
+msgid "No payments yet"
+msgstr "እስካሁን ምንም ክፍያ የለም"
+
+msgid "Online payments will appear here as customers pay through Chapa."
+msgstr "ደንበኞች በቻፓ ሲከፍሉ የኦንላይን ክፍያዎች እዚህ ይታያሉ።"
+
+msgid "By payment method"
+msgstr "በክፍያ ዘዴ"
+
+msgid "No data yet."
+msgstr "እስካሁን መረጃ የለም።"
+
+msgid "Every payment is verified with Chapa before a booking or membership is updated."
+msgstr "ቀጠሮ ወይም አባልነት ከመዘመኑ በፊት እያንዳንዱ ክፍያ በቻፓ ይረጋገጣል።"
+
+msgid "New membership plan"
+msgstr "አዲስ የአባልነት ጥቅል"
+
+msgid "Prices, commission and benefits. Changes apply to new subscriptions."
+msgstr "ዋጋዎች፣ ኮሚሽን እና ጥቅሞች። ለውጦች ለአዳዲስ ምዝገባዎች ተፈጻሚ ይሆናሉ።"
+
+msgid "Pricing"
+msgstr "ዋጋ"
+
+msgid "Paid online through Chapa. Set both prices to 0 for a free plan."
+msgstr "በቻፓ በኦንላይን ይከፈላል። ለነፃ ጥቅል ሁለቱንም ዋጋዎች 0 ያድርጉ።"
+
+msgid "Limits & benefits"
+msgstr "ገደቦች እና ጥቅሞች"
+
+msgid "Save plan"
+msgstr "ጥቅሉን አስቀምጥ"
+
+msgid "Filter by stars"
+msgstr "በኮከብ አጣራ"
+
+msgid "Visibility"
+msgstr "ታይነት"
+
+msgid "Settings & integrations"
+msgstr "ቅንብሮች እና ውህደቶች"
+
+msgid "Keys are read from the server's .env file and never shown in full."
+msgstr "ቁልፎቹ ከአገልጋዩ .env ፋይል ይነበባሉ፤ መቼም ሙሉ በሙሉ አይታዩም።"
+
+msgid "Connected · test mode"
+msgstr "ተገናኝቷል · የሙከራ ሁነታ"
+
+msgid "Connected · live"
+msgstr "ተገናኝቷል · ቀጥታ"
+
+msgid "Not connected"
+msgstr "አልተገናኘም"
+
+msgid "Online payments for bookings and memberships: telebirr, CBE Birr, M-Pesa, Amole and cards."
+msgstr "ለቀጠሮዎች እና ለአባልነት የኦንላይን ክፍያዎች፦ ቴሌብር፣ ሲቢኢ ብር፣ ኤም-ፔሳ፣ አሞሌ እና ካርዶች።"
+
+msgid "Secret key"
+msgstr "ሚስጥራዊ ቁልፍ"
+
+msgid "Public key"
+msgstr "የሕዝብ ቁልፍ"
+
+msgid "Webhook secret"
+msgstr "የዌብሁክ ሚስጥር"
+
+msgid "Set"
+msgstr "ተቀምጧል"
+
+msgid "Not set"
+msgstr "አልተቀመጠም"
+
+msgid "Webhook URL — paste this in the Chapa dashboard"
+msgstr "የዌብሁክ አድራሻ — ይህንን በቻፓ ዳሽቦርድ ውስጥ ይለጥፉ"
+
+msgid "Copy"
+msgstr "ቅዳ"
+
+msgid "Return page"
+msgstr "የመመለሻ ገጽ"
+
+msgid "Add these lines to backend/.env and restart the server:"
+msgstr "እነዚህን መስመሮች backend/.env ውስጥ ያክሉ እና አገልጋዩን እንደገና ያስጀምሩ፦"
+
+msgid "Connected"
+msgstr "ተገናኝቷል"
+
+msgid "Stores profile photos, certificates, ID documents, portfolio and agency logos."
+msgstr "የመገለጫ ፎቶዎችን፣ የምስክር ወረቀቶችን፣ መታወቂያዎችን፣ የሥራ ናሙናዎችን እና የኤጀንሲ አርማዎችን ያከማቻል።"
+
+msgid "Cloud name"
+msgstr "የክላውድ ስም"
+
+msgid "Folder"
+msgstr "አቃፊ"
+
+msgid "Storage now"
+msgstr "አሁን ያለው ማከማቻ"
+
+msgid "Local server disk (media/)"
+msgstr "የአገልጋዩ ዲስክ (media/)"
+
+msgid "Copy the API environment variable from the Cloudinary dashboard into backend/.env:"
+msgstr "የ API environment variable ን ከ Cloudinary ዳሽቦርድ ገልብጠው backend/.env ውስጥ ያስገቡ፦"
+
+msgid "Site address"
+msgstr "የድረ-ገጽ አድራሻ"
+
+msgid "Currency"
+msgstr "ገንዘብ"
+
+msgid "Default commission"
+msgstr "መደበኛ ኮሚሽን"
+
+msgid "Review window"
+msgstr "የግምገማ ጊዜ"
+
+msgid "days"
+msgstr "ቀናት"
+
+msgid "Active plans"
+msgstr "ንቁ ጥቅሎች"
+
+msgid "Manage"
+msgstr "አስተዳድር"
+
+msgid "Mode"
+msgstr "ሁነታ"
+
+msgid "Development (DEBUG)"
+msgstr "የልማት ሁነታ (DEBUG)"
+
+msgid "Production"
+msgstr "የሥራ ሁነታ"
+
+msgid "Push notifications"
+msgstr "ፑሽ ማሳወቂያዎች"
+
+msgid "On"
+msgstr "በርቷል"
+
+msgid "Off"
+msgstr "ጠፍቷል"
+
+msgid "Developer admin"
+msgstr "የገንቢ አስተዳደር"
+
+msgid "Edit profile"
+msgstr "መገለጫን አርትዕ"
+
+msgid "Edit professional"
+msgstr "ባለሙያውን አርትዕ"
+
+msgid "Cloudinary is not connected, so uploads are stored on this server. Add CLOUDINARY_URL to the .env file to store them in Cloudinary."
+msgstr "Cloudinary አልተገናኘም፤ ስለዚህ ፋይሎች በዚህ አገልጋይ ላይ ይቀመጣሉ። በ Cloudinary ለማከማቸት CLOUDINARY_URL ን በ .env ፋይል ውስጥ ያክሉ።"
+
+msgid "Photo & account"
+msgstr "ፎቶ እና መለያ"
+
+msgid "The person's name, contact details and profile photo."
+msgstr "የግለሰቡ ስም፣ የመገኛ መረጃ እና የመገለጫ ፎቶ።"
+
+msgid "Professional details"
+msgstr "የሙያ ዝርዝሮች"
+
+msgid "What customers see on the profile."
+msgstr "ደንበኞች በመገለጫው ላይ የሚያዩት።"
+
+msgid "Services & skills"
+msgstr "አገልግሎቶች እና ክህሎቶች"
+
+msgid "Pricing, area & availability"
+msgstr "ዋጋ፣ የሥራ ክልል እና ዝግጁነት"
+
+msgid "Verification & visibility"
+msgstr "ማረጋገጫ እና ታይነት"
+
+msgid "Upload the ID used to verify this professional."
+msgstr "ይህንን ባለሙያ ለማረጋገጥ የሚያገለግለውን መታወቂያ ይጫኑ።"
+
+msgid "Certificates & documents"
+msgstr "የምስክር ወረቀቶች እና ሰነዶች"
+
+msgid "Open"
+msgstr "ክፈት"
+
+msgid "Remove this document?"
+msgstr "ይህ ሰነድ ይወገድ?"
+
+msgid "No certificates or documents yet."
+msgstr "እስካሁን ምንም የምስክር ወረቀት ወይም ሰነድ የለም።"
+
+msgid "Add certificate or document"
+msgstr "የምስክር ወረቀት ወይም ሰነድ ያክሉ"
+
+msgid "Upload document"
+msgstr "ሰነድ ጫን"
+
+msgid "Portfolio"
+msgstr "የሥራ ናሙናዎች"
+
+msgid "Remove this photo?"
+msgstr "ይህ ፎቶ ይወገድ?"
+
+msgid "No portfolio photos yet."
+msgstr "እስካሁን ምንም የሥራ ናሙና ፎቶ የለም።"
+
+msgid "Add portfolio photo"
+msgstr "የሥራ ናሙና ፎቶ ያክሉ"
+
+msgid "Upload photo"
+msgstr "ፎቶ ጫን"
+
+msgid "Completed jobs"
+msgstr "የተጠናቀቁ ሥራዎች"
+
+msgid "Payment successful"
+msgstr "ክፍያው ተሳክቷል"
+
+msgid "Thank you! Your payment has been received and confirmed."
+msgstr "እናመሰግናለን! ክፍያዎ ተቀብሏል እና ተረጋግጧል።"
+
+msgid "Payment processing"
+msgstr "ክፍያው በሂደት ላይ ነው"
+
+msgid "We are waiting for confirmation from Chapa. This usually takes a few seconds."
+msgstr "ከቻፓ ማረጋገጫ እየጠበቅን ነው። ይህ አብዛኛውን ጊዜ ጥቂት ሰከንዶችን ይወስዳል።"
+
+msgid "Payment not completed"
+msgstr "ክፍያው አልተጠናቀቀም"
+
+msgid "Return to the Degaf app"
+msgstr "ወደ ደጋፍ መተግበሪያ ይመለሱ"
+
+msgid "Check again"
+msgstr "እንደገና አረጋግጥ"
+
+msgid "Payments are processed securely by Chapa."
+msgstr "ክፍያዎች በቻፓ ደህንነቱ በተጠበቀ መንገድ ይስተናገዳሉ።"
+
+msgid "Booking payment"
+msgstr "የቀጠሮ ክፍያ"
+
+msgid "Membership payment"
+msgstr "የአባልነት ክፍያ"
+
+msgid "Successful"
+msgstr "የተሳካ"
+
+msgid "Failed"
+msgstr "ያልተሳካ"
+
+msgid "Chapa reference / ref_id"
+msgstr "የቻፓ መለያ / ref_id"
+
+msgid "e.g. telebirr, cbebirr, card"
+msgstr "ለምሳሌ ቴሌብር፣ ሲቢኢ ብር፣ ካርድ"
+
+msgid "Fee charged by Chapa"
+msgstr "በቻፓ የተወሰደ ክፍያ"
+
+msgid "File is too large. Maximum size is %(n)s MB."
+msgstr "ፋይሉ በጣም ትልቅ ነው። ከፍተኛው መጠን %(n)s MB ነው።"
+
+msgid "Skills"
+msgstr "ክህሎቶች"
+
+msgid "Separate with commas, e.g. Interior painting, Wall putty"
+msgstr "በኮማ ይለዩ፣ ለምሳሌ የውስጥ ቀለም ቅብ፣ ፑቲ"
+
+msgid "Languages spoken"
+msgstr "የሚናገራቸው ቋንቋዎች"
+
+msgid "e.g. Amharic, English"
+msgstr "ለምሳሌ አማርኛ፣ እንግሊዝኛ"
+
+msgid "All services offered"
+msgstr "የሚሰጣቸው አገልግሎቶች በሙሉ"
+
+msgid "National ID / Kebele ID"
+msgstr "ብሔራዊ መታወቂያ / የቀበሌ መታወቂያ"
+
+msgid "Headline"
+msgstr "አጭር መግለጫ"
+
+msgid "Qualification"
+msgstr "የትምህርት ደረጃ"
+
+msgid "Works as"
+msgstr "የሥራ ሁኔታ"
+
+msgid "Agency / company"
+msgstr "ኤጀንሲ / ድርጅት"
+
+msgid "Price unit"
+msgstr "የዋጋ መለኪያ"
+
+msgid "Service radius (km)"
+msgstr "የአገልግሎት ክልል (ኪ.ሜ)"
+
+msgid "Available for new jobs"
+msgstr "ለአዳዲስ ሥራዎች ዝግጁ"
+
+msgid "Working hours"
+msgstr "የሥራ ሰዓት"
+
+msgid "Verification status"
+msgstr "የማረጋገጫ ሁኔታ"
+
+msgid "Featured on the home screen"
+msgstr "በመነሻ ገጽ ላይ ተለይቶ ይታይ"
+
+msgid "Profile is active"
+msgstr "መገለጫው ንቁ ነው"
+
+msgid "One line shown under the name, e.g. “Interior painter with 8 years experience”."
+msgstr "ከስሙ ስር የሚታይ አንድ መስመር፣ ለምሳሌ “የ8 ዓመት ልምድ ያለው የውስጥ ቀለም ቀቢ”።"
+
+msgid "e.g. Mon–Sat, 8am–6pm"
+msgstr "ለምሳሌ ሰኞ–ቅዳሜ፣ 2:00–12:00"
+
+msgid "Choose the agency this professional works for."
+msgstr "ባለሙያው የሚሠራበትን ኤጀንሲ ይምረጡ።"
+
+msgid "Certificate / document photo"
+msgstr "የምስክር ወረቀት / ሰነድ ፎቶ"
+
+msgid "JPG, PNG or PDF, up to 8 MB."
+msgstr "JPG, PNG ወይም PDF፣ እስከ 8 MB።"
+
+msgid "Title"
+msgstr "ርዕስ"
+
+msgid "Institution"
+msgstr "ተቋም"
+
+msgid "Field of study"
+msgstr "የትምህርት መስክ"
+
+msgid "Year obtained"
+msgstr "የተገኘበት ዓመት"
+
+msgid "Expires on"
+msgstr "የሚያበቃበት ቀን"
+
+msgid "Photo"
+msgstr "ፎቶ"
+
+msgid "Completed on"
+msgstr "የተጠናቀቀበት ቀን"
+
+msgid "Founded"
+msgstr "የተመሠረተበት"
+
+msgid "Logo"
+msgstr "አርማ"
+
+msgid "Cover image"
+msgstr "የሽፋን ምስል"
+
+msgid "License number"
+msgstr "የፈቃድ ቁጥር"
+
+msgid "TIN number"
+msgstr "የግብር ከፋይ መለያ ቁጥር (TIN)"
+
+msgid "Features"
+msgstr "ጥቅሞች"
+
+msgid "One benefit per line. Shown in the app."
+msgstr "በእያንዳንዱ መስመር አንድ ጥቅም። በመተግበሪያው ውስጥ ይታያል።"
+
+msgid "Plan name"
+msgstr "የጥቅሉ ስም"
+
+msgid "Code"
+msgstr "ኮድ"
+
+msgid "Tier"
+msgstr "ደረጃ"
+
+msgid "Tagline"
+msgstr "መፈክር"
+
+msgid "Monthly price (ETB)"
+msgstr "ወርሃዊ ዋጋ (ብር)"
+
+msgid "Yearly price (ETB)"
+msgstr "ዓመታዊ ዋጋ (ብር)"
+
+msgid "Commission (%)"
+msgstr "ኮሚሽን (%)"
+
+msgid "Active jobs at a time"
+msgstr "በአንድ ጊዜ ንቁ ሥራዎች"
+
+msgid "Services allowed"
+msgstr "የተፈቀዱ አገልግሎቶች"
+
+msgid "Team members (agencies)"
+msgstr "የቡድን አባላት (ለኤጀንሲዎች)"
+
+msgid "Search boost"
+msgstr "የፍለጋ ቅድሚያ"
+
+msgid "Featured listing"
+msgstr "ተለይቶ መታየት"
+
+msgid "Verified badge"
+msgstr "የተረጋገጠ ምልክት"
+
+msgid "Analytics"
+msgstr "ትንታኔ"
+
+msgid "Available to buy"
+msgstr "ለግዢ ክፍት"
+
+msgid "Unique code, e.g. worker-gold"
+msgstr "ልዩ ኮድ፣ ለምሳሌ worker-gold"
+
+msgid "0 = unlimited"
+msgstr "0 = ገደብ የለውም"
+
+msgid "Taken from each completed booking."
+msgstr "ከእያንዳንዱ የተጠናቀቀ ቀጠሮ ይወሰዳል።"
+
+msgid "Everyone"
+msgstr "ሁሉም"
+
+msgid "Agency owners"
+msgstr "የኤጀንሲ ባለቤቶች"
+
+msgid "Verified professionals only"
+msgstr "የተረጋገጡ ባለሙያዎች ብቻ"
+
+msgid "Send to"
+msgstr "ተቀባይ"
+
+msgid "City (optional)"
+msgstr "ከተማ (አማራጭ)"
+
+msgid "Leave empty to reach every city."
+msgstr "ሁሉንም ከተሞች ለመድረስ ባዶ ይተዉት።"
+
+msgid "%(name)s's profile was saved."
+msgstr "የ%(name)s መገለጫ ተቀምጧል።"
+
+msgid "Please fix the highlighted fields."
+msgstr "እባክዎ ምልክት የተደረገባቸውን መስኮች ያስተካክሉ።"
+
+msgid "Document “%(title)s” added."
+msgstr "ሰነድ “%(title)s” ተጨምሯል።"
+
+msgid "Document removed."
+msgstr "ሰነዱ ተወግዷል።"
+
+msgid "Photo added to the portfolio."
+msgstr "ፎቶው ወደ የሥራ ናሙናዎች ተጨምሯል።"
+
+msgid "Photo removed."
+msgstr "ፎቶው ተወግዷል።"
+
+msgid "Plan “%(name)s” saved."
+msgstr "ጥቅል “%(name)s” ተቀምጧል።"
+
+msgid "Dispute on %(ref)s resolved."
+msgstr "በ%(ref)s ላይ ያለው ቅሬታ ተፈትቷል።"
+
+msgid "Chapa confirmed the payment."
+msgstr "ቻፓ ክፍያውን አረጋግጧል።"
+
+msgid "Chapa reports this payment as: %(s)s"
+msgstr "ቻፓ የዚህን ክፍያ ሁኔታ እንዲህ ይገልጻል፦ %(s)s"
+
+msgid "Message sent to %(n)s people."
+msgstr "መልዕክቱ ለ%(n)s ሰዎች ተልኳል።"
+
+msgid "Reset PIN"
+msgstr "ፒን ቀይር"
+
+msgid "Staff sign in to the console with a password."
+msgstr "ሠራተኞች ወደ ኮንሶሉ በይለፍ ቃል ይገባሉ።"
+
+msgid "This user signs in to the mobile app with a 6-digit PIN. Setting a new one also unlocks the account."
+msgstr "ይህ ተጠቃሚ ወደ ሞባይል መተግበሪያው በ6 አሃዝ ፒን ይገባል። አዲስ ፒን ማዘጋጀት የተቆለፈውን መለያም ይከፍታል።"
+
+msgid "Afaan Oromoo"
+msgstr "Afaan Oromoo"
+
+msgid "العربية (Arabic)"
+msgstr "العربية (ዓረብኛ)"
+
+msgid "App users sign in with a PIN of exactly 6 digits."
+msgstr "የመተግበሪያ ተጠቃሚዎች በትክክል 6 አሃዝ ባለው ፒን ይገባሉ።"
+
+msgid "This PIN is too easy to guess (like 123456 or 121212). Choose another one."
+msgstr "ይህ ፒን በቀላሉ የሚገመት ነው (እንደ 123456 ወይም 121212)። ሌላ ይምረጡ።"
+
+msgid "PIN or password"
+msgstr "ፒን ወይም የይለፍ ቃል"
+
+msgid "App users: a 6-digit PIN. Console staff: a strong password (8+ characters)."
+msgstr "የመተግበሪያ ተጠቃሚዎች፦ 6 አሃዝ ፒን። የኮንሶል ሠራተኞች፦ ጠንካራ የይለፍ ቃል (8+ ፊደላት)።"
+
+msgid "Confirm PIN or password"
+msgstr "ፒን ወይም የይለፍ ቃል ያረጋግጡ"
+
+msgid "The two entries don't match."
+msgstr "ሁለቱ ግቤቶች አይመሳሰሉም።"
+
+msgid "New PIN"
+msgstr "አዲስ ፒን"
+
+msgid "Leave empty to keep the current PIN."
+msgstr "የአሁኑን ፒን ለማቆየት ባዶ ይተዉት።"
+
+msgid "Leave empty to keep the current password. At least 8 characters, not only numbers."
+msgstr "የአሁኑን የይለፍ ቃል ለማቆየት ባዶ ይተዉት። ቢያንስ 8 ፊደላት፣ ቁጥሮች ብቻ ያልሆኑ።"
+
+msgid "Leave empty to keep the current PIN. The user signs in to the app with these 6 digits."
+msgstr "የአሁኑን ፒን ለማቆየት ባዶ ይተዉት። ተጠቃሚው በእነዚህ 6 አሃዞች ወደ መተግበሪያው ይገባል።"
+
+msgid "Edit banner"
+msgstr "ባነር አርትዕ"
+
+msgid "New banner"
+msgstr "አዲስ ባነር"
+
+msgid "App banners"
+msgstr "የመተግበሪያ ባነሮች"
+
+msgid "Text"
+msgstr "ጽሑፍ"
+
+msgid "Keep it short: the title fits on two lines on a phone."
+msgstr "አጭር ያድርጉት፤ ርዕሱ በስልክ ላይ በሁለት መስመር ይገባል።"
+
+msgid "Design"
+msgstr "ዲዛይን"
+
+msgid "Link & audience"
+msgstr "አገናኝ እና ተመልካቾች"
+
+msgid "Save banner"
+msgstr "ባነሩን አስቀምጥ"
+
+msgid "Preview in the app"
+msgstr "በመተግበሪያው ላይ ቅድመ እይታ"
+
+msgid "Slides at the top of the app home screen. Target an audience, schedule dates and link to a service, professional or plan."
+msgstr "በመተግበሪያው መነሻ ገጽ አናት ላይ የሚታዩ ስላይዶች። ተመልካቾችን ይምረጡ፣ ቀን ያዘጋጁ እና ከአገልግሎት፣ ከባለሙያ ወይም ከጥቅል ጋር ያገናኙ።"
+
+msgid "live now"
+msgstr "አሁን የሚታዩ"
+
+msgid "in total"
+msgstr "በአጠቃላይ"
+
+msgid "Live"
+msgstr "እየታየ"
+
+msgid "views"
+msgstr "ዕይታዎች"
+
+msgid "taps"
+msgstr "ንክኪዎች"
+
+msgid "Delete this banner?"
+msgstr "ይህ ባነር ይሰረዝ?"
+
+msgid "No banners yet"
+msgstr "እስካሁን ምንም ባነር የለም"
+
+msgid "Create the first slide for the app home screen."
+msgstr "ለመተግበሪያው መነሻ ገጽ የመጀመሪያውን ስላይድ ይፍጠሩ።"
+
+msgid "Look in the app"
+msgstr "በመተግበሪያው ላይ ያለው ገጽታ"
+
+msgid "Upload an illustration (a square PNG with a transparent background looks best, e.g. a 3D icon). Without one, the icon and colour below are used."
+msgstr "ምስል ይጫኑ (ግልጽ ዳራ ያለው ካሬ PNG ይመረጣል፣ ለምሳሌ 3D አዶ)። ምስል ከሌለ ከታች ያለው አዶ እና ቀለም ጥቅም ላይ ይውላል።"
+
+msgid "Or type any Ionicons name:"
+msgstr "ወይም ማንኛውንም የIonicons ስም ይጻፉ፦"
+
+msgid "pros"
+msgstr "ባለሙያዎች"
+
+msgid "Open the current location in Google Maps"
+msgstr "የአሁኑን ቦታ በGoogle Maps ይክፈቱ"
+
+msgid "Guests (not signed in)"
+msgstr "እንግዶች (ያልገቡ)"
+
+msgid "No link"
+msgstr "አገናኝ የለም"
+
+msgid "Service category"
+msgstr "የአገልግሎት ምድብ"
+
+msgid "Search"
+msgstr "ፍለጋ"
+
+msgid "Web address"
+msgstr "የድረ-ገጽ አድራሻ"
+
+msgid "Navy"
+msgstr "ባሕር ኃይል ሰማያዊ"
+
+msgid "Teal"
+msgstr "አረንጓዴ-ሰማያዊ"
+
+msgid "Purple"
+msgstr "ሐምራዊ"
+
+msgid "Coral"
+msgstr "ኮራል"
+
+msgid "title"
+msgstr "ርዕስ"
+
+msgid "title (Amharic)"
+msgstr "ርዕስ (አማርኛ)"
+
+msgid "subtitle"
+msgstr "ንዑስ ርዕስ"
+
+msgid "subtitle (Amharic)"
+msgstr "ንዑስ ርዕስ (አማርኛ)"
+
+msgid "button text"
+msgstr "የቁልፍ ጽሑፍ"
+
+msgid "button text (Amharic)"
+msgstr "የቁልፍ ጽሑፍ (አማርኛ)"
+
+msgid "image"
+msgstr "ምስል"
+
+msgid "Optional. Wide picture (about 1200×560). Without it, a branded design is used."
+msgstr "አማራጭ። ሰፊ ምስል (ወደ 1200×560 ገደማ)። ከሌለ የደጋፍ ዲዛይን ጥቅም ላይ ይውላል።"
+
+msgid "icon"
+msgstr "አዶ"
+
+msgid "Ionicons name for the design"
+msgstr "ለዲዛይኑ የIonicons ስም"
+
+msgid "colour"
+msgstr "ቀለም"
+
+msgid "opens"
+msgstr "የሚከፍተው"
+
+msgid "link target"
+msgstr "የአገናኝ መድረሻ"
+
+msgid "Category slug, professional ID, agency ID, search words or web address."
+msgstr "የምድብ ኮድ፣ የባለሙያ መለያ፣ የኤጀንሲ መለያ፣ የፍለጋ ቃላት ወይም የድረ-ገጽ አድራሻ።"
+
+msgid "shown to"
+msgstr "የሚታየው ለ"
+
+msgid "starts"
+msgstr "ይጀምራል"
+
+msgid "ends"
+msgstr "ያበቃል"
+
+msgid "order"
+msgstr "ቅደም ተከተል"
+
+msgid "active"
+msgstr "ንቁ"
+
+msgid "Map latitude"
+msgstr "የካርታ ኬክሮስ"
+
+msgid "Map longitude"
+msgstr "የካርታ ኬንትሮስ"
+
+msgid "e.g. 9.0108. In Google Maps, long-press the spot and copy the numbers."
+msgstr "ለምሳሌ 9.0108። በGoogle Maps ቦታውን ረጅም ጊዜ ተጭነው ቁጥሮቹን ይቅዱ።"
+
+msgid "e.g. 38.7613"
+msgstr "ለምሳሌ 38.7613"
+
+msgid "Enter where this banner should open."
+msgstr "ይህ ባነር የሚከፍተውን ያስገቡ።"
+
+msgid "The end must be after the start."
+msgstr "ማብቂያው ከመጀመሪያው በኋላ መሆን አለበት።"
+
+msgid "Illustration"
+msgstr "ምስል"
+
+msgid "Banner “%(t)s” saved."
+msgstr "ባነር “%(t)s” ተቀምጧል።"
+
+msgid "Banner shown in the app."
+msgstr "ባነሩ በመተግበሪያው ላይ ይታያል።"
+
+msgid "Banner hidden."
+msgstr "ባነሩ ተደብቋል።"
+
+msgid "Banner deleted."
+msgstr "ባነሩ ተሰርዟል።"
+
+msgid "Map location"
+msgstr "የካርታ ቦታ"
+
+msgid "The office location shown on the NearBy map. Team members who chose “use agency location” move with it."
+msgstr "በአቅራቢያ ካርታ ላይ የሚታየው የቢሮ ቦታ። “የኤጀንሲውን ቦታ ተጠቀም” የመረጡ የቡድን አባላት ከእሱ ጋር ይንቀሳቀሳሉ።"
+
+msgid "Live map"
+msgstr "ቀጥታ ካርታ"
+
+msgid "Commission"
+msgstr "ኮሚሽን"
+
+msgid "Live trip"
+msgstr "ቀጥታ ጉዞ"
+
+msgid "Job location"
+msgstr "የሥራው ቦታ"
+
+msgid "Money"
+msgstr "ገንዘብ"
+
+msgid "1 · Booking fee"
+msgstr "1 · የማስያዣ ክፍያ"
+
+msgid "Paid online to Degaf when booking"
+msgstr "ቀጠሮ ሲያዝ በኦንላይን ለደጋፍ የሚከፈል"
+
+msgid "2 · Rest to the professional"
+msgstr "2 · ቀሪው ለባለሙያው"
+
+msgid "Payout"
+msgstr "ክፍያ ለባለሙያ"
+
+msgid "Refund the booking fee"
+msgstr "የማስያዣ ክፍያውን ይመልሱ"
+
+msgid "Refund through Chapa"
+msgstr "በቻፓ በኩል ይመልሱ"
+
+msgid "How it was refunded (e.g. telebirr transfer ref)"
+msgstr "እንዴት እንደተመለሰ (ለምሳሌ የቴሌብር ማስተላለፊያ ቁጥር)"
+
+msgid "I refunded it manually"
+msgstr "በእጅ መልሼዋለሁ"
+
+msgid "The customer paid the rest online, but the professional has no payout account yet. Send the money, then record it here."
+msgstr "ደንበኛው ቀሪውን በኦንላይን ከፍለዋል፣ ነገር ግን ባለሙያው እስካሁን የክፍያ መቀበያ ሒሳብ የላቸውም። ገንዘቡን ይላኩና እዚህ ይመዝግቡት።"
+
+msgid "Transfer reference"
+msgstr "የማስተላለፊያ ቁጥር"
+
+msgid "Mark as paid out"
+msgstr "እንደተከፈለ ምልክት አድርግ"
+
+msgid "left"
+msgstr "ቀርቷል"
+
+msgid "min"
+msgstr "ደቂቃ"
+
+msgid "updated"
+msgstr "የተዘመነው"
+
+msgid "%(fee)s must go back to the customer. Chapa's own transaction fee is not refunded by Chapa."
+msgstr "%(fee)s ለደንበኛው መመለስ አለበት። የቻፓ የራሱ የግብይት ክፍያ በቻፓ አይመለስም።"
+
+msgid "Pay %(amount)s to the professional"
+msgstr "%(amount)s ለባለሙያው ይክፈሉ"
+
+msgid "All money states"
+msgstr "ሁሉም የገንዘብ ሁኔታዎች"
+
+msgid "Refund due"
+msgstr "የሚመለስ ገንዘብ"
+
+msgid "Payout due"
+msgstr "ለባለሙያ የሚከፈል"
+
+msgid "Booking fee"
+msgstr "የማስያዣ ክፍያ"
+
+msgid "Rest"
+msgstr "ቀሪው"
+
+msgid "Commission settings"
+msgstr "የኮሚሽን ቅንብሮች"
+
+msgid "Commission & booking fee"
+msgstr "ኮሚሽን እና የማስያዣ ክፍያ"
+
+msgid "Customers book by paying the booking fee online. The rest of the job price goes straight to the professional after the job, in cash or with Chapa."
+msgstr "ደንበኞች የማስያዣ ክፍያውን በኦንላይን ከፍለው ያስይዛሉ። ቀሪው የሥራ ዋጋ ከሥራው በኋላ በጥሬ ገንዘብ ወይም በቻፓ በቀጥታ ለባለሙያው ይሄዳል።"
+
+msgid "Fees collected this month"
+msgstr "በዚህ ወር የተሰበሰቡ ክፍያዎች"
+
+msgid "All time"
+msgstr "ከመጀመሪያው ጀምሮ"
+
+msgid "Refunds due"
+msgstr "የሚመለሱ ክፍያዎች"
+
+msgid "Refunded so far"
+msgstr "እስካሁን የተመለሰ"
+
+msgid "Open list"
+msgstr "ዝርዝሩን ክፈት"
+
+msgid "Payouts due"
+msgstr "ለባለሙያዎች የሚከፈሉ"
+
+msgid "Paid online, no payout account"
+msgstr "በኦንላይን ተከፍሏል፣ የክፍያ መቀበያ ሒሳብ የለም"
+
+msgid "Waiting for the fee"
+msgstr "ክፍያውን በመጠበቅ ላይ"
+
+msgid "Charged on the estimated job price when the customer books."
+msgstr "ደንበኛው ሲያስይዝ በግምታዊው የሥራ ዋጋ ላይ ይሰላል።"
+
+msgid "Rules"
+msgstr "ደንቦች"
+
+msgid "Chapa is not connected yet. On a DEBUG server the app uses a test checkout so you can try the whole flow; add the Chapa keys on Settings before going live."
+msgstr "ቻፓ ገና አልተገናኘም። በDEBUG አገልጋይ ላይ መተግበሪያው ሙሉውን ሂደት እንዲሞክሩ የሙከራ ክፍያ ይጠቀማል፤ በቀጥታ ከመጀመርዎ በፊት የቻፓ ቁልፎችን በቅንብሮች ውስጥ ያክሉ።"
+
+msgid "Save commission settings"
+msgstr "የኮሚሽን ቅንብሮችን አስቀምጥ"
+
+msgid "Example"
+msgstr "ምሳሌ"
+
+msgid "Job price (ETB)"
+msgstr "የሥራ ዋጋ (ብር)"
+
+msgid "Customer pays now to book"
+msgstr "ደንበኛው ለማስያዝ አሁን የሚከፍለው"
+
+msgid "Paid to the professional after the job"
+msgstr "ከሥራው በኋላ ለባለሙያው የሚከፈል"
+
+msgid "Service overrides below change the rate for that service."
+msgstr "ከታች ያሉት የአገልግሎት ልዩ መጠኖች የዚያን አገልግሎት መጠን ይቀይራሉ።"
+
+msgid "Service overrides"
+msgstr "የአገልግሎት ልዩ መጠኖች"
+
+msgid "Edit services"
+msgstr "አገልግሎቶችን አስተካክል"
+
+msgid "No overrides: every service uses the default rate. Set one on a service's edit page."
+msgstr "ልዩ መጠን የለም፦ ሁሉም አገልግሎቶች መደበኛውን መጠን ይጠቀማሉ። በአገልግሎቱ ማስተካከያ ገጽ ላይ ያስቀምጡ።"
+
+msgid "Cancelled after %(m)s minutes unpaid"
+msgstr "ለ%(m)s ደቂቃ ሳይከፈል በመቆየቱ ተሰርዟል"
+
+msgid "Booking fees collected:"
+msgstr "የተሰበሰቡ የማስያዣ ክፍያዎች፦"
+
+msgid "click a pin for details"
+msgstr "ለዝርዝር ምልክቱን ይጫኑ"
+
+msgid "Verified only"
+msgstr "የተረጋገጡ ብቻ"
+
+msgid "Current location"
+msgstr "የአሁኑ ቦታ"
+
+msgid "Pinned on map"
+msgstr "በካርታ ላይ የተመረጠ"
+
+msgid "Agency location"
+msgstr "የኤጀንሲው ቦታ"
+
+msgid "Area default"
+msgstr "የአካባቢው መደበኛ ቦታ"
+
+msgid "on the map"
+msgstr "በካርታው ላይ"
+
+msgid "Open profile"
+msgstr "መገለጫውን ክፈት"
+
+msgid "Change"
+msgstr "ቀይር"
+
+msgid "No location yet."
+msgstr "እስካሁን ቦታ የለም።"
+
+msgid "Search a place, street or landmark…"
+msgstr "ቦታ፣ መንገድ ወይም ምልክት ይፈልጉ…"
+
+msgid "Map"
+msgstr "ካርታ"
+
+msgid "Satellite"
+msgstr "ሳተላይት"
+
+msgid "My current location"
+msgstr "የአሁኑ ቦታዬ"
+
+msgid "Use agency location"
+msgstr "የኤጀንሲውን ቦታ ተጠቀም"
+
+msgid "Click the map or drag the pin to set the exact place."
+msgstr "ትክክለኛውን ቦታ ለማስቀመጥ ካርታውን ይጫኑ ወይም ምልክቱን ይጎትቱ።"
+
+msgid "Use my current location"
+msgstr "የአሁኑን ቦታዬን ተጠቀም"
+
+msgid "Sub-city:"
+msgstr "ክፍለ ከተማ፦"
+
+msgid "Location access is blocked in this browser. Allow it from the address bar, or search / click the map."
+msgstr "በዚህ አሳሽ የቦታ ፈቃድ ታግዷል። ከአድራሻ አሞሌው ይፍቀዱ፣ ወይም ይፈልጉ / ካርታውን ይጫኑ።"
+
+msgid "Finding your location…"
+msgstr "ቦታዎን በመፈለግ ላይ…"
+
+msgid "No places found."
+msgstr "ምንም ቦታ አልተገኘም።"
+
+msgid "accuracy"
+msgstr "ትክክለኛነት"
+
+msgid "Payout account"
+msgstr "የክፍያ መቀበያ ሒሳብ"
+
+msgid "Chapa split ready"
+msgstr "የቻፓ ክፍፍል ዝግጁ"
+
+msgid "Saved, not registered"
+msgstr "ተቀምጧል፣ አልተመዘገበም"
+
+msgid "Bank / wallet"
+msgstr "ባንክ / ዋሌት"
+
+msgid "Account name"
+msgstr "የሒሳብ ስም"
+
+msgid "Account number"
+msgstr "የሒሳብ ቁጥር"
+
+msgid "When a customer pays the rest of a job online, Chapa sends it straight to this account. Without one, it shows as “payout due” for Degaf to pay."
+msgstr "ደንበኛው የሥራውን ቀሪ ክፍያ በኦንላይን ሲከፍል ቻፓ በቀጥታ ወደዚህ ሒሳብ ይልከዋል። ሒሳብ ከሌለ ደጋፍ እንዲከፍል “ለባለሙያ የሚከፈል” ተብሎ ይታያል።"
+
+msgid "Where customers find this professional on the NearBy map. Only an approximate position (about 100 m) is shown publicly."
+msgstr "ደንበኞች ይህንን ባለሙያ በአቅራቢያ ካርታ ላይ የሚያገኙበት ቦታ። ለሕዝብ የሚታየው ግምታዊ ቦታ ብቻ ነው (100 ሜትር ገደማ)።"
+
+msgid "Test payment"
+msgstr "የሙከራ ክፍያ"
+
+msgid "TEST MODE · NO REAL MONEY"
+msgstr "የሙከራ ሁነታ · እውነተኛ ገንዘብ የለም"
+
+msgid "Test checkout"
+msgstr "የሙከራ ክፍያ ገጽ"
+
+msgid "Pay (test)"
+msgstr "ክፈል (ሙከራ)"
+
+msgid "Cancel payment"
+msgstr "ክፍያውን ሰርዝ"
+
+msgid "This server has no Chapa keys yet, so payments are simulated. Add CHAPA_SECRET_KEY to the backend .env file to use real Chapa checkout."
+msgstr "ይህ አገልጋይ እስካሁን የቻፓ ቁልፎች የሉትም፣ ስለዚህ ክፍያዎች የሙከራ ናቸው። እውነተኛ የቻፓ ክፍያ ለመጠቀም CHAPA_SECRET_KEYን በbackend .env ፋይል ውስጥ ያክሉ።"
+
+msgid "booking fee (% of the job price)"
+msgstr "የማስያዣ ክፍያ (ከሥራ ዋጋው %)"
+
+msgid "Paid online by the customer to confirm a booking. 0 turns the fee off: bookings then go back to free requests the professional accepts."
+msgstr "ቀጠሮን ለማረጋገጥ ደንበኛው በኦንላይን የሚከፍለው። 0 ክፍያውን ያጠፋል፦ ቀጠሮዎች ወደ ነፃ ጥያቄዎች ይመለሳሉ፣ ባለሙያው ይቀበላቸዋል።"
+
+msgid "minimum fee (ETB)"
+msgstr "ዝቅተኛ ክፍያ (ብር)"
+
+msgid "maximum fee (ETB)"
+msgstr "ከፍተኛ ክፍያ (ብር)"
+
+msgid "Leave empty for no maximum."
+msgstr "ከፍተኛ ገደብ እንዳይኖር ባዶ ይተዉት።"
+
+msgid "use membership rates"
+msgstr "የአባልነት መጠኖችን ተጠቀም"
+
+msgid "Charge each professional's membership commission instead of the rate above."
+msgstr "ከላይ ካለው መጠን ይልቅ የእያንዳንዱን ባለሙያ የአባልነት ኮሚሽን አስከፍል።"
+
+msgid "time to pay (minutes)"
+msgstr "የመክፈያ ጊዜ (ደቂቃ)"
+
+msgid "Unpaid bookings are cancelled after this long."
+msgstr "ያልተከፈሉ ቀጠሮዎች ከዚህ ጊዜ በኋላ ይሰረዛሉ።"
+
+msgid "refund when the professional declines or cancels"
+msgstr "ባለሙያው ሲከለክል ወይም ሲሰርዝ ተመላሽ አድርግ"
+
+msgid "refund when the customer cancels before the professional sets off"
+msgstr "ባለሙያው ከመነሳቱ በፊት ደንበኛው ሲሰርዝ ተመላሽ አድርግ"
+
+msgid "customers may pay the rest in cash"
+msgstr "ደንበኞች ቀሪውን በጥሬ ገንዘብ መክፈል ይችላሉ"
+
+msgid "customers may pay the rest with Chapa"
+msgstr "ደንበኞች ቀሪውን በቻፓ መክፈል ይችላሉ"
+
+msgid "commission settings"
+msgstr "የኮሚሽን ቅንብሮች"
+
+msgid "Waiting for booking fee"
+msgstr "የማስያዣ ክፍያን በመጠበቅ ላይ"
+
+msgid "Booked"
+msgstr "ተይዟል"
+
+msgid "On the way"
+msgstr "በመንገድ ላይ"
+
+msgid "Arrived"
+msgstr "ደርሷል"
+
+msgid "No fee"
+msgstr "ክፍያ የለም"
+
+msgid "Not needed"
+msgstr "አያስፈልግም"
+
+msgid "Due to the professional"
+msgstr "ለባለሙያው የሚከፈል"
+
+msgid "Paid out"
+msgstr "ተከፍሏል"
+
+msgid "Sent by Chapa split"
+msgstr "በቻፓ ክፍፍል ተልኳል"
+
+msgid "Job payment (rest)"
+msgstr "የሥራ ክፍያ (ቀሪው)"
+
+msgid "chapa, or test (local test checkout)"
+msgstr "chapa፣ ወይም test (የአካባቢ የሙከራ ክፍያ)"
+
+msgid "Chapa subaccount that received the split (the professional)"
+msgstr "ክፍፍሉን የተቀበለው የቻፓ ንዑስ ሒሳብ (ባለሙያው)"
+
+msgid "The maximum must be at least the minimum."
+msgstr "ከፍተኛው ቢያንስ ከዝቅተኛው እኩል መሆን አለበት።"
+
+msgid "Booking fee refunded for %(ref)s."
+msgstr "ለ%(ref)s የማስያዣ ክፍያው ተመልሷል።"
+
+msgid "Chapa could not refund this payment. Refund it in the Chapa dashboard, then mark it refunded."
+msgstr "ቻፓ ይህንን ክፍያ መመለስ አልቻለም። በቻፓ ዳሽቦርድ ውስጥ ይመልሱትና እንደተመለሰ ምልክት ያድርጉ።"
+
+msgid "This booking fee is not waiting for a refund."
+msgstr "ይህ የማስያዣ ክፍያ ተመላሽ እየጠበቀ አይደለም።"
+
+msgid "Booking fee marked as refunded."
+msgstr "የማስያዣ ክፍያው እንደተመለሰ ተመዝግቧል።"
+
+msgid "Nothing to pay out for this booking."
+msgstr "ለዚህ ቀጠሮ የሚከፈል ነገር የለም።"
+
+msgid "Payout recorded for %(ref)s."
+msgstr "ለ%(ref)s የተደረገው ክፍያ ተመዝግቧል።"
+
+msgid "Booking fee %"
+msgstr "የማስያዣ ክፍያ %"
+
+msgid "Leave empty to use the default rate from Commission settings."
+msgstr "ከኮሚሽን ቅንብሮች መደበኛውን መጠን ለመጠቀም ባዶ ይተዉት።"
+
+msgid "Commission settings saved. New bookings use them right away."
+msgstr "የኮሚሽን ቅንብሮች ተቀምጠዋል። አዳዲስ ቀጠሮዎች ወዲያውኑ ይጠቀሙባቸዋል።"
+
+msgid "Paid online after the professional accepts"
+msgstr "ባለሙያው ከተቀበለ በኋላ በኦንላይን የሚከፈል"
+
+msgid "Give the booking fee back to the customer? Chapa keeps its own transaction fee."
+msgstr "የማስያዣ ክፍያውን ለደንበኛው ይመልሳሉ? ቻፓ የራሱን የግብይት ክፍያ ይይዛል።"
+
+msgid "Refund (staff decision)"
+msgstr "ተመላሽ (የሠራተኛ ውሳኔ)"
+
+msgid "Customers send a free request. When the professional accepts, the customer pays the booking fee online to book them. The rest of the job price goes straight to the professional after the job, in cash or with Chapa."
+msgstr "ደንበኞች ነፃ ጥያቄ ይልካሉ። ባለሙያው ሲቀበል ደንበኛው የማስያዣ ክፍያውን በኦንላይን ከፍሎ ያስይዘዋል። ቀሪው የሥራ ዋጋ ከሥራው በኋላ በጥሬ ገንዘብ ወይም በቻፓ በቀጥታ ለባለሙያው ይሄዳል።"
+
+msgid "Request"
+msgstr "ጥያቄ"
+
+msgid "Free. The professional sees the job, the area and the distance, not the exact place."
+msgstr "ነፃ። ባለሙያው ሥራውን፣ አካባቢውንና ርቀቱን ያያል፤ ትክክለኛውን ቦታ አያይም።"
+
+msgid "Professional accepts"
+msgstr "ባለሙያው ይቀበላል"
+
+msgid "Their live location is shared with the customer."
+msgstr "ቀጥታ ቦታው ለደንበኛው ይጋራል።"
+
+msgid "Customer pays the booking fee"
+msgstr "ደንበኛው የማስያዣ ክፍያውን ይከፍላል"
+
+msgid "Booked: phone numbers and the exact place are shared. Not refundable unless turned on below."
+msgstr "ተይዟል፦ ስልክ ቁጥሮችና ትክክለኛው ቦታ ይጋራሉ። ከታች ካልበራ በስተቀር አይመለስም።"
+
+msgid "Job done · rest paid"
+msgstr "ሥራው ተጠናቋል · ቀሪው ተከፍሏል"
+
+msgid "Cash to the professional, or Chapa split to their account."
+msgstr "በጥሬ ገንዘብ ለባለሙያው፣ ወይም በቻፓ ክፍፍል ወደ ሒሳባቸው።"
+
+msgid "Charged on the estimated job price. The customer pays it after the professional accepts."
+msgstr "በግምታዊው የሥራ ዋጋ ላይ ይሰላል። ደንበኛው ባለሙያው ከተቀበለ በኋላ ይከፍለዋል።"
+
+msgid "Customer pays after acceptance"
+msgstr "ደንበኛው ከተቀበለ በኋላ የሚከፍለው"
+
+msgid "Closed if not paid %(m)s minutes after acceptance"
+msgstr "ከተቀበለ በኋላ በ%(m)s ደቂቃ ካልተከፈለ ይዘጋል"
+
+msgid "App updates"
+msgstr "የመተግበሪያ ዝማኔዎች"
+
+msgid "When a new version is in the Play Store or App Store, set it here. People with an older version see a popup with a button to the store: Notify lets them close it, Force update blocks the app until they update."
+msgstr "አዲስ ስሪት በፕሌይ ስቶር ወይም አፕ ስቶር ሲገባ እዚህ ያስቀምጡት። የቆየ ስሪት ያላቸው ወደ ስቶሩ የሚወስድ ቁልፍ ያለው ማሳወቂያ ያያሉ፦ “አሳውቅ” እንዲዘጉት ይፈቅዳል፣ “ማዘመን ግዴታ” እስኪያዘምኑ መተግበሪያውን ይዘጋል።"
+
+msgid "Android · Play Store"
+msgstr "አንድሮይድ · ፕሌይ ስቶር"
+
+msgid "iPhone · App Store"
+msgstr "አይፎን · አፕ ስቶር"
+
+msgid "Save app update settings"
+msgstr "የዝማኔ ቅንብሮችን አስቀምጥ"
+
+msgid "Last saved"
+msgstr "ለመጨረሻ ጊዜ የተቀመጠው"
+
+msgid "Preview (Android)"
+msgstr "ቅድመ እይታ (አንድሮይድ)"
+
+msgid "Update required"
+msgstr "ማዘመን ያስፈልጋል"
+
+msgid "New version available"
+msgstr "አዲስ ስሪት አለ"
+
+msgid "This version of Degaf is no longer supported. Update to keep using the app."
+msgstr "ይህ የደጋፍ ስሪት ከአሁን በኋላ አይደገፍም። መተግበሪያውን መጠቀም ለመቀጠል ያዘምኑ።"
+
+msgid "A new version of Degaf is ready with improvements and fixes."
+msgstr "ማሻሻያዎችንና ጥገናዎችን የያዘ አዲስ የደጋፍ ስሪት ዝግጁ ነው።"
+
+msgid "Update now"
+msgstr "አሁን አዘምን"
+
+msgid "Later"
+msgstr "በኋላ"
+
+msgid "No popup is shown."
+msgstr "ምንም ማሳወቂያ አይታይም።"
+
+msgid "Paid online by the customer after the professional accepts the request. 0 turns the fee off: accepting a request then books right away."
+msgstr "ባለሙያው ጥያቄውን ከተቀበለ በኋላ ደንበኛው በኦንላይን የሚከፍለው። 0 ክፍያውን ያጠፋል፦ ጥያቄን መቀበል ወዲያውኑ ያስይዛል።"
+
+msgid "After the professional accepts, the customer has this long to pay the booking fee."
+msgstr "ባለሙያው ከተቀበለ በኋላ ደንበኛው የማስያዣ ክፍያውን የሚከፍልበት ጊዜ።"
+
+msgid "refund when the professional cancels a paid booking"
+msgstr "ባለሙያው የተከፈለበትን ቀጠሮ ሲሰርዝ ተመላሽ አድርግ"
+
+msgid "Off: the booking fee is never refunded (Chapa charges for every transaction)."
+msgstr "ጠፍቶ ከሆነ፦ የማስያዣ ክፍያው በፍጹም አይመለስም (ቻፓ በእያንዳንዱ ግብይት ያስከፍላል)።"
+
+msgid "Requested"
+msgstr "ተጠይቋል"
+
+msgid "Accepted · awaiting booking fee"
+msgstr "ተቀብሏል · የማስያዣ ክፍያ በመጠበቅ ላይ"
+
+msgid "as soon as possible"
+msgstr "በተቻለ ፍጥነት"
+
+msgid "The customer asked for the professional to come now."
+msgstr "ደንበኛው ባለሙያው አሁን እንዲመጣ ጠይቋል።"
+
+msgid "No popup"
+msgstr "ማሳወቂያ የለም"
+
+msgid "Notify (can be skipped)"
+msgstr "አሳውቅ (መዝለል ይቻላል)"
+
+msgid "Force update"
+msgstr "ማዘመን ግዴታ"
+
+msgid "latest Android version"
+msgstr "የቅርብ የአንድሮይድ ስሪት"
+
+msgid "The version now in the Play Store, e.g. 1.2.0"
+msgstr "አሁን በፕሌይ ስቶር ያለው ስሪት፣ ለምሳሌ 1.2.0"
+
+msgid "popup on Android"
+msgstr "በአንድሮይድ ላይ የሚታይ ማሳወቂያ"
+
+msgid "Play Store link"
+msgstr "የፕሌይ ስቶር ሊንክ"
+
+msgid "latest iPhone version"
+msgstr "የቅርብ የአይፎን ስሪት"
+
+msgid "The version now in the App Store, e.g. 1.2.0"
+msgstr "አሁን በአፕ ስቶር ያለው ስሪት፣ ለምሳሌ 1.2.0"
+
+msgid "popup on iPhone"
+msgstr "በአይፎን ላይ የሚታይ ማሳወቂያ"
+
+msgid "App Store link"
+msgstr "የአፕ ስቶር ሊንክ"
+
+msgid "e.g. https://apps.apple.com/app/id1234567890"
+msgstr "ለምሳሌ https://apps.apple.com/app/id1234567890"
+
+msgid "message (English)"
+msgstr "መልእክት (እንግሊዝኛ)"
+
+msgid "Optional. What's new, shown in the popup."
+msgstr "አማራጭ። በማሳወቂያው ላይ የሚታየው አዲስ ነገር።"
+
+msgid "message (Amharic)"
+msgstr "መልእክት (አማርኛ)"
+
+msgid "app update settings"
+msgstr "የመተግበሪያ ዝማኔ ቅንብሮች"
+
+msgid "Faster live tracking and a new calendar."
+msgstr "ፈጣን የቀጥታ ክትትልና አዲስ የቀን መቁጠሪያ።"
+
+msgid "Use numbers like 1.2.0"
+msgstr "እንደ 1.2.0 ያሉ ቁጥሮችን ይጠቀሙ"
+
+msgid "Enter the version that is in the store."
+msgstr "በስቶሩ ውስጥ ያለውን ስሪት ያስገቡ።"
+
+msgid "Add the store link so the popup can open it."
+msgstr "ማሳወቂያው እንዲከፍተው የስቶሩን ሊንክ ያክሉ።"
+
+msgid "App update settings saved. Phones see the change the next time the app opens."
+msgstr "የዝማኔ ቅንብሮች ተቀምጠዋል። ስልኮች መተግበሪያው በሚቀጥለው ሲከፈት ለውጡን ያያሉ።"
+
+msgid "Repeat new PIN"
+msgstr "አዲሱን ፒን ይድገሙ"
+
+msgid "Leave empty to keep the current PIN. 6 digits; the professional signs in to the app with it."
+msgstr "የአሁኑን ፒን ለማቆየት ባዶ ይተዉት። 6 አሃዝ፤ ባለሙያው በመተግበሪያው የሚገባበት ነው።"
+
+msgid "The PIN must be exactly 6 digits."
+msgstr "ፒኑ በትክክል 6 አሃዝ መሆን አለበት።"
+
+msgid "This PIN is too easy to guess. Choose another."
+msgstr "ይህ ፒን በቀላሉ የሚገመት ነው። ሌላ ይምረጡ።"
+
+msgid "The two PINs don't match."
+msgstr "ሁለቱ ፒኖች አይመሳሰሉም።"
+
+msgid "Clear search"
+msgstr "ፍለጋውን አጽዳ"
+
+msgid "Name, phone, email or area"
+msgstr "ስም፣ ስልክ፣ ኢሜይል ወይም አካባቢ"
+
+msgid "Search users"
+msgstr "ተጠቃሚዎችን ይፈልጉ"
+
+msgid "Name, phone, service, agency or area"
+msgstr "ስም፣ ስልክ፣ አገልግሎት፣ ኤጀንሲ ወይም አካባቢ"
+
+msgid "Search professionals"
+msgstr "ባለሙያዎችን ይፈልጉ"
+
+msgid "Name, owner, phone, license or TIN"
+msgstr "ስም፣ ባለቤት፣ ስልክ፣ ፈቃድ ወይም TIN"
+
+msgid "Search agencies"
+msgstr "ኤጀንሲዎችን ይፈልጉ"
+
+msgid "Reference, customer, professional, phone or address"
+msgstr "የቀጠሮ ቁጥር፣ ደንበኛ፣ ባለሙያ፣ ስልክ ወይም አድራሻ"
+
+msgid "Search bookings"
+msgstr "ቀጠሮዎችን ይፈልጉ"
+
+msgid "Search payments"
+msgstr "ክፍያዎችን ይፈልጉ"
+
+msgid "See all"
+msgstr "ሁሉንም ይመልከቱ"
+
+msgid "No matches for"
+msgstr "ምንም አልተገኘም ለ"
+
+msgid "↑ ↓ to move · Enter to open · Esc to close"
+msgstr "↑ ↓ ለመንቀሳቀስ · Enter ለመክፈት · Esc ለመዝጋት"
+
+msgid "Search bookings, people, payments…"
+msgstr "ቀጠሮዎችን፣ ሰዎችን፣ ክፍያዎችን ይፈልጉ…"
+
+msgid "Search the console"
+msgstr "በኮንሶሉ ውስጥ ይፈልጉ"
+
+msgid "Press / to search"
+msgstr "ለመፈለግ / ይጫኑ"
+
+msgid "Job done · payment due"
+msgstr "ሥራው ተጠናቋል · ክፍያ ይጠበቃል"
+
+msgid "Job done"
+msgstr "ሥራው ተጠናቋል"
+
+msgid "Problem reported"
+msgstr "ችግር ተዘግቧል"
+
+msgid "by the professional"
+msgstr "በባለሙያው"
+
+msgid "by the customer"
+msgstr "በደንበኛው"
+
+msgid "by Degaf"
+msgstr "በደጋፍ"
+
+msgid "Reported by the professional"
+msgstr "በባለሙያው የተዘገበ"
+
+msgid "Reported by the customer"
+msgstr "በደንበኛው የተዘገበ"
+
+msgid "The booking is completed once this is paid."
+msgstr "ይህ ሲከፈል ቀጠሮው ይጠናቀቃል።"
+
+msgid "Mark the job as done?"
+msgstr "ሥራው እንደተጠናቀቀ ይመዝገብ?"
+
+msgid "Side with professional · job is done"
+msgstr "ለባለሙያው ይወሰን · ሥራው ተጠናቋል"
+
+msgid "The customer still pays %(amount)s; the booking is completed once that is paid."
+msgstr "ደንበኛው አሁንም %(amount)s ይከፍላል፤ ሲከፈል ቀጠሮው ይጠናቀቃል።"
+
+msgid "The work isn't done or isn't finished"
+msgstr "ሥራው አልተሠራም ወይም አላለቀም"
+
+msgid "Poor quality work"
+msgstr "ጥራቱ ዝቅተኛ ሥራ"
+
+msgid "The professional didn't come or was very late"
+msgstr "ባለሙያው አልመጣም ወይም በጣም ዘግይቷል"
+
+msgid "Disagreement about the price"
+msgstr "በዋጋው ላይ አለመግባባት"
+
+msgid "The customer hasn't paid"
+msgstr "ደንበኛው አልከፈሉም"
+
+msgid "Damage, theft or a safety problem"
+msgstr "ጉዳት፣ ስርቆት ወይም የደህንነት ችግር"
+
+msgid "Rude or unprofessional behaviour"
+msgstr "ጨዋነት የጎደለው ወይም ሙያዊ ያልሆነ ባህሪ"
+
+msgid "Something else"
+msgstr "ሌላ ነገር"
+
+msgid "Driving"
+msgstr "በመኪና"
+
+msgid "Walking"
+msgstr "በእግር"

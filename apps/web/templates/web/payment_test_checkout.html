@@ -1,0 +1,23 @@
+{% extends "web/base.html" %}{% load static i18n degaf %}
+{% block title %}{% translate "Test payment" %} · Degaf{% endblock %}
+{% block body %}
+<div class="error-page">
+  <div class="card" style="max-width:460px;width:100%;padding:32px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:#FFF4D6;color:#8A5A00;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;letter-spacing:.4px">
+      <ion-icon name="flask-outline"></ion-icon>{% translate "TEST MODE · NO REAL MONEY" %}
+    </div>
+    <img src="{% static 'degaf/img/logo-mark.svg' %}" style="width:48px;margin:18px auto 10px" alt="Degaf">
+    <h2>{% translate "Test checkout" %}</h2>
+    <p class="muted mt-sm">{% blocktranslate %}This server has no Chapa keys yet, so payments are simulated. Add CHAPA_SECRET_KEY to the backend .env file to use real Chapa checkout.{% endblocktranslate %}</p>
+    <dl class="dl mt" style="grid-template-columns:1fr auto;text-align:left;padding:16px;background:var(--bg);border-radius:12px">
+      <dt>{% translate "Amount" %}</dt><dd class="right"><strong>{{ payment.amount|money }}</strong></dd>
+      <dt>{% translate "For" %}</dt><dd class="right">{{ payment.description }}</dd>
+      <dt>{% translate "Reference" %}</dt><dd class="right mono">{{ payment.tx_ref }}</dd>
+    </dl>
+    <form method="post" class="stack mt" style="gap:10px">{% csrf_token %}
+      <button class="btn btn-primary btn-lg" name="action" value="pay"><ion-icon name="checkmark-circle"></ion-icon>{% translate "Pay (test)" %}</button>
+      <button class="btn btn-ghost" name="action" value="cancel">{% translate "Cancel payment" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

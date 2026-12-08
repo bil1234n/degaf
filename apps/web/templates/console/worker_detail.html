@@ -1,0 +1,118 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{{ w.user.full_name }}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:workers' %}">{% translate "Professionals" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{{ w.user.full_name }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ w.user.full_name }}</h1><p>{% if w.headline %}{{ w.headline }}{% else %}{{ w.primary_category|cat }}{% endif %}</p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'console:worker-edit' w.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit profile" %}</a>
+    <form method="post" action="{% url 'console:worker-action' w.pk 'recalculate' %}">{% csrf_token %}<button class="btn btn-outline"><ion-icon name="refresh-outline"></ion-icon>{% translate "Recalculate stats" %}</button></form>
+    <form method="post" action="{% url 'console:worker-action' w.pk 'toggle-active' %}">{% csrf_token %}
+      <button class="btn {% if w.is_active %}btn-danger{% else %}btn-success{% endif %}"><ion-icon name="{% if w.is_active %}ban-outline{% else %}checkmark-circle-outline{% endif %}"></ion-icon>{% if w.is_active %}{% translate "Suspend profile" %}{% else %}{% translate "Reactivate" %}{% endif %}</button></form>
+    {% if w.verification_status != 'verified' %}
+    <form method="post" action="{% url 'console:worker-action' w.pk 'verify' %}">{% csrf_token %}<button class="btn btn-success"><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Verify professional" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card">
+      <div class="profile-card">
+        {% avatar w.user "avatar-lg" w.pk|tone %}
+        <h2>{{ w.user.full_name }}</h2>
+        <p class="muted small">{{ w.primary_category|cat }} · {{ w.sub_city|default:w.city }}</p>
+        <div class="badges">
+          {% status_badge w.verification_status w.get_verification_status_display %}
+          {% if plan and plan.tier != 'free' %}<span class="badge badge-gold">{{ plan.name }}</span>{% endif %}
+          <span class="badge badge-info badge-plain">{{ w.level }}</span>
+          {% if not w.is_active %}<span class="badge badge-danger">{% translate "Suspended" %}</span>{% endif %}
+        </div>
+      </div>
+      <div class="mini-stats">
+        <div><strong>{% if w.total_reviews %}★ {{ w.average_rating }}{% else %}{% translate "New" %}{% endif %}</strong><span>{{ w.total_reviews }} {% translate "reviews" %}</span></div>
+        <div><strong>{{ w.success_rate|floatformat:0 }}%</strong><span>{% translate "success rate" %}</span></div>
+        <div><strong>{{ w.completed_jobs }}</strong><span>{% translate "completed jobs" %}</span></div>
+        <div><strong>{{ w.rank_score }}</strong><span>{% translate "ranking score" %}</span></div>
+      </div>
+    </div>
+    {% url 'console:worker-edit' w.pk as edit_url %}
+    {% include "console/partials/location_card.html" with obj=w edit_url=edit_url radius=w.service_radius_km %}
+    {% include "console/partials/payout_card.html" with obj=w %}
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Details" %}</h3>
+      <dl class="dl">
+        <dt>{% translate "Phone" %}</dt><dd>{{ w.user.phone }}</dd>
+        <dt>{% translate "Email" %}</dt><dd>{{ w.user.email|default:"—" }}</dd>
+        <dt>{% translate "Education" %}</dt><dd>{{ w.get_qualification_level_display }}</dd>
+        <dt>{% translate "Experience" %}</dt><dd>{{ w.years_of_experience }} {% translate "years" %}</dd>
+        <dt>{% translate "Rate" %}</dt><dd>{{ w.rate|money }} / {{ w.price_unit }}</dd>
+        <dt>{% translate "Works for" %}</dt><dd>{% if w.agency %}<a class="link" href="{% url 'console:agency' w.agency.pk %}">{{ w.agency.name }}</a>{% else %}{% translate "Independent" %}{% endif %}</dd>
+        <dt>{% translate "Available" %}</dt><dd>{% if w.is_available %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %} {% if w.availability_note %}<span class="subtle">· {{ w.availability_note }}</span>{% endif %}</dd>
+        <dt>{% translate "Languages" %}</dt><dd>{{ w.languages|join:", "|default:"—" }}</dd>
+        <dt>{% translate "Membership" %}</dt><dd>{{ plan.name|default:"Starter" }} · {{ plan.commission_percent|default:"15" }}% fee</dd>
+        <dt>{% translate "Profile views" %}</dt><dd>{{ w.profile_views }}</dd>
+        <dt>{% translate "Joined" %}</dt><dd>{{ w.created_at|date:"d M Y" }}</dd>
+      </dl>
+      {% if w.id_document %}<a class="btn btn-outline btn-sm mt" href="{{ w.id_document.url }}" target="_blank"><ion-icon name="id-card-outline"></ion-icon>{% translate "View ID document" %}</a>{% endif %}
+    </div>
+    {% if w.verification_status != 'rejected' %}
+    <form class="card card-pad" method="post" action="{% url 'console:worker-action' w.pk 'reject' %}">{% csrf_token %}
+      <h3 style="font-size:15px;margin-bottom:12px">{% translate "Reject verification" %}</h3>
+      <div class="field"><input name="reason" placeholder="{% translate 'Reason sent to the worker' %}"></div>
+      <button class="btn btn-danger btn-sm">{% translate "Reject verification" %}</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    {% if w.bio %}<div class="card card-pad"><h3 style="font-size:15px;margin-bottom:8px">{% translate "About" %}</h3><p class="muted">{{ w.bio }}</p></div>{% endif %}
+
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Education & certificates" %}</h3><span class="small muted">{{ credentials|length }} {% translate "documents" %}</span></div>
+      {% for c in credentials %}
+      <div class="cred">
+        <div class="ic"><ion-icon name="{% if c.credential_type == 'license' %}card-outline{% else %}ribbon-outline{% endif %}"></ion-icon></div>
+        <div class="grow">
+          <div class="row" style="gap:8px"><strong>{{ c.title }}</strong>{% status_badge c.status c.get_status_display %}</div>
+          <div class="small muted">{{ c.get_credential_type_display }}{% if c.institution %} · {{ c.institution }}{% endif %}{% if c.year_obtained %} · {{ c.year_obtained }}{% endif %}</div>
+          {% if c.rejection_reason %}<div class="small" style="color:var(--danger)">{{ c.rejection_reason }}</div>{% endif %}
+          {% if c.document %}<a class="small link" href="{{ c.document.url }}" target="_blank">{% translate "View document ↗" %}</a>{% endif %}
+        </div>
+        {% if c.status != 'verified' %}
+        <form method="post" action="{% url 'console:credential-action' c.pk 'approve' %}">{% csrf_token %}<button class="btn btn-success btn-sm"><ion-icon name="checkmark"></ion-icon>{% translate "Approve" %}</button></form>
+        {% endif %}
+        {% if c.status != 'rejected' %}
+        <form method="post" action="{% url 'console:credential-action' c.pk 'reject' %}">{% csrf_token %}<button class="btn btn-danger btn-sm">{% translate "Reject" %}</button></form>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div class="empty"><ion-icon name="hand-left-outline"></ion-icon><h4>{% translate "Skilled, no certificates uploaded" %}</h4><p>{% translate "Verify skilled workers after checking their ID." %}</p></div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Recent bookings" %}</h3><a class="small muted" href="{% url 'console:bookings' %}?q={{ w.user.first_name }}">{% translate "All →" %}</a></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>{% translate "Reference" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Date" %}</th><th>{% translate "Status" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+          <tr><td><a class="link mono" href="{% url 'console:booking' b.pk %}">{{ b.reference }}</a></td><td>{{ b.customer.full_name }}</td>
+          <td>{{ b.scheduled_date|date:"d M Y" }}</td><td>{% status_badge b.status b.get_status_display %}</td><td class="right"><strong>{{ b.amount_due|money }}</strong></td></tr>
+        {% empty %}<tr><td colspan="5"><div class="empty">{% translate "No bookings yet." %}</div></td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Latest reviews" %}</h3><a class="small muted" href="{% url 'console:reviews' %}">{% translate "Moderate →" %}</a></div>
+      {% for r in reviews %}
+      <div class="review-card">
+        <div class="row-between"><div class="row"><strong>{{ r.reviewer.full_name }}</strong><span class="stars">{{ r.rating|stars }}</span></div><span class="small subtle">{{ r.created_at|date:"d M Y" }}</span></div>
+        {% if r.comment %}<p class="muted mt-sm">{{ r.comment }}</p>{% endif %}
+      </div>
+      {% empty %}<div class="empty">{% translate "No reviews yet." %}</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

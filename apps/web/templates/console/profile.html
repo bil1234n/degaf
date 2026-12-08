@@ -1,0 +1,86 @@
+{% extends "console/base.html" %}{% load degaf i18n %}{% get_current_language as LANG %}
+{% block title %}{% translate "My profile" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "My profile" %}</strong>{% endblock %}
+{% block content %}
+<div class="profile-hero">
+  {% if request.user.avatar %}<img class="avatar-xl" src="{{ request.user.avatar.url }}" alt="">{% else %}<div class="avatar-xl">{{ request.user.full_name|initials }}</div>{% endif %}
+  <div style="position:relative;z-index:1">
+    <h1>{{ request.user.full_name }}</h1>
+    <p>{% if request.user.is_superuser %}{% translate "Full administrator" %}{% else %}{% translate "Staff member" %}{% endif %} · Degaf {% translate "Console" %}</p>
+    <div class="meta">
+      <span><ion-icon name="call-outline"></ion-icon>{{ request.user.phone }}</span>
+      {% if request.user.email %}<span><ion-icon name="mail-outline"></ion-icon>{{ request.user.email }}</span>{% endif %}
+      <span><ion-icon name="calendar-outline"></ion-icon>{% translate "Member since" %} {{ activity.member_since|date:"d M Y" }}</span>
+      <span><ion-icon name="time-outline"></ion-icon>{% translate "Last sign-in" %} {{ activity.last_login|date:"d M Y, H:i"|default:"—" }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2 mt" style="grid-template-columns:1.5fr 1fr;align-items:start">
+  <form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+    <input type="hidden" name="form" value="profile">
+    <div class="form-section">
+      <h3><ion-icon name="person-outline"></ion-icon>{% translate "Personal information" %}</h3>
+      <p>{% translate "This is how you appear to the rest of the team." %}</p>
+      <div class="upload">
+        {% if request.user.avatar %}<img class="avatar" src="{{ request.user.avatar.url }}" alt="">{% else %}<div class="avatar">{{ request.user.full_name|initials }}</div>{% endif %}
+        <div class="grow"><strong>{% translate "Profile photo" %}</strong><div class="small muted">{% translate "JPG or PNG, square works best." %}</div></div>
+        <label class="btn btn-outline btn-sm"><ion-icon name="cloud-upload-outline"></ion-icon>{% translate "Upload" %}
+          <input type="file" name="avatar" accept="image/*" hidden onchange="this.closest('.upload').querySelector('.grow .small').textContent=this.files[0]?.name||''"></label>
+      </div>
+      {% for e in profile_form.avatar.errors %}<span class="err">{{ e }}</span>{% endfor %}
+      <div class="form-grid">
+        {% include "console/partials/field.html" with f=profile_form.first_name %}
+        {% include "console/partials/field.html" with f=profile_form.last_name %}
+        {% include "console/partials/field.html" with f=profile_form.phone %}
+        {% include "console/partials/field.html" with f=profile_form.email %}
+        {% include "console/partials/field.html" with f=profile_form.city %}
+        {% include "console/partials/field.html" with f=profile_form.sub_city %}
+        {% include "console/partials/field.html" with f=profile_form.address full=True %}
+      </div>
+    </div>
+    <div class="form-section">
+      <h3><ion-icon name="language-outline"></ion-icon>{% translate "Language" %}</h3>
+      <p>{% translate "Used for the console and for notifications you receive." %}</p>
+      <div class="role-picker" style="grid-template-columns:1fr 1fr">
+        {% for value, label in profile_form.fields.language.choices %}
+        <label><input type="radio" name="language" value="{{ value }}" {% if profile_form.language.value == value %}checked{% endif %}>
+          <div class="ic" style="font-weight:800;font-size:13px">{% if value == 'en' %}EN{% else %}አማ{% endif %}</div>
+          <strong>{{ label }}</strong></label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save changes" %}</button></div>
+  </form>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <form method="post" class="card" novalidate>{% csrf_token %}
+      <input type="hidden" name="form" value="password">
+      <div class="form-section">
+        <h3><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Security" %}</h3>
+        <p>{% translate "Change your password. You will stay signed in on this device." %}</p>
+        {% for f in password_form %}
+        <div class="field">
+          <label for="{{ f.id_for_label }}">{{ f.label }}</label>
+          <input class="input" type="password" name="{{ f.html_name }}" id="{{ f.id_for_label }}" autocomplete="{% if forloop.first %}current-password{% else %}new-password{% endif %}">
+          {% for e in f.errors %}<span class="err">{{ e }}</span>{% endfor %}
+        </div>
+        {% endfor %}
+        {% for e in password_form.non_field_errors %}<span class="err">{{ e }}</span>{% endfor %}
+      </div>
+      <div class="form-actions"><button class="btn btn-gold"><ion-icon name="key-outline"></ion-icon>{% translate "Change password" %}</button></div>
+    </form>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Account" %}</h3>
+      <dl class="dl" style="grid-template-columns:1fr auto">
+        <dt>{% translate "Role" %}</dt><dd class="right">{% if request.user.is_superuser %}{% translate "Full administrator" %}{% else %}{% translate "Staff member" %}{% endif %}</dd>
+        <dt>{% translate "Credentials you reviewed" %}</dt><dd class="right">{{ activity.verified_credentials }}</dd>
+        <dt>{% translate "Phone verified" %}</dt><dd class="right">{% if request.user.is_phone_verified %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
+      </dl>
+      <form method="post" action="{% url 'console:logout' %}" class="mt">{% csrf_token %}
+        <button class="btn btn-danger" style="width:100%"><ion-icon name="log-out-outline"></ion-icon>{% translate "Sign out" %}</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

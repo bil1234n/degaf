@@ -1,0 +1,64 @@
+{% load i18n static %}{# usage: include with lat=form.latitude lng=form.longitude source=form.location_source pin=pin agency=agency_point #}
+<div class="loc-picker">
+  {{ lat.as_hidden }}{{ lng.as_hidden }}{{ source.as_hidden }}
+  <div class="lp-stage">
+    <div class="lp-map" id="loc-map"></div>
+
+    <div class="lp-search">
+      <ion-icon name="search-outline"></ion-icon>
+      <input type="search" data-loc="search" autocomplete="off" placeholder="{% translate 'Search a place, street or landmark…' %}">
+      <span class="lp-spin" hidden></span>
+      <div class="lp-results" hidden></div>
+    </div>
+
+    <div class="lp-layers">
+      <button type="button" class="on" data-layer="street">{% translate "Map" %}</button>
+      <button type="button" data-layer="satellite">{% translate "Satellite" %}</button>
+    </div>
+
+    <div class="lp-side">
+      <button type="button" class="lp-fab" data-loc="me" title="{% translate 'My current location' %}"><ion-icon name="locate"></ion-icon></button>
+      {% if agency %}<button type="button" class="lp-fab" data-loc="agency" title="{% translate 'Use agency location' %}"><ion-icon name="business"></ion-icon></button>{% endif %}
+    </div>
+
+    <div class="lp-hint"><ion-icon name="hand-left-outline"></ion-icon>{% translate "Click the map or drag the pin to set the exact place." %}</div>
+  </div>
+
+  <div class="lp-bar">
+    <div class="lp-now" id="loc-status"><span class="subtle">{% translate "No location yet." %}</span></div>
+    <div class="lp-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-loc="me"><ion-icon name="navigate"></ion-icon>{% translate "Use my current location" %}</button>
+      {% if agency %}<button type="button" class="btn btn-outline btn-sm" data-loc="agency"><ion-icon name="business-outline"></ion-icon>{% translate "Use agency location" %}</button>{% endif %}
+    </div>
+  </div>
+
+  {% if presets_names %}
+  <div class="lp-chips">
+    <span class="lp-chips-label">{% translate "Sub-city:" %}</span>
+    {% for name in presets_names %}<button type="button" class="lp-chip" data-area="{{ name }}">{{ name }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  {% for e in lat.errors %}<span class="err">{{ e }}</span>{% endfor %}
+</div>
+{{ presets|json_script:"loc-presets" }}{{ pin|json_script:"loc-pin" }}
+<link rel="stylesheet" href="{% static 'degaf/vendor/maplibre/maplibre-gl.css' %}">
+<script src="{% static 'degaf/vendor/maplibre/maplibre-gl.js' %}"></script>
+<script src="{% static 'degaf/js/maps.js' %}?v=6"></script>
+<script>
+  (function () {
+    var pin = JSON.parse(document.getElementById('loc-pin').textContent);
+    DegafMap.picker(document.getElementById('loc-map'), Object.assign({}, pin, {
+      lat: {{ lat.value|default:"null" }}, lng: {{ lng.value|default:"null" }}, source: "{{ source.value|default:'area' }}",
+      latInput: "{{ lat.id_for_label }}", lngInput: "{{ lng.id_for_label }}", sourceInput: "{{ source.id_for_label }}",
+      statusId: "loc-status", presets: JSON.parse(document.getElementById('loc-presets').textContent),
+      agency: {% if agency %}[{{ agency.0 }}, {{ agency.1 }}]{% else %}null{% endif %},
+      labels: {
+        gps: "{% translate 'Current location' %}", map: "{% translate 'Pinned on map' %}",
+        agency: "{% translate 'Agency location' %}", area: "{% translate 'Area default' %}",
+        denied: "{% translate 'Location access is blocked in this browser. Allow it from the address bar, or search / click the map.' %}",
+        locating: "{% translate 'Finding your location…' %}", none: "{% translate 'No places found.' %}",
+        accuracy: "{% translate 'accuracy' %}"
+      }
+    }));
+  })();
+</script>

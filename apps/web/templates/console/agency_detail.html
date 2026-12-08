@@ -1,0 +1,86 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{{ a.name }}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:agencies' %}">{% translate "Agencies" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{{ a.name }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ a.name }}</h1><p>{{ a.get_agency_type_display }} · {{ a.city }}{% if a.founded_year %} · {% translate "since" %} {{ a.founded_year }}{% endif %}</p></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{% url 'console:agency-edit' a.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit agency" %}</a>
+    <form method="post" action="{% url 'console:agency-action' a.pk 'toggle-active' %}">{% csrf_token %}
+      <button class="btn {% if a.is_active %}btn-danger{% else %}btn-success{% endif %}">{% if a.is_active %}{% translate "Suspend" %}{% else %}{% translate "Reactivate" %}{% endif %}</button></form>
+    {% if a.verification_status != 'verified' %}
+    <form method="post" action="{% url 'console:agency-action' a.pk 'verify' %}">{% csrf_token %}<button class="btn btn-success"><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Verify agency" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+<div class="detail-grid">
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <div class="card">
+      <div class="profile-card">
+        <div class="avatar avatar-lg" style="border-radius:20px;background:var(--navy)"><ion-icon name="business" style="font-size:32px;color:var(--gold)"></ion-icon></div>
+        <h2>{{ a.name }}</h2>
+        <div class="badges">{% status_badge a.verification_status a.get_verification_status_display %}{% if plan and plan.tier != 'free' %}<span class="badge badge-gold">{{ plan.name }}</span>{% endif %}</div>
+      </div>
+      <div class="mini-stats">
+        <div><strong>{{ team|length }}</strong><span>{% translate "team members" %}</span></div>
+        <div><strong>{% if a.total_reviews %}★ {{ a.average_rating }}{% else %}{% translate "New" %}{% endif %}</strong><span>{{ a.total_reviews }} {% translate "reviews" %}</span></div>
+        <div><strong>{{ a.completed_jobs }}</strong><span>{% translate "jobs done" %}</span></div>
+        <div><strong>{{ plan.commission_percent|default:"15" }}%</strong><span>{% translate "platform fee" %}</span></div>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Business details" %}</h3>
+      <dl class="dl">
+        <dt>{% translate "Owner" %}</dt><dd>{{ a.owner.full_name }}</dd>
+        <dt>{% translate "Phone" %}</dt><dd>{{ a.phone|default:a.owner.phone }}</dd>
+        <dt>{% translate "Email" %}</dt><dd>{{ a.email|default:"—" }}</dd>
+        <dt>{% translate "License no." %}</dt><dd class="mono">{{ a.license_number|default:"—" }}</dd>
+        <dt>{% translate "TIN" %}</dt><dd class="mono">{{ a.tin_number|default:"—" }}</dd>
+        <dt>{% translate "Address" %}</dt><dd>{{ a.address|default:"—" }}</dd>
+        <dt>{% translate "Website" %}</dt><dd>{% if a.website %}<a class="link" href="{{ a.website }}" target="_blank">{{ a.website }}</a>{% else %}—{% endif %}</dd>
+        <dt>{% translate "Verified" %}</dt><dd>{{ a.verified_at|date:"d M Y"|default:"—" }}</dd>
+      </dl>
+      {% if a.license_document %}<a class="btn btn-outline btn-sm mt" href="{{ a.license_document.url }}" target="_blank"><ion-icon name="document-outline"></ion-icon>{% translate "Business license" %}</a>{% endif %}
+    </div>
+    {% url 'console:agency-edit' a.pk as edit_url %}
+    {% include "console/partials/location_card.html" with obj=a edit_url=edit_url %}
+    {% include "console/partials/payout_card.html" with obj=a %}
+    {% if a.verification_status != 'rejected' %}
+    <form class="card card-pad" method="post" action="{% url 'console:agency-action' a.pk 'reject' %}">{% csrf_token %}
+      <h3 style="font-size:15px;margin-bottom:12px">{% translate "Reject verification" %}</h3>
+      <div class="field"><input name="reason" placeholder="{% translate 'Reason sent to the owner' %}"></div>
+      <button class="btn btn-danger btn-sm">{% translate "Reject" %}</button>
+    </form>
+    {% endif %}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:20px">
+    {% if a.description %}<div class="card card-pad"><h3 style="font-size:15px;margin-bottom:8px">{% translate "About" %}</h3><p class="muted">{{ a.description }}</p></div>{% endif %}
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Team" %}</h3><span class="small muted">{{ team|length }} {% translate "professionals" %}</span></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>{% translate "Professional" %}</th><th>{% translate "Service" %}</th><th>{% translate "Rating" %}</th><th>{% translate "Jobs" %}</th><th>{% translate "Status" %}</th></tr></thead>
+        <tbody>
+        {% for w in team %}
+          <tr><td><a class="person" href="{% url 'console:worker' w.pk %}">{% avatar w.user "" w.pk|tone %}<div><strong>{{ w.user.full_name }}</strong><span>{{ w.user.phone }}</span></div></a></td>
+          <td>{{ w.primary_category|cat }}</td>
+          <td>{% if w.total_reviews %}<span class="stars">★</span> {{ w.average_rating }}{% else %}<span class="subtle">{% translate "New" %}</span>{% endif %}</td>
+          <td>{{ w.completed_jobs }}</td><td>{% status_badge w.verification_status w.get_verification_status_display %}</td></tr>
+        {% empty %}<tr><td colspan="5"><div class="empty">{% translate "No team members yet." %}</div></td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Recent team bookings" %}</h3></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>{% translate "Reference" %}</th><th>{% translate "Professional" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Status" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+        <tbody>
+        {% for b in bookings %}
+          <tr><td><a class="link mono" href="{% url 'console:booking' b.pk %}">{{ b.reference }}</a></td><td>{{ b.worker.user.full_name }}</td><td>{{ b.customer.full_name }}</td>
+          <td>{% status_badge b.status b.get_status_display %}</td><td class="right"><strong>{{ b.amount_due|money }}</strong></td></tr>
+        {% empty %}<tr><td colspan="5"><div class="empty">{% translate "No bookings yet." %}</div></td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

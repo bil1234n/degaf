@@ -1,0 +1,32 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Broadcast" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Broadcast" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Broadcast message" %}</h1><p>{% translate "Send an in-app notification (and push, when enabled) to a group of users." %}</p></div></div>
+<div class="grid-2" style="grid-template-columns:minmax(0,1fr) 340px;align-items:start">
+  <form method="post" class="card" novalidate onsubmit="return confirm('{% translate "Send this message now?" %}')">{% csrf_token %}
+    <div class="form-section">
+      <h3><ion-icon name="people-outline"></ion-icon>{% translate "Audience" %}</h3><p></p>
+      <div class="form-grid">
+        <div class="field"><label for="id_audience">{{ form.audience.label }}</label>
+          <select name="audience" id="id_audience">{% for v, l in form.fields.audience.choices %}<option value="{{ v }}" {% if form.audience.value == v %}selected{% endif %}>{{ l }}{% for k, n in sizes.items %}{% if k == v %} ({{ n }}){% endif %}{% endfor %}</option>{% endfor %}</select></div>
+        {% include "console/partials/field.html" with f=form.city %}
+      </div>
+    </div>
+    <div class="form-section">
+      <h3><ion-icon name="chatbubble-ellipses-outline"></ion-icon>{% translate "Message" %}</h3><p></p>
+      {% include "console/partials/field.html" with f=form.title %}
+      {% include "console/partials/field.html" with f=form.body %}
+    </div>
+    <div class="form-actions"><button class="btn btn-primary"><ion-icon name="send-outline"></ion-icon>{% translate "Send message" %}</button></div>
+  </form>
+  <div class="card">
+    <div class="card-head"><h3>{% translate "Recent broadcasts" %}</h3></div>
+    {% for r in recent %}
+    <div style="padding:14px 20px;border-bottom:1px solid var(--border-2)"><strong>{{ r.title }}</strong>
+      <p class="small muted">{{ r.body|truncatechars:90 }}</p>
+      <p class="small subtle mt-sm">{{ r.n }} {% translate "recipients" %} · {{ r.sent }} {% translate "read" %}</p></div>
+    {% empty %}<div class="empty"><ion-icon name="megaphone-outline"></ion-icon><p>{% translate "No broadcasts yet." %}</p></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

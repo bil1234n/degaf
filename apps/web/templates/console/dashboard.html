@@ -1,0 +1,135 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ greeting }}, {{ request.user.first_name }}</h1>
+    <p>{% translate "Here's what's happening on Degaf today." %}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'console:credentials' %}"><ion-icon name="ribbon-outline"></ion-icon>{% translate "Review verifications" %}{% if nav.pending_credentials %} ({{ nav.pending_credentials }}){% endif %}</a>
+    <a class="btn btn-primary" href="{% url 'console:bookings' %}"><ion-icon name="calendar-outline"></ion-icon>{% translate "All bookings" %}</a>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="card kpi feature">
+    <div class="icon"><ion-icon name="wallet-outline"></ion-icon></div>
+    <div class="value">{{ kpis.gmv|money }}</div>
+    <div class="label">{% translate "Total job value (completed)" %}</div>
+    <div class="foot">{% translate "Booking fees collected:" %} <b style="color:var(--gold)">{{ kpis.fees|money }}</b></div>
+  </div>
+  <div class="card kpi">
+    <div class="icon tone-blue"><ion-icon name="calendar-outline"></ion-icon></div>
+    <div class="value">{{ kpis.bookings }}</div>
+    <div class="label">{% translate "Total bookings" %}</div>
+    <div class="foot"><b>{{ kpis.active_bookings }}</b> {% translate "active now" %} · {{ kpis.completed }} {% translate "completed" %}</div>
+  </div>
+  <div class="card kpi">
+    <div class="icon tone-gold"><ion-icon name="construct-outline"></ion-icon></div>
+    <div class="value">{{ kpis.workers }}</div>
+    <div class="label">{% translate "Professionals" %}</div>
+    <div class="foot"><b>{{ kpis.verified }}</b> {% translate "verified" %} · {{ kpis.agencies }} {% translate "agencies" %}</div>
+  </div>
+  <div class="card kpi">
+    <div class="icon tone-green"><ion-icon name="people-outline"></ion-icon></div>
+    <div class="value">{{ kpis.customers }}</div>
+    <div class="label">{% translate "Customers" %}</div>
+    <div class="foot"><b>+{{ kpis.new_users_week }}</b> {% translate "new users this week" %}</div>
+  </div>
+</div>
+
+<div class="grid-2 mt">
+  <div class="card">
+    <div class="card-head">
+      <div><h3>{% translate "Bookings, last 14 days" %}</h3><p class="small muted">{{ chart_total }} {% translate "new bookings" %} · {% translate "completed this month" %}: {{ kpis.month_gmv|money }}</p></div>
+      <span class="badge badge-info badge-plain">{% translate "Daily" %}</span>
+    </div>
+    <div class="card-body">
+      <div class="bars">
+        {% for d in chart %}
+        <div class="bar" title="{{ d.label }}: {{ d.n }} bookings">
+          <div class="col" style="height:{{ d.h }}%"><span class="tip">{{ d.n }}</span></div>
+          <span class="lbl">{{ d.short }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>{% translate "Booking status" %}</h3><a class="small muted" href="{% url 'console:bookings' %}">{% translate "View all →" %}</a></div>
+    <div class="card-body">
+      <div class="donut-wrap">
+        <div class="donut" style="background:{{ donut }}">
+          <div class="center"><div><strong>{{ booking_total }}</strong><span>{% translate "bookings" %}</span></div></div>
+        </div>
+        <div class="legend">
+          {% for s in breakdown %}<div><i style="background:{{ s.color }}"></i>{{ s.label }}<b>{{ s.n }} <span class="subtle small">· {{ s.pct }}%</span></b></div>{% empty %}<p class="muted">{% translate "No bookings yet." %}</p>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-3 mt">
+  <div class="card">
+    <div class="card-head"><h3>{% translate "Verification queue" %}</h3><a class="small muted" href="{% url 'console:credentials' %}">{% translate "Open queue →" %}</a></div>
+    <div class="list">
+      {% for c in queue_credentials %}
+      <a class="list-item" href="{% url 'console:worker' c.worker.pk %}">
+        <div class="swatch tone-navy"><ion-icon name="ribbon-outline"></ion-icon></div>
+        <div class="grow"><strong class="truncate" style="display:block">{{ c.title }}</strong><span class="small subtle">{{ c.worker.user.full_name }} · {% blocktranslate with t=c.created_at|timesince %}{{ t }} ago{% endblocktranslate %}</span></div>
+        {% status_badge c.status %}
+      </a>
+      {% empty %}
+      <div class="empty"><ion-icon name="checkmark-done-circle-outline"></ion-icon><h4>{% translate "All caught up" %}</h4><p>{% translate "No documents waiting for review." %}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>{% translate "Top services" %}</h3><span class="small muted">{% translate "by bookings" %}</span></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:16px">
+      {% for c in top_categories %}
+      <div>
+        <div class="row-between small" style="margin-bottom:6px"><span class="row" style="gap:8px"><span class="swatch" style="width:26px;height:26px;font-size:14px;background:{{ c.color }}1A;color:{{ c.color }}"><ion-icon name="{{ c.icon }}"></ion-icon></span><strong>{{ c|cat }}</strong></span><span class="muted">{{ c.n }}</span></div>
+        <div class="meter"><span style="width:{{ c.n|pct:top_max }}%"></span></div>
+      </div>
+      {% empty %}<p class="muted">{% translate "No bookings yet." %}</p>{% endfor %}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>{% translate "Top professionals" %}</h3><a class="small muted" href="{% url 'console:workers' %}?sort=-rank_score">{% translate "Ranking →" %}</a></div>
+    <div class="list">
+      {% for w in top_workers %}
+      <a class="list-item" href="{% url 'console:worker' w.pk %}">
+        {% avatar w.user "" w.pk|tone %}
+        <div class="grow"><strong class="truncate" style="display:block">{{ w.user.full_name }}</strong><span class="small subtle">{{ w.primary_category|cat }} · {{ w.completed_jobs }} {% translate "jobs" %}</span></div>
+        <div class="right"><span class="stars small">★</span> <strong>{{ w.average_rating }}</strong><div class="small subtle">{{ w.success_rate|floatformat:0 }}% {% translate "success" %}</div></div>
+      </a>
+      {% empty %}<div class="empty"><p>{% translate "No rated professionals yet." %}</p></div>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="card mt">
+  <div class="card-head"><h3>{% translate "Recent bookings" %}</h3><a class="btn btn-outline btn-sm" href="{% url 'console:bookings' %}">{% translate "View all" %}</a></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>{% translate "Reference" %}</th><th>{% translate "Customer" %}</th><th>{% translate "Professional" %}</th><th>{% translate "Service" %}</th><th>{% translate "Date" %}</th><th>{% translate "Status" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+      <tbody>
+        {% for b in recent %}
+        <tr>
+          <td><a class="link mono" href="{% url 'console:booking' b.pk %}">{{ b.reference }}</a></td>
+          <td>{{ b.customer.full_name }}</td>
+          <td><a class="link" href="{% url 'console:worker' b.worker.pk %}">{{ b.worker.user.full_name }}</a></td>
+          <td>{{ b.category|cat }}</td>
+          <td class="nowrap">{{ b.scheduled_date|date:"d M Y" }}</td>
+          <td>{% status_badge b.status b.get_status_display %}</td>
+          <td class="right nowrap"><strong>{{ b.amount_due|money }}</strong></td>
+        </tr>
+        {% empty %}<tr><td colspan="7"><div class="empty">{% translate "No bookings yet." %}</div></td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

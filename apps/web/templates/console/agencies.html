@@ -1,0 +1,44 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Agencies" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Agencies & companies" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Agencies & companies" %}</h1><p>{% translate "Verify business licenses and monitor team performance." %}</p></div>
+  <a class="btn btn-outline" href="{% url 'console:invitations' %}"><ion-icon name="mail-outline"></ion-icon>{% translate "Team invitations" %}</a>
+</div>
+<div class="card">
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Name, owner, phone, license or TIN' %}" aria-label="{% translate 'Search agencies' %}"></div>
+    <select class="input" name="status">
+      <option value="">{% translate "Any verification" %}</option>
+      {% for v, l in status_choices %}<option value="{{ v }}" {% if request.GET.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <select class="input" name="type">
+      <option value="">{% translate "Agencies & companies" %}</option>
+      <option value="agency" {% if request.GET.type == 'agency' %}selected{% endif %}>{% translate "Agencies" %}</option>
+      <option value="company" {% if request.GET.type == 'company' %}selected{% endif %}>{% translate "Companies" %}</option>
+    </select>
+  </form>
+  <div data-live-region="results">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Name" %}</th><th>{% translate "Type" %}</th><th>{% translate "Owner" %}</th><th>{% translate "License" %}</th><th>{% translate "Team" %}</th><th>{% translate "Rating" %}</th><th>{% translate "Jobs done" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for a in page_obj %}
+      <tr>
+        <td><a class="person" href="{% url 'console:agency' a.pk %}"><div class="swatch tone-navy"><ion-icon name="business"></ion-icon></div><div><strong>{{ a.name }}</strong><span>{{ a.city }}</span></div></a></td>
+        <td><span class="tag">{{ a.get_agency_type_display }}</span></td>
+        <td>{{ a.owner.full_name }}<div class="small subtle">{{ a.owner.phone }}</div></td>
+        <td class="mono">{{ a.license_number|default:"—" }}</td>
+        <td>{{ a.n_workers }}</td>
+        <td>{% if a.total_reviews %}<span class="stars">★</span> <strong>{{ a.average_rating }}</strong>{% else %}<span class="subtle">{% translate "New" %}</span>{% endif %}</td>
+        <td>{{ a.completed_jobs }}</td>
+        <td>{% status_badge a.verification_status a.get_verification_status_display %}{% if not a.is_active %} <span class="badge badge-danger">{% translate "Suspended" %}</span>{% endif %}</td>
+        <td class="right"><a class="btn btn-ghost btn-icon btn-sm" href="{% url 'console:agency' a.pk %}"><ion-icon name="chevron-forward"></ion-icon></a></td>
+      </tr>
+    {% empty %}<tr><td colspan="9"><div class="empty"><ion-icon name="business-outline"></ion-icon><h4>{% translate "No agencies found" %}</h4></div></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

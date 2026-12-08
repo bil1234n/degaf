@@ -1,0 +1,173 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Edit professional" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:workers' %}">{% translate "Professionals" %}</a><ion-icon name="chevron-forward"></ion-icon><a href="{% url 'console:worker' w.pk %}">{{ w.user.full_name }}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% translate "Edit" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row" style="gap:16px">
+    {% if w.user.avatar %}<img class="avatar avatar-lg" src="{{ w.user.avatar.url }}" alt="">{% else %}<div class="avatar avatar-lg t{{ w.pk|tone }}">{{ w.user.full_name|initials }}</div>{% endif %}
+    <div><h1>{% translate "Edit professional" %}</h1><p>{{ w.user.full_name }} · {{ w.primary_category|cat|default:"—" }}</p></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline" href="{% url 'console:worker' w.pk %}"><ion-icon name="eye-outline"></ion-icon>{% translate "View profile" %}</a>
+  </div>
+</div>
+{% if not cloudinary %}<div class="alert info mb"><ion-icon name="cloud-offline-outline"></ion-icon><div>{% translate "Cloudinary is not connected, so uploads are stored on this server. Add CLOUDINARY_URL to the .env file to store them in Cloudinary." %} <a class="link" href="{% url 'console:settings' %}">{% translate "Settings" %}</a></div></div>{% endif %}
+
+<div class="editor">
+  <div class="stack" style="gap:20px">
+  <form method="post" enctype="multipart/form-data" class="card" novalidate id="profile-form">{% csrf_token %}
+    <input type="hidden" name="form" value="profile">
+    {% if account.non_field_errors or profile.non_field_errors %}<div class="alert error" style="margin:20px 24px 0">{{ account.non_field_errors }}{{ profile.non_field_errors }}</div>{% endif %}
+    <div class="form-section" id="account">
+      <h3><ion-icon name="person-outline"></ion-icon>{% translate "Photo & account" %}</h3><p>{% translate "The person's name, contact details and profile photo." %}</p>
+      <div class="form-grid">
+        {% include "console/partials/upload.html" with f=account.avatar current=w.user.avatar kind="image" full=True round=True %}
+        {% include "console/partials/field.html" with f=account.first_name %}
+        {% include "console/partials/field.html" with f=account.last_name %}
+        {% include "console/partials/field.html" with f=account.phone %}
+        {% include "console/partials/field.html" with f=account.email %}
+        {% include "console/partials/field.html" with f=account.new_pin %}
+        {% include "console/partials/field.html" with f=account.new_pin_confirm %}
+      </div>
+    </div>
+    <div class="form-section" id="professional">
+      <h3><ion-icon name="briefcase-outline"></ion-icon>{% translate "Professional details" %}</h3><p>{% translate "What customers see on the profile." %}</p>
+      <div class="form-grid">
+        {% include "console/partials/field.html" with f=profile.headline full=True %}
+        {% include "console/partials/field.html" with f=profile.bio full=True %}
+        {% include "console/partials/field.html" with f=profile.qualification_level %}
+        {% include "console/partials/field.html" with f=profile.years_of_experience %}
+        {% include "console/partials/field.html" with f=profile.employment_type %}
+        {% include "console/partials/field.html" with f=profile.agency %}
+      </div>
+    </div>
+    <div class="form-section" id="services">
+      <h3><ion-icon name="pricetags-outline"></ion-icon>{% translate "Services & skills" %}</h3><p></p>
+      <div class="form-grid">
+        {% include "console/partials/field.html" with f=profile.primary_category full=True %}
+        {% include "console/partials/chips.html" with f=profile.categories %}
+        {% include "console/partials/field.html" with f=profile.skills full=True %}
+        {% include "console/partials/field.html" with f=profile.languages full=True %}
+      </div>
+    </div>
+    <div class="form-section" id="pricing">
+      <h3><ion-icon name="cash-outline"></ion-icon>{% translate "Pricing, area & availability" %}</h3><p></p>
+      <div class="form-grid">
+        {% include "console/partials/field.html" with f=profile.rate %}
+        {% include "console/partials/field.html" with f=profile.price_unit %}
+        {% include "console/partials/field.html" with f=profile.city %}
+        {% include "console/partials/field.html" with f=profile.sub_city %}
+        {% include "console/partials/field.html" with f=profile.service_radius_km %}
+        {% include "console/partials/field.html" with f=profile.availability_note %}
+      </div>
+      {% include "console/partials/toggle.html" with f=profile.is_available %}
+    </div>
+    <div class="form-section" id="location">
+      <h3><ion-icon name="location-outline"></ion-icon>{% translate "Map location" %}</h3>
+      <p>{% translate "Where customers find this professional on the NearBy map. Only an approximate position (about 100 m) is shown publicly." %}</p>
+      {% include "console/partials/location_picker.html" with lat=profile.latitude lng=profile.longitude source=profile.location_source agency=agency_point %}
+    </div>
+    <div class="form-section" id="verification">
+      <h3><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Verification & visibility" %}</h3><p>{% translate "Upload the ID used to verify this professional." %}</p>
+      <div class="form-grid">
+        {% include "console/partials/upload.html" with f=profile.id_document current=w.id_document kind="doc" full=True %}
+        {% include "console/partials/field.html" with f=profile.verification_status %}
+      </div>
+      <div class="grid-2" style="gap:12px">
+        {% include "console/partials/toggle.html" with f=profile.is_featured %}
+        {% include "console/partials/toggle.html" with f=profile.is_active %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'console:worker' w.pk %}">{% translate "Cancel" %}</a>
+      <button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save changes" %}</button>
+    </div>
+  </form>
+
+  <div class="card" id="documents">
+    <div class="card-head"><h3>{% translate "Certificates & documents" %}</h3><span class="badge badge-muted">{{ credentials|length }}</span></div>
+    <div class="doc-list">
+      {% for c in credentials %}
+      <div class="doc-item">
+        <a class="doc-thumb" {% if c.document %}href="{{ c.document.url }}" target="_blank"{% endif %}>
+          {% if c.document and c.document.name|is_image %}<img src="{{ c.document.url }}" alt="">{% else %}<ion-icon name="document-text-outline"></ion-icon>{% endif %}</a>
+        <div class="grow" style="min-width:0">
+          <strong class="truncate">{{ c.title }}</strong>
+          <div class="small subtle">{{ c.get_credential_type_display }}{% if c.institution %} · {{ c.institution }}{% endif %}{% if c.year_obtained %} · {{ c.year_obtained }}{% endif %}</div>
+        </div>
+        {% status_badge c.status %}
+        {% if c.document %}<a class="btn btn-ghost btn-icon btn-sm" href="{{ c.document.url }}" target="_blank" title="{% translate 'Open' %}"><ion-icon name="open-outline"></ion-icon></a>{% endif %}
+        <form method="post" action="{% url 'console:credential-delete' c.pk %}" onsubmit="return confirm('{% translate "Remove this document?" %}')">{% csrf_token %}
+          <button class="btn btn-ghost btn-icon btn-sm" title="{% translate 'Remove' %}" style="color:var(--danger)"><ion-icon name="trash-outline"></ion-icon></button></form>
+      </div>
+      {% empty %}<div class="empty"><ion-icon name="ribbon-outline"></ion-icon><p>{% translate "No certificates or documents yet." %}</p></div>{% endfor %}
+    </div>
+    <details class="add-panel" {% if not credentials %}open{% endif %}>
+      <summary><ion-icon name="add-circle-outline"></ion-icon>{% translate "Add certificate or document" %}</summary>
+      <form method="post" enctype="multipart/form-data" action="{% url 'console:worker-credential-add' w.pk %}">{% csrf_token %}
+        <div class="form-grid">
+          {% include "console/partials/upload.html" with f=credential_form.document kind="doc" full=True %}
+          {% include "console/partials/field.html" with f=credential_form.credential_type %}
+          {% include "console/partials/field.html" with f=credential_form.title %}
+          {% include "console/partials/field.html" with f=credential_form.institution %}
+          {% include "console/partials/field.html" with f=credential_form.field_of_study %}
+          {% include "console/partials/field.html" with f=credential_form.year_obtained %}
+          {% include "console/partials/field.html" with f=credential_form.expires_on %}
+          {% include "console/partials/field.html" with f=credential_form.status %}
+        </div>
+        <button class="btn btn-primary"><ion-icon name="cloud-upload-outline"></ion-icon>{% translate "Upload document" %}</button>
+      </form>
+    </details>
+  </div>
+
+  <div class="card" id="portfolio">
+    <div class="card-head"><h3>{% translate "Portfolio" %}</h3><span class="badge badge-muted">{{ portfolio|length }}</span></div>
+    {% if portfolio %}<div class="gallery">
+      {% for p in portfolio %}
+      <div class="gallery-item">
+        <a href="{{ p.image.url }}" target="_blank"><img src="{{ p.image.url }}" alt="{{ p.title }}"></a>
+        <form method="post" action="{% url 'console:portfolio-delete' p.pk %}" onsubmit="return confirm('{% translate "Remove this photo?" %}')">{% csrf_token %}<button title="{% translate 'Remove' %}"><ion-icon name="trash-outline"></ion-icon></button></form>
+        <div class="meta"><strong class="truncate" style="display:block">{{ p.title }}</strong><span class="subtle">{{ p.category|cat|default:"" }}</span></div>
+      </div>{% endfor %}
+    </div>{% else %}<div class="empty"><ion-icon name="images-outline"></ion-icon><p>{% translate "No portfolio photos yet." %}</p></div>{% endif %}
+    <details class="add-panel">
+      <summary><ion-icon name="add-circle-outline"></ion-icon>{% translate "Add portfolio photo" %}</summary>
+      <form method="post" enctype="multipart/form-data" action="{% url 'console:worker-portfolio-add' w.pk %}">{% csrf_token %}
+        <div class="form-grid">
+          {% include "console/partials/upload.html" with f=portfolio_form.image kind="image" full=True %}
+          {% include "console/partials/field.html" with f=portfolio_form.title %}
+          {% include "console/partials/field.html" with f=portfolio_form.category %}
+          {% include "console/partials/field.html" with f=portfolio_form.completed_on %}
+          {% include "console/partials/field.html" with f=portfolio_form.description %}
+        </div>
+        <button class="btn btn-primary"><ion-icon name="cloud-upload-outline"></ion-icon>{% translate "Upload photo" %}</button>
+      </form>
+    </details>
+  </div>
+  </div>
+
+  <aside class="editor-side">
+    <div class="card card-pad">
+      <div class="section-nav">
+        <a href="#account"><ion-icon name="person-outline"></ion-icon>{% translate "Photo & account" %}</a>
+        <a href="#professional"><ion-icon name="briefcase-outline"></ion-icon>{% translate "Professional details" %}</a>
+        <a href="#services"><ion-icon name="pricetags-outline"></ion-icon>{% translate "Services & skills" %}</a>
+        <a href="#pricing"><ion-icon name="cash-outline"></ion-icon>{% translate "Pricing, area & availability" %}</a>
+        <a href="#location"><ion-icon name="location-outline"></ion-icon>{% translate "Map location" %}</a>
+        <a href="#verification"><ion-icon name="shield-checkmark-outline"></ion-icon>{% translate "Verification & visibility" %}</a>
+        <a href="#documents"><ion-icon name="ribbon-outline"></ion-icon>{% translate "Certificates & documents" %}</a>
+        <a href="#portfolio"><ion-icon name="images-outline"></ion-icon>{% translate "Portfolio" %}</a>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <dl class="dl" style="grid-template-columns:1fr auto">
+        <dt>{% translate "Rating" %}</dt><dd class="right"><span class="stars">★</span> {{ w.average_rating }} ({{ w.total_reviews }})</dd>
+        <dt>{% translate "Success rate" %}</dt><dd class="right">{{ w.success_rate|floatformat:0 }}%</dd>
+        <dt>{% translate "Completed jobs" %}</dt><dd class="right">{{ w.completed_jobs }}</dd>
+        <dt>{% translate "Verification" %}</dt><dd class="right">{% status_badge w.verification_status %}</dd>
+      </dl>
+      <button class="btn btn-primary btn-block mt" form="profile-form"><ion-icon name="save-outline"></ion-icon>{% translate "Save changes" %}</button>
+    </div>
+  </aside>
+</div>
+{% endblock %}

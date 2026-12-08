@@ -1,0 +1,19 @@
+{% extends "web/legal/base.html" %}
+{% block legal %}
+<p>You can delete your Degaf account and its personal data at any time.</p>
+<h2>Delete in the app (fastest)</h2>
+<ol><li>Open Degaf and sign in.</li><li>Go to <strong>Profile</strong>.</li><li>Tap <strong>Delete account</strong> and confirm with your PIN.</li></ol>
+<h2>Request deletion here</h2>
+{% if sent %}
+  <div class="alert ok"><ion-icon name="checkmark-circle"></ion-icon>Request received. We will confirm by SMS to that number and delete the account within 7 days.</div>
+{% else %}
+<form method="post" class="card card-pad" style="max-width:520px">{% csrf_token %}
+  <div class="field"><label for="phone">Phone number of the account</label><input id="phone" name="phone" required placeholder="+251 9XX XXX XXX" value="{{ phone }}"></div>
+  <div class="field"><label for="reason">Reason (optional)</label><textarea id="reason" name="reason" rows="3"></textarea></div>
+  {% if error %}<p class="small" style="color:var(--danger)">{{ error }}</p>{% endif %}
+  <button class="btn btn-danger">Request account deletion</button>
+</form>
+{% endif %}
+<h2>What is deleted</h2>
+<p>Your name, phone number, email, photos, ID documents, certificates and portfolio are erased. Completed bookings, reviews and payment records are kept without your name for accounting and legal reasons, as described in our <a href="/privacy/">Privacy Policy</a>.</p>
+{% endblock %}

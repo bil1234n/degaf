@@ -1,0 +1,11 @@
+{% load degaf i18n %}
+{% if page_obj.paginator.count %}
+<div class="pagination">
+  <span>{% blocktranslate with a=page_obj.start_index b=page_obj.end_index n=page_obj.paginator.count %}Showing {{ a }}–{{ b }} of {{ n }}{% endblocktranslate %}</span>
+  <div class="pages">
+    {% if page_obj.has_previous %}<a class="btn btn-outline btn-sm" href="{% query page=page_obj.previous_page_number %}"><ion-icon name="chevron-back"></ion-icon>{% translate "Prev" %}</a>{% endif %}
+    <span class="btn btn-ghost btn-sm">{% translate "Page" %} {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="btn btn-outline btn-sm" href="{% query page=page_obj.next_page_number %}">{% translate "Next" %}<ion-icon name="chevron-forward"></ion-icon></a>{% endif %}
+  </div>
+</div>
+{% endif %}

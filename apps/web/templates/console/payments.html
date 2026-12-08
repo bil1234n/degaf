@@ -1,0 +1,64 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Payments" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Payments" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Payments" %}</h1><p>{% translate "Online payments through Chapa: telebirr, CBE Birr, M-Pesa and cards." %}</p></div>
+  <div class="actions"><a class="btn btn-outline" href="{% url 'console:settings' %}"><ion-icon name="settings-outline"></ion-icon>{% translate "Gateway settings" %}</a></div>
+</div>
+{% if not configured %}<div class="alert warn"><ion-icon name="warning-outline"></ion-icon><div>{% translate "Chapa is not connected yet. Add CHAPA_SECRET_KEY to the .env file to accept online payments." %} <a class="link" href="{% url 'console:settings' %}">{% translate "How to connect" %}</a></div></div>{% endif %}
+<div class="kpis">
+  <div class="card kpi feature"><div class="icon"><ion-icon name="wallet-outline"></ion-icon></div>
+    <div class="value">{{ kpis.collected|money }}</div><div class="label">{% translate "Total collected" %}</div>
+    <div class="foot">{{ kpis.count }} {% translate "successful payments" %}</div></div>
+  <div class="card kpi"><div class="icon" style="background:var(--success-bg);color:var(--success)"><ion-icon name="trending-up-outline"></ion-icon></div>
+    <div class="value">{{ kpis.month|money }}</div><div class="label">{% translate "This month" %}</div></div>
+  <div class="card kpi"><div class="icon" style="background:#EEF4FF;color:#2F80ED"><ion-icon name="checkmark-done-outline"></ion-icon></div>
+    <div class="value">{{ kpis.success_rate }}%</div><div class="label">{% translate "Success rate" %}</div>
+    <div class="foot">{{ kpis.pending }} {% translate "waiting for confirmation" %}</div></div>
+  <div class="card kpi"><div class="icon" style="background:var(--warning-bg);color:var(--warning)"><ion-icon name="receipt-outline"></ion-icon></div>
+    <div class="value">{{ kpis.fees|money }}</div><div class="label">{% translate "Gateway fees" %}</div></div>
+</div>
+<div class="grid-2 mt" style="grid-template-columns:1fr 280px;align-items:start">
+<div class="card">
+  <div class="tabs" data-live-region="tabs">
+    {% for value, label, n in tabs %}<a href="{% query status=value page=None %}" class="{% if status == value %}on{% endif %}">{{ label }} <span>{{ n }}</span></a>{% endfor %}
+  </div>
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">
+    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Reference, customer, phone or booking' %}" aria-label="{% translate 'Search payments' %}"></div>
+    <select class="input" name="purpose">
+      <option value="">{% translate "All payments" %}</option>
+      {% for v, l in purposes %}<option value="{{ v }}" {% if purpose == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+  </form>
+  <div data-live-region="results">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Reference" %}</th><th>{% translate "Payer" %}</th><th>{% translate "For" %}</th><th>{% translate "Method" %}</th><th>{% translate "Status" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+    <tbody>
+    {% for p in page_obj %}
+      <tr>
+        <td class="nowrap"><a class="link mono" href="{% url 'console:payment' p.tx_ref %}">{{ p.tx_ref }}</a><div class="small subtle">{{ p.created_at|date:"d M, H:i" }}</div></td>
+        <td><div class="person">{% avatar p.user "" p.user.pk|tone %}<div><strong>{{ p.user.full_name }}</strong><span>{{ p.user.phone }}</span></div></div></td>
+        <td class="nowrap">{% if p.booking %}<a class="link" href="{% url 'console:booking' p.booking_id %}">{{ p.booking.reference }}</a>{% else %}{{ p.subscription.plan.name }}{% endif %}<div class="small subtle">{{ p.get_purpose_display }}</div></td>
+        <td>{{ p.method|default:"—" }}</td>
+        <td>{% status_badge p.status p.get_status_display %}</td>
+        <td class="right nowrap"><strong>{{ p.amount|money }}</strong></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6"><div class="empty"><ion-icon name="card-outline"></ion-icon><h4>{% translate "No payments yet" %}</h4><p>{% translate "Online payments will appear here as customers pay through Chapa." %}</p></div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+<div class="card card-pad">
+  <h3 style="font-size:15px;margin-bottom:14px">{% translate "By payment method" %}</h3>
+  {% for m in by_method %}
+  <div class="row-between small" style="padding:9px 0;border-bottom:1px solid var(--border-2)"><span><strong>{{ m.method }}</strong> <span class="subtle">· {{ m.n }}</span></span><span>{{ m.v|money }}</span></div>
+  {% empty %}<p class="small muted">{% translate "No data yet." %}</p>{% endfor %}
+  <p class="small subtle mt"><ion-icon name="lock-closed"></ion-icon> {% translate "Every payment is verified with Chapa before a booking or membership is updated." %}</p>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Team invitations" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:agencies' %}">{% translate "Agencies" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% translate "Team invitations" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% translate "Team invitations" %}</h1><p>{% translate "Agencies inviting professionals, and professionals asking to join." %}</p></div></div>
+<div class="card">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>{% translate "Agency" %}</th><th>{% translate "Professional" %}</th><th>{% translate "Direction" %}</th><th>{% translate "Message" %}</th><th>{% translate "Status" %}</th><th>{% translate "Sent" %}</th></tr></thead>
+    <tbody>
+    {% for i in page_obj %}
+      <tr><td><a class="link" href="{% url 'console:agency' i.agency.pk %}">{{ i.agency.name }}</a></td>
+      <td><a class="link" href="{% url 'console:worker' i.worker.pk %}">{{ i.worker.user.full_name }}</a></td>
+      <td><span class="tag">{{ i.get_direction_display }}</span></td><td class="muted">{{ i.message|default:"—"|truncatechars:40 }}</td>
+      <td>{% status_badge i.status i.get_status_display %}</td><td class="nowrap">{{ i.created_at|date:"d M Y" }}</td></tr>
+    {% empty %}<tr><td colspan="6"><div class="empty"><ion-icon name="mail-open-outline"></ion-icon><h4>{% translate "No invitations yet" %}</h4></div></td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+</div>
+{% endblock %}

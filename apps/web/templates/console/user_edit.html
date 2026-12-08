@@ -1,0 +1,46 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Edit user" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:users' %}">{% translate "All users" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{{ target.full_name }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row" style="gap:16px">
+    {% if target.avatar %}<img class="avatar avatar-lg" src="{{ target.avatar.url }}" alt="">{% else %}<div class="avatar avatar-lg t{{ target.pk|tone }}">{{ target.full_name|initials }}</div>{% endif %}
+    <div><h1>{{ target.full_name }}</h1><p>{{ target.get_role_display }} · {% translate "Joined" %} {{ target.date_joined|date:"d M Y" }}</p></div>
+  </div>
+  <div class="actions">
+    {% if target.is_worker and target.worker_profile %}<a class="btn btn-outline" href="{% url 'console:worker' target.worker_profile.pk %}"><ion-icon name="construct-outline"></ion-icon>{% translate "Professional profile" %}</a>{% endif %}
+    {% if target.is_agency and target.owned_agency %}<a class="btn btn-outline" href="{% url 'console:agency' target.owned_agency.pk %}"><ion-icon name="business-outline"></ion-icon>{% translate "Agency page" %}</a>{% endif %}
+  </div>
+</div>
+<form method="post" class="card" style="max-width:980px" novalidate>{% csrf_token %}
+  <div class="form-section">
+    <h3><ion-icon name="person-outline"></ion-icon>{% translate "Personal information" %}</h3><p></p>
+    <div class="form-grid">
+      {% include "console/partials/field.html" with f=form.first_name %}
+      {% include "console/partials/field.html" with f=form.last_name %}
+      {% include "console/partials/field.html" with f=form.phone %}
+      {% include "console/partials/field.html" with f=form.email %}
+      {% include "console/partials/field.html" with f=form.city %}
+      {% include "console/partials/field.html" with f=form.sub_city %}
+      {% include "console/partials/field.html" with f=form.address full=True %}
+      {% include "console/partials/field.html" with f=form.language %}
+    </div>
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="key-outline"></ion-icon>{% translate "Access" %}</h3><p>{% translate "Control whether this person can sign in, and whether they can open the console." %}</p>
+    {% for f in form %}{% if f.name == 'is_active' or f.name == 'is_staff' or f.name == 'is_phone_verified' %}
+    <label class="check"><input type="checkbox" name="{{ f.name }}" {% if f.value %}checked{% endif %} {% if f.field.disabled %}disabled{% endif %}>
+      <div><strong>{{ f.label }}</strong>{% if f.field.disabled %}<span>{% translate "You can't change this for your own account." %}</span>{% endif %}</div></label>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="form-section">
+    <h3><ion-icon name="lock-closed-outline"></ion-icon>{% if form.uses_password %}{% translate "Reset password" %}{% else %}{% translate "Reset PIN" %}{% endif %}</h3>
+    <p>{% if form.uses_password %}{% translate "Staff sign in to the console with a password." %}{% else %}{% translate "This user signs in to the mobile app with a 6-digit PIN. Setting a new one also unlocks the account." %}{% endif %}</p>
+    <div class="form-grid">{% include "console/partials/field.html" with f=form.new_password %}</div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn-ghost" href="{% url 'console:users' %}">{% translate "Cancel" %}</a>
+    <button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save changes" %}</button>
+  </div>
+</form>
+{% endblock %}

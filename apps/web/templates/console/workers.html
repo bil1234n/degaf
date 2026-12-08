@@ -1,0 +1,64 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Professionals" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "Professionals" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Professionals" %}</h1><p><span data-live-region="total">{{ total }}</span> {% translate "worker profiles" %} · {% translate "verify, suspend and inspect performance." %}</p></div>
+  <a class="btn btn-outline" href="{% url 'console:credentials' %}"><ion-icon name="ribbon-outline"></ion-icon>{% translate "Verification queue" %}</a>
+</div>
+<div class="card">
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Name, phone, service, agency or area' %}" aria-label="{% translate 'Search professionals' %}"></div>
+    <select class="input" name="category">
+      <option value="">{% translate "All services" %}</option>
+      {% for c in categories %}<option value="{{ c.slug }}" {% if request.GET.category == c.slug %}selected{% endif %}>{{ c|cat }}</option>{% endfor %}
+    </select>
+    <select class="input" name="verification_status">
+      <option value="">{% translate "Any verification" %}</option>
+      {% for v, l in verification_choices %}<option value="{{ v }}" {% if request.GET.verification_status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <select class="input" name="qualification_level">
+      <option value="">{% translate "Any education" %}</option>
+      {% for v, l in qualification_choices %}<option value="{{ v }}" {% if request.GET.qualification_level == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <select class="input" name="employment_type">
+      <option value="">{% translate "Independent & agency" %}</option>
+      {% for v, l in employment_choices %}<option value="{{ v }}" {% if request.GET.employment_type == v %}selected{% endif %}>{{ l }}</option>{% endfor %}
+    </select>
+    <select class="input" name="sort">
+      <option value="-created_at">{% translate "Newest" %}</option>
+      <option value="-rank_score" {% if request.GET.sort == '-rank_score' %}selected{% endif %}>{% translate "Ranking" %}</option>
+      <option value="-average_rating" {% if request.GET.sort == '-average_rating' %}selected{% endif %}>{% translate "Rating" %}</option>
+      <option value="-completed_jobs" {% if request.GET.sort == '-completed_jobs' %}selected{% endif %}>{% translate "Most jobs" %}</option>
+      <option value="-success_rate" {% if request.GET.sort == '-success_rate' %}selected{% endif %}>{% translate "Success rate" %}</option>
+    </select>
+    <a class="btn btn-ghost btn-sm" href="{% url 'console:workers' %}" data-live-clear{% if not request.GET %} hidden{% endif %}>{% translate "Clear" %}</a>
+  </form>
+  <div data-live-region="results">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>{% translate "Professional" %}</th><th>{% translate "Service" %}</th><th>{% translate "Education" %}</th><th>{% translate "Works for" %}</th><th>{% translate "Rating" %}</th><th>{% translate "Jobs" %}</th><th>{% translate "Success" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+      <tbody>
+      {% for w in page_obj %}
+        <tr>
+          <td><a class="person" href="{% url 'console:worker' w.pk %}">{% avatar w.user "" w.pk|tone %}
+            <div><strong>{{ w.user.full_name }}</strong><span>{{ w.user.phone }}</span></div></a></td>
+          <td>{{ w.primary_category|cat|default:"—" }}<div class="small subtle">{{ w.rate|money }}/{{ w.price_unit }}</div></td>
+          <td><span class="tag">{{ w.get_qualification_level_display|truncatechars:22 }}</span></td>
+          <td>{% if w.agency %}<a class="link" href="{% url 'console:agency' w.agency.pk %}">{{ w.agency.name|truncatechars:24 }}</a>{% else %}<span class="muted">{% translate "Independent" %}</span>{% endif %}</td>
+          <td class="nowrap">{% if w.total_reviews %}<span class="stars">★</span> <strong>{{ w.average_rating }}</strong> <span class="subtle small">({{ w.total_reviews }})</span>{% else %}<span class="subtle">{% translate "New" %}</span>{% endif %}</td>
+          <td>{{ w.completed_jobs }}</td>
+          <td style="min-width:110px"><div class="row" style="gap:8px"><div class="meter grow"><span style="width:{{ w.success_rate|floatformat:0 }}%"></span></div><span class="small">{{ w.success_rate|floatformat:0 }}%</span></div></td>
+          <td>{% status_badge w.verification_status w.get_verification_status_display %}{% if not w.is_active %} <span class="badge badge-danger">{% translate "Suspended" %}</span>{% endif %}</td>
+          <td class="right"><a class="btn btn-ghost btn-icon btn-sm" href="{% url 'console:worker' w.pk %}"><ion-icon name="chevron-forward"></ion-icon></a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9"><div class="empty"><ion-icon name="search-outline"></ion-icon><h4>{% translate "No professionals found" %}</h4><p>{% translate "Try a different search or filter." %}</p></div></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

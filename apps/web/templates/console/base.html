@@ -1,0 +1,128 @@
+{% load static degaf i18n %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% translate "Console" %}{% endblock %} · Degaf</title>
+  <link rel="icon" href="{% static 'degaf/img/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'degaf/css/degaf.css' %}?v=8">
+  <script src="{% static 'degaf/js/icons.js' %}?v=3"></script>
+  <script src="{% static 'degaf/js/console.js' %}?v=1" defer></script>
+</head>
+<body>
+<div class="console">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'console:dashboard' %}">
+      <img src="{% static 'degaf/img/logo-mark-white.svg' %}" alt="Degaf">
+      <div><strong>Degaf</strong><span>{% translate "Console" %}</span></div>
+    </a>
+
+    <div class="nav-section">{% translate "Overview" %}</div>
+    <nav class="nav">
+      <a href="{% url 'console:dashboard' %}" class="{% active 'dashboard' %}"><ion-icon name="grid-outline"></ion-icon>{% translate "Dashboard" %}</a>
+      <a href="{% url 'console:live-map' %}" class="{% active 'live-map' %}"><ion-icon name="map-outline"></ion-icon>{% translate "Live map" %}</a>
+      <a href="{% url 'console:bookings' %}" class="{% active 'bookings' 'booking' %}"><ion-icon name="calendar-outline"></ion-icon>{% translate "Bookings" %}
+        {% if nav.disputes %}<span class="count danger" title="{% translate 'Open disputes' %}">{{ nav.disputes }}</span>{% endif %}</a>
+    </nav>
+
+    <div class="nav-section">{% translate "People" %}</div>
+    <nav class="nav">
+      <a href="{% url 'console:workers' %}" class="{% active 'workers' 'worker' %}"><ion-icon name="construct-outline"></ion-icon>{% translate "Professionals" %}</a>
+      <a href="{% url 'console:credentials' %}" class="{% active 'credentials' %}"><ion-icon name="ribbon-outline"></ion-icon>{% translate "Verifications" %}
+        {% if nav.pending_credentials %}<span class="count">{{ nav.pending_credentials }}</span>{% endif %}</a>
+      <a href="{% url 'console:agencies' %}" class="{% active 'agencies' 'agency' 'invitations' %}"><ion-icon name="business-outline"></ion-icon>{% translate "Agencies" %}
+        {% if nav.pending_agencies %}<span class="count">{{ nav.pending_agencies }}</span>{% endif %}</a>
+      <a href="{% url 'console:users' %}" class="{% active 'users' 'user-new' 'user-edit' %}"><ion-icon name="people-outline"></ion-icon>{% translate "All users" %}</a>
+    </nav>
+
+    <div class="nav-section">{% translate "Quality & revenue" %}</div>
+    <nav class="nav">
+      <a href="{% url 'console:reviews' %}" class="{% active 'reviews' %}"><ion-icon name="star-outline"></ion-icon>{% translate "Reviews" %}</a>
+      <a href="{% url 'console:commission' %}" class="{% active 'commission' %}"><ion-icon name="pie-chart-outline"></ion-icon>{% translate "Commission" %}
+        {% if nav.money_due %}<span class="count">{{ nav.money_due }}</span>{% endif %}</a>
+      <a href="{% url 'console:payments' %}" class="{% active 'payments' 'payment' %}"><ion-icon name="card-outline"></ion-icon>{% translate "Payments" %}
+        {% if nav.pending_payments %}<span class="count">{{ nav.pending_payments }}</span>{% endif %}</a>
+      <a href="{% url 'console:memberships' %}" class="{% active 'memberships' 'plan-new' 'plan-edit' %}"><ion-icon name="diamond-outline"></ion-icon>{% translate "Memberships" %}
+        {% if nav.pending_subs %}<span class="count">{{ nav.pending_subs }}</span>{% endif %}</a>
+      <a href="{% url 'console:categories' %}" class="{% active 'categories' 'category-new' 'category-edit' %}"><ion-icon name="pricetags-outline"></ion-icon>{% translate "Services" %}</a>
+    </nav>
+
+    <div class="nav-section">{% translate "System" %}</div>
+    <nav class="nav">
+      <a href="{% url 'console:banners' %}" class="{% active 'banners' 'banner-new' 'banner-edit' %}"><ion-icon name="images-outline"></ion-icon>{% translate "App banners" %}</a>
+      <a href="{% url 'console:broadcast' %}" class="{% active 'broadcast' %}"><ion-icon name="megaphone-outline"></ion-icon>{% translate "Broadcast" %}</a>
+      <a href="{% url 'console:settings' %}" class="{% active 'settings' %}"><ion-icon name="settings-outline"></ion-icon>{% translate "Settings" %}</a>
+      <a href="{% url 'console:profile' %}" class="{% active 'profile' %}"><ion-icon name="person-circle-outline"></ion-icon>{% translate "My profile" %}</a>
+      <a href="/api/docs/" target="_blank"><ion-icon name="code-slash-outline"></ion-icon>{% translate "API docs" %}</a>
+      <a href="/" target="_blank"><ion-icon name="globe-outline"></ion-icon>{% translate "Public website" %}</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="sidebar-user">
+        <a href="{% url 'console:profile' %}" class="row grow" style="gap:10px;min-width:0">
+          {% if request.user.avatar %}<img class="avatar" src="{{ request.user.avatar.url }}" alt="">{% else %}<div class="avatar">{{ request.user.full_name|initials }}</div>{% endif %}
+          <div class="grow" style="min-width:0"><strong class="truncate">{{ request.user.full_name }}</strong><span>{% translate "View profile" %}</span></div>
+        </a>
+        <form method="post" action="{% url 'console:logout' %}">{% csrf_token %}
+          <button title="{% translate 'Sign out' %}"><ion-icon name="log-out-outline"></ion-icon></button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-outline btn-icon menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')"><ion-icon name="menu-outline"></ion-icon></button>
+      <div class="crumbs">{% block crumbs %}<strong>{% translate "Dashboard" %}</strong>{% endblock %}</div>
+      <div class="spacer"></div>
+      <form action="{% url 'console:bookings' %}" class="input-icon hide-sm quick-search" role="search"
+            data-quick-search="{% url 'console:search' %}" data-clear-label="{% translate 'Clear search' %}"
+            data-text-all="{% translate 'See all' %}" data-text-empty="{% translate 'No matches for' %}"
+            data-text-hint="{% translate '↑ ↓ to move · Enter to open · Esc to close' %}">
+        <ion-icon name="search-outline"></ion-icon>
+        <input class="input" name="q" placeholder="{% translate 'Search bookings, people, payments…' %}"
+               aria-label="{% translate 'Search the console' %}" autocomplete="off" spellcheck="false">
+        <kbd class="qs-key" title="{% translate 'Press / to search' %}">/</kbd>
+      </form>
+      {% include "console/partials/lang.html" %}
+      <a href="{% url 'console:profile' %}" class="topbar-user" title="{% translate 'My profile' %}">
+        {% if request.user.avatar %}<img class="avatar" src="{{ request.user.avatar.url }}" alt="">{% else %}<div class="avatar">{{ request.user.full_name|initials }}</div>{% endif %}
+      </a>
+    </header>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+{% if messages %}
+<div class="toasts">
+  {% for m in messages %}
+  <div class="toast {{ m.tags }}">
+    <ion-icon name="{% if m.tags == 'success' %}checkmark-circle{% elif m.tags == 'error' %}alert-circle{% else %}information-circle{% endif %}"></ion-icon>
+    <span>{{ m }}</span>
+    <button onclick="this.parentElement.remove()"><ion-icon name="close"></ion-icon></button>
+  </div>
+  {% endfor %}
+</div>
+<script>setTimeout(() => document.querySelectorAll('.toast').forEach(t => t.remove()), 5000);</script>
+{% endif %}
+<script>
+document.querySelectorAll('.dropzone').forEach(function (zone) {
+  var input = zone.querySelector('input[type=file]'), box = zone.querySelector('.dz-preview'), name = zone.querySelector('.dz-name');
+  ['dragenter', 'dragover'].forEach(function (e) { zone.addEventListener(e, function () { zone.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (e) { zone.addEventListener(e, function () { zone.classList.remove('drag'); }); });
+  input.addEventListener('change', function () {
+    var file = input.files[0]; if (!file) return;
+    name.textContent = file.name + ' · ' + (file.size / 1048576).toFixed(1) + ' MB';
+    if (file.type.indexOf('image/') === 0) {
+      var r = new FileReader(); r.onload = function (ev) { box.innerHTML = '<img src="' + ev.target.result + '" alt="">'; }; r.readAsDataURL(file);
+    } else { box.innerHTML = '<ion-icon name="document-text-outline"></ion-icon>'; }
+  });
+});
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(b.getAttribute('data-copy')); b.innerHTML = '<ion-icon name="checkmark"></ion-icon>'; });
+});
+</script>
+</body>
+</html>

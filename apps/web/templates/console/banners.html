@@ -1,0 +1,36 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "App banners" %}{% endblock %}
+{% block crumbs %}<strong>{% translate "App banners" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "App banners" %}</h1><p>{% translate "Slides at the top of the app home screen. Target an audience, schedule dates and link to a service, professional or plan." %}</p></div>
+  <div class="actions"><a class="btn btn-primary" href="{% url 'console:banner-new' %}"><ion-icon name="add"></ion-icon>{% translate "New banner" %}</a></div>
+</div>
+<p class="small muted mb">{{ live }} {% translate "live now" %} · {{ banners|length }} {% translate "in total" %}</p>
+<div class="banner-grid">
+  {% for b in banners %}
+  <div class="card">
+    <div style="padding:14px 14px 0">{% include "console/partials/banner_card.html" %}</div>
+    <div class="card-pad" style="padding-top:12px">
+      <div class="row-between">
+        <div class="row" style="gap:8px">
+          {% if b.is_live %}<span class="badge badge-success">{% translate "Live" %}</span>{% elif b.is_active %}<span class="badge badge-warning">{% translate "Scheduled" %}</span>{% else %}<span class="badge badge-muted">{% translate "Hidden" %}</span>{% endif %}
+          <span class="badge badge-muted">{{ b.get_audience_display }}</span>
+        </div>
+        <span class="small subtle">#{{ b.sort_order }}</span>
+      </div>
+      <p class="small muted mt-sm">{{ b.get_link_type_display }}{% if b.link_value %}: <span class="mono">{{ b.link_value }}</span>{% endif %}
+        {% if b.starts_at or b.ends_at %}<br>{{ b.starts_at|date:"d M"|default:"…" }} → {{ b.ends_at|date:"d M Y"|default:"…" }}{% endif %}</p>
+      <div class="row small mt-sm" style="gap:16px"><span><strong>{{ b.views }}</strong> {% translate "views" %}</span><span><strong>{{ b.clicks }}</strong> {% translate "taps" %}</span><span><strong>{{ b.ctr }}%</strong> CTR</span></div>
+      <div class="row mt" style="gap:8px">
+        <a class="btn btn-outline btn-sm" href="{% url 'console:banner-edit' b.pk %}"><ion-icon name="create-outline"></ion-icon>{% translate "Edit" %}</a>
+        <form method="post" action="{% url 'console:banner-action' b.pk 'toggle' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm">{% if b.is_active %}<ion-icon name="eye-off-outline"></ion-icon>{% translate "Hide" %}{% else %}<ion-icon name="eye-outline"></ion-icon>{% translate "Show" %}{% endif %}</button></form>
+        <form method="post" action="{% url 'console:banner-action' b.pk 'delete' %}" onsubmit="return confirm('{% translate "Delete this banner?" %}')">{% csrf_token %}<button class="btn btn-ghost btn-sm" style="color:var(--danger)"><ion-icon name="trash-outline"></ion-icon></button></form>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card"><div class="empty"><ion-icon name="images-outline"></ion-icon><h4>{% translate "No banners yet" %}</h4><p>{% translate "Create the first slide for the app home screen." %}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
