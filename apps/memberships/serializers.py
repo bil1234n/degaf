@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from django.utils.translation import gettext
 
 from .models import MembershipPlan, Subscription
 
@@ -11,6 +12,15 @@ class MembershipPlanSerializer(serializers.ModelSerializer):
             "commission_percent", "max_active_bookings", "max_categories", "max_workers",
             "priority_boost", "featured_listing", "verified_badge", "analytics", "features",
         )
+
+    def to_representation(self, plan):
+        """Plan names, taglines and features in the app's language (built-in texts are translated; a text staff
+        changed in the console is shown as written)."""
+        data = super().to_representation(plan)
+        data["name"] = gettext(plan.name) if plan.name else ""
+        data["tagline"] = gettext(plan.tagline) if plan.tagline else ""
+        data["features"] = [gettext(f) if isinstance(f, str) and f else f for f in (plan.features or [])]
+        return data
 
 
 class SubscriptionSerializer(serializers.ModelSerializer):
@@ -37,9 +47,9 @@ class SubscribeSerializer(serializers.Serializer):
         plan = attrs["plan"]
         expected = MembershipPlan.Audience.AGENCY if user.is_agency else MembershipPlan.Audience.WORKER
         if not (user.is_worker or user.is_agency):
-            raise serializers.ValidationError("Memberships are available to workers and agencies only.")
+            raise serializers.ValidationError(gettext("Memberships are available to workers and agencies only."))
         if plan.audience != expected:
-            raise serializers.ValidationError({"plan": "This plan is not available for your account type."})
+            raise serializers.ValidationError({"plan": gettext("This plan is not available for your account type.")})
         return attrs
 
 

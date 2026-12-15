@@ -1,0 +1,1238 @@
+msgid ""
+msgstr "Project-Id-Version: Degaf 1.0\nLanguage: om\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Customer"
+msgstr "Maamila"
+
+msgid "Worker / Professional"
+msgstr "Ogeessa"
+
+msgid "Agency / Company"
+msgstr "Ejensii / Dhaabbata"
+
+msgid "Platform Admin"
+msgstr "Bulchaa waltajjii"
+
+msgid "Pending review"
+msgstr "Ilaalamuu eegaa jira"
+
+msgid "Verified"
+msgstr "Mirkanaa’e"
+
+msgid "Rejected"
+msgstr "Didame"
+
+msgid "Agency"
+msgstr "Ejensii"
+
+msgid "Company"
+msgstr "Dhaabbata"
+
+msgid "Agency invited worker"
+msgstr "Ejensiin ogeessa afeere"
+
+msgid "Worker requested to join"
+msgstr "Ogeessi makamuuf gaafate"
+
+msgid "Pending"
+msgstr "Eegaa jira"
+
+msgid "Accepted"
+msgstr "Fudhatame"
+
+msgid "Declined"
+msgstr "Didame"
+
+msgid "Cancelled"
+msgstr "Haqame"
+
+msgid "Requested"
+msgstr "Gaafatame"
+
+msgid "Accepted · awaiting booking fee"
+msgstr "Fudhatame · kaffaltii qabachiisaa eegaa jira"
+
+msgid "Booked"
+msgstr "Qabame"
+
+msgid "On the way"
+msgstr "Karaa irra jira"
+
+msgid "Arrived"
+msgstr "Ga’eera"
+
+msgid "In progress"
+msgstr "Adeemsa irra jira"
+
+msgid "Job done · payment due"
+msgstr "Hojiin xumurame · kaffaltii eegaa jira"
+
+msgid "Completed"
+msgstr "Xumurame"
+
+msgid "Disputed"
+msgstr "Komiin dhiyaate"
+
+msgid "No fee"
+msgstr "Kaffaltii hin qabu"
+
+msgid "Unpaid"
+msgstr "Hin kaffalamne"
+
+msgid "Paid"
+msgstr "Kaffalame"
+
+msgid "Refund due"
+msgstr "Deebiin eegama"
+
+msgid "Refunded"
+msgstr "Deebi’eera"
+
+msgid "Not needed"
+msgstr "Hin barbaachisu"
+
+msgid "Due to the professional"
+msgstr "Ogeessaaf kaffalamuu qaba"
+
+msgid "Paid out"
+msgstr "Kaffalameera"
+
+msgid "Sent by Chapa split"
+msgstr "Qooddii Chapa’n ergame"
+
+msgid "Cash"
+msgstr "Maallaqa harkaa"
+
+msgid "Bank transfer"
+msgstr "Dabarsa baankii"
+
+msgid "Worker"
+msgstr "Ogeessa"
+
+msgid "Admin"
+msgstr "Bulchaa"
+
+msgid "System"
+msgstr "Sirna"
+
+msgid "The work isn't done or isn't finished"
+msgstr "Hojiin hin hojjetamne ykn hin xumuramne"
+
+msgid "Poor quality work"
+msgstr "Hojii qulqullina gadi aanaa"
+
+msgid "The professional didn't come or was very late"
+msgstr "Ogeessi hin dhufne ykn baay’ee tureera"
+
+msgid "Disagreement about the price"
+msgstr "Gatii irratti walii hin galle"
+
+msgid "The customer hasn't paid"
+msgstr "Maamilli hin kaffalle"
+
+msgid "The professional can't come any more"
+msgstr "Ogeessi kana booda dhufuu hin danda’u"
+
+msgid "Damage, theft or a safety problem"
+msgstr "Miidhaa, hanna ykn rakkoo nageenyaa"
+
+msgid "Rude or unprofessional behaviour"
+msgstr "Amala safuu hin qabne ykn ogummaa hin taane"
+
+msgid "Something else"
+msgstr "Kan biraa"
+
+msgid "I changed my mind / don't need it any more"
+msgstr "Yaada jijjiireera / kana booda hin barbaadu"
+
+msgid "I found someone else"
+msgstr "Nama biraa argadheera"
+
+msgid "The professional is late or not answering"
+msgstr "Ogeessi tureera ykn bilbila hin kaasu"
+
+msgid "I booked by mistake (wrong time or place)"
+msgstr "Dogoggoraan qabadhe (yeroo ykn bakka dogoggoraa)"
+
+msgid "I'm busy / not available at that time"
+msgstr "Yeroo sanatti hojiin qabameera / hin danda’u"
+
+msgid "The place is too far"
+msgstr "Bakki sun baay’ee fagoo dha"
+
+msgid "This isn't a job I do"
+msgstr "Kun hojii ani hojjedhu miti"
+
+msgid "The price doesn't work"
+msgstr "Gatiin naaf hin mijatu"
+
+msgid "Driving"
+msgstr "Konkolaataan"
+
+msgid "Walking"
+msgstr "Miillaan"
+
+msgid "Free"
+msgstr "Bilisaa"
+
+msgid "Workers"
+msgstr "Ogeeyyii"
+
+msgid "Agencies & Companies"
+msgstr "Ejensiiwwan fi dhaabbilee"
+
+msgid "Pending payment"
+msgstr "Kaffaltii eegaa jira"
+
+msgid "Active"
+msgstr "Hojiirra jira"
+
+msgid "Expired"
+msgstr "Yeroon isaa darbeera"
+
+msgid "Monthly"
+msgstr "Ji’aan"
+
+msgid "Yearly"
+msgstr "Waggaan"
+
+msgid "Booking"
+msgstr "Qabannoo"
+
+msgid "Review"
+msgstr "Madaallii"
+
+msgid "Membership"
+msgstr "Miseensummaa"
+
+msgid "Verification"
+msgstr "Mirkaneessa"
+
+msgid "Commercial Bank of Ethiopia (CBE)"
+msgstr "Baankii Daldalaa Itoophiyaa (CBE)"
+
+msgid "Dashen Bank"
+msgstr "Baankii Daashan"
+
+msgid "Bank of Abyssinia"
+msgstr "Baankii Abisiiniyaa"
+
+msgid "Awash Bank"
+msgstr "Baankii Awaash"
+
+msgid "Zemen Bank"
+msgstr "Baankii Zaman"
+
+msgid "Amhara Bank"
+msgstr "Baankii Amaaraa"
+
+msgid "Cooperative Bank of Oromia (COOPay)"
+msgstr "Baankii Hojii Gamtaa Oromiyaa (COOPay)"
+
+msgid "Oromia Bank"
+msgstr "Baankii Oromiyaa"
+
+msgid "Berhan Bank"
+msgstr "Baankii Birhaan"
+
+msgid "Abay Bank"
+msgstr "Baankii Abbaay"
+
+msgid "Ahadu Bank"
+msgstr "Baankii Ahaaduu"
+
+msgid "ZamZam Bank"
+msgstr "Baankii Zamzam"
+
+msgid "Siinqee Bank"
+msgstr "Baankii Siinqee"
+
+msgid "Other bank"
+msgstr "Baankii biraa"
+
+msgid "Booking fee"
+msgstr "Kaffaltii qabachiisaa"
+
+msgid "Job payment (rest)"
+msgstr "Kaffaltii hojii (kan hafe)"
+
+msgid "Membership payment"
+msgstr "Kaffaltii miseensummaa"
+
+msgid "Successful"
+msgstr "Milkaa’eera"
+
+msgid "Failed"
+msgstr "Hin milkoofne"
+
+msgid "Checking with the bank"
+msgstr "Baankii waliin mirkaneessaa jira"
+
+msgid "Verified – waiting for the receiver"
+msgstr "Mirkanaa’eera – fudhataa eegaa jira"
+
+msgid "Needs a manual check"
+msgstr "Namaan ilaalamuu barbaachisa"
+
+msgid "Check failed"
+msgstr "Mirkaneessi hin milkoofne"
+
+msgid "Confirmed"
+msgstr "Mirkanaa’eera"
+
+msgid "Skilled (no formal certificate)"
+msgstr "Ogummaa qabu (ragaa idilee malee)"
+
+msgid "Short training certificate"
+msgstr "Ragaa leenjii gabaabaa"
+
+msgid "TVET / Vocational certificate"
+msgstr "Ragaa TVET / ogummaa"
+
+msgid "Diploma"
+msgstr "Diploomaa"
+
+msgid "Bachelor's degree"
+msgstr "Digirii jalqabaa"
+
+msgid "Master's degree or higher"
+msgstr "Digirii lammaffaa ykn isaa ol"
+
+msgid "Independent"
+msgstr "Of danda’ee kan hojjetu"
+
+msgid "Under an agency"
+msgstr "Ejensii jala"
+
+msgid "Under a company"
+msgstr "Dhaabbata jala"
+
+msgid "per hour"
+msgstr "sa’aatiitti"
+
+msgid "per day"
+msgstr "guyyaatti"
+
+msgid "per job"
+msgstr "hojiitti"
+
+msgid "Unverified"
+msgstr "Hin mirkanoofne"
+
+msgid "University degree"
+msgstr "Digirii yuunivarsiitii"
+
+msgid "Certificate (TVET / COC)"
+msgstr "Ragaa (TVET / COC)"
+
+msgid "Training / Course"
+msgstr "Leenjii / Koorsii"
+
+msgid "Professional / Driving license"
+msgstr "Hayyama ogummaa / konkolaachisuu"
+
+msgid "Award / Recognition"
+msgstr "Badhaasa / Beekamtii"
+
+msgid "Other"
+msgstr "Kan biraa"
+
+msgid "Starter"
+msgstr "Jalqabaa"
+
+msgid "Silver"
+msgstr "Meetii"
+
+msgid "Gold"
+msgstr "Warqee"
+
+msgid "Platinum"
+msgstr "Pilaatiniimii"
+
+msgid "Agency Starter"
+msgstr "Ejensii Jalqabaa"
+
+msgid "Agency Business"
+msgstr "Daldala Ejensii"
+
+msgid "Enterprise"
+msgstr "Dhaabbata Guddaa"
+
+msgid "Get discovered and start earning"
+msgstr "Beekamaa, galii argachuu jalqabaa"
+
+msgid "For growing professionals"
+msgstr "Ogeeyyii guddachaa jiraniif"
+
+msgid "Stand out from the crowd"
+msgstr "Kanneen biroo irraa adda baa’aa mul’adhaa"
+
+msgid "Top professionals, top results"
+msgstr "Ogeeyyii olaanoo, bu’aa olaanaa"
+
+msgid "List your agency and up to 5 workers"
+msgstr "Ejensii keessanii fi hanga ogeeyyii 5 galmeessaa"
+
+msgid "Grow your team on the platform"
+msgstr "Garee keessan Degaf irratti guddisaa"
+
+msgid "For companies at scale"
+msgstr "Dhaabbilee gurguddaaf"
+
+msgid "Public professional profile"
+msgstr "Piroofaayilii ogeessaa ummataaf mul’atu"
+
+msgid "Up to 3 active jobs"
+msgstr "Hanga hojii hojiirra jiru 3"
+
+msgid "1 service category"
+msgstr "Gosa tajaajilaa 1"
+
+msgid "Customer ratings & reviews"
+msgstr "Sadarkaa fi yaada maamilaa"
+
+msgid "Everything in Starter"
+msgstr "Waan Jalqabaa keessa jiru hunda"
+
+msgid "Up to 8 active jobs"
+msgstr "Hanga hojii hojiirra jiru 8"
+
+msgid "3 service categories"
+msgstr "Gosa tajaajilaa 3"
+
+msgid "12% commission"
+msgstr "Komishinii 12%"
+
+msgid "Search ranking boost"
+msgstr "Barbaacha keessatti olitti mul’achuu"
+
+msgid "Everything in Silver"
+msgstr "Waan Meetii keessa jiru hunda"
+
+msgid "Featured on home screen"
+msgstr "Fuula jalqabaa irratti adda baafamee mul’achuu"
+
+msgid "Priority verification"
+msgstr "Mirkaneessa dursa qabu"
+
+msgid "9% commission"
+msgstr "Komishinii 9%"
+
+msgid "Performance analytics"
+msgstr "Xiinxala raawwii"
+
+msgid "Everything in Gold"
+msgstr "Waan Warqee keessa jiru hunda"
+
+msgid "Unlimited jobs & categories"
+msgstr "Hojii fi gosa daangaa hin qabne"
+
+msgid "6% commission"
+msgstr "Komishinii 6%"
+
+msgid "Highest ranking boost"
+msgstr "Sadarkaa hunda caalu irratti mul’achuu"
+
+msgid "Dedicated support"
+msgstr "Deeggarsa addaa"
+
+msgid "Agency profile page"
+msgstr "Fuula piroofaayilii ejensii"
+
+msgid "Up to 5 workers"
+msgstr "Hanga ogeeyyii 5"
+
+msgid "Booking dashboard"
+msgstr "Daashboordii qabannoo"
+
+msgid "Up to 50 workers"
+msgstr "Hanga ogeeyyii 50"
+
+msgid "Featured agency listing"
+msgstr "Tarreeffama ejensii adda baafame"
+
+msgid "10% commission"
+msgstr "Komishinii 10%"
+
+msgid "Team analytics"
+msgstr "Xiinxala garee"
+
+msgid "Unlimited workers"
+msgstr "Ogeeyyii daangaa hin qabne"
+
+msgid "7% commission"
+msgstr "Komishinii 7%"
+
+msgid "Account manager"
+msgstr "Itti gaafatamaa addaa"
+
+msgid "Priority support"
+msgstr "Deeggarsa dursa qabu"
+
+msgid "Interior & exterior painting, finishing"
+msgstr "Halluu keessaa fi alaa dibuu, xumura"
+
+msgid "Car, motorcycle and engine repair"
+msgstr "Suphaa konkolaataa, motor saayikilii fi maashinii"
+
+msgid "Delivery, errands and courier rides"
+msgstr "Geejjiba meeshaa, ergaa fi tajaajila geejjibaa"
+
+msgid "Event, wedding and home decoration"
+msgstr "Miidhagina ayyaanaa, cidhaa fi manaa"
+
+msgid "Events, portraits, products"
+msgstr "Ayyaanota, suuraa namaa, oomishaalee"
+
+msgid "Event filming and editing"
+msgstr "Viidiyoo ayyaanaa waraabuu fi gulaaluu"
+
+msgid "Child care at home, full or part time"
+msgstr "Kunuunsa daa’immanii mana keessatti, guutuu ykn yeroo muraasaaf"
+
+msgid "Wiring, installation and repairs"
+msgstr "Sarara ibsaa diriirsuu, dhaabuu fi suphuu"
+
+msgid "Pipes, sanitary and water systems"
+msgstr "Ujummoo, meeshaalee qulqullinaa fi sirna bishaanii"
+
+msgid "Furniture, doors, wood works"
+msgstr "Meeshaa manaa, balbala, hojii mukaa"
+
+msgid "Home, office and post-construction cleaning"
+msgstr "Qulqullina manaa, waajjiraa fi ijaarsa booda"
+
+msgid "Private lessons for all grades"
+msgstr "Barnoota dhuunfaa kutaalee hundaaf"
+
+msgid "Hair, makeup and beauty services"
+msgstr "Tajaajila rifeensaa, faayaa fi bareedinaa"
+
+msgid "Private, family and event drivers"
+msgstr "Konkolaachiftoota dhuunfaa, maatii fi ayyaanaa"
+
+msgid "Weddings, parties and corporate events"
+msgstr "Cidha, ayyaana fi sagantaalee dhaabbataa"
+
+msgid "Dish installation and TV repair"
+msgstr "Diishii dhaabuu fi TV suphuu"
+
+msgid "An account with this email already exists."
+msgstr "Imeeliin kun duraan herrega irratti galmaa’eera."
+
+msgid "Invalid phone/email or password."
+msgstr "Lakkoofsi bilbilaa/imeeliin ykn jechi icciitii sirrii miti."
+
+msgid "Current password is incorrect."
+msgstr "Jechi icciitii ammaa sirrii miti."
+
+msgid "Agency or company name is required."
+msgstr "Maqaan ejensii ykn dhaabbataa barbaachisaa dha."
+
+msgid "Agency verified"
+msgstr "Ejensiin mirkanaa’eera"
+
+msgid "%(agency)s is now a verified agency."
+msgstr "%(agency)s amma ejensii mirkanaa’e dha."
+
+msgid "Agency invitation"
+msgstr "Afeerraa ejensii"
+
+msgid "%(agency)s invited you to join their team."
+msgstr "%(agency)s garee isaanii akka makamtan isin afeereera."
+
+msgid "Agency update"
+msgstr "Odeeffannoo ejensii"
+
+msgid "You are no longer listed under %(agency)s."
+msgstr "Kana booda %(agency)s jalatti hin tarreeffamtan."
+
+msgid "New join request"
+msgstr "Gaaffii makamuu haaraa"
+
+msgid "%(name)s wants to join %(agency)s."
+msgstr "%(name)s gara %(agency)s makamuu barbaada."
+
+msgid "Invitation accepted"
+msgstr "Afeerraan fudhatameera"
+
+msgid "%(name)s accepted the agency invitation."
+msgstr "%(name)s afeerraa ejensii fudhateera."
+
+msgid "Invitation declined"
+msgstr "Afeerraan didameera"
+
+msgid "%(name)s declined the agency invitation."
+msgstr "%(name)s afeerraa ejensii dideera."
+
+msgid "You do not own an agency."
+msgstr "Ejensii kan keessanii hin qabdan."
+
+msgid "This worker is already part of your agency."
+msgstr "Ogeessi kun duraanuu miseensa ejensii keessanii ti."
+
+msgid "An invitation is already pending for this worker."
+msgstr "Ogeessa kanaaf afeerraan ergame deebii eegaa jira."
+
+msgid "Only workers can request to join an agency."
+msgstr "Ejensiitti makamuuf kan gaafachuu danda’an ogeeyyii qofa."
+
+msgid "You already have a pending request with this agency."
+msgstr "Ejensii kanaaf gaaffiin isin dhiyeessitan deebii eegaa jira."
+
+msgid "Only the invited worker can respond."
+msgstr "Deebii kennuu kan danda’u ogeessa afeerame qofa."
+
+msgid "Only the agency owner can respond."
+msgstr "Deebii kennuu kan danda’u abbaa ejensii qofa."
+
+msgid "Your plan allows up to %(n)s workers. Upgrade to add more."
+msgstr "Karoorri keessan hanga ogeeyyii %(n)s eeyyama. Dabalataan galchuuf karoora keessan olkaasaa."
+
+msgid "The date cannot be in the past."
+msgstr "Guyyaan kan darbe ta’uu hin danda’u."
+
+msgid "Choose a date within the next four months."
+msgstr "Ji’oota afur itti aanan keessaa guyyaa filadhaa."
+
+msgid "Must be greater than zero."
+msgstr "Zeeroo caaluu qaba."
+
+msgid "Show where the job is: use your location or pick it on the map."
+msgstr "Hojiin eessa akka jiru agarsiisaa: bakka keessan fayyadamaa ykn kaartaa irratti filadhaa."
+
+msgid "Choose a date, or book for now."
+msgstr "Guyyaa filadhaa, ykn amma qabadhaa."
+
+msgid "That time has already passed today."
+msgstr "Saatiin sun har’a darbeera."
+
+msgid "Explain what happened (at least %(n)s characters)."
+msgstr "Waan ta’e ibsaa (yoo xiqqaate qubee %(n)s)."
+
+msgid "New job request"
+msgstr "Gaaffii hojii haaraa"
+
+msgid "%(customer)s needs “%(title)s” (%(when)s). Accept to let them book you."
+msgstr "%(customer)s “%(title)s” barbaadu (%(when)s). Akka isin qabatan gaaffii fudhadhaa."
+
+msgid "You're booked"
+msgstr "Hojiin isiniif qabameera"
+
+msgid "%(customer)s paid the booking fee for “%(title)s” (%(when)s). You can now see the exact place and call them."
+msgstr "%(customer)s “%(title)s”f kaffaltii qabachiisaa kaffalaniiru (%(when)s). Amma bakka sirrii arguu fi bilbiluufii dandeessu."
+
+msgid "Booking confirmed"
+msgstr "Qabannoon mirkanaa’eera"
+
+msgid "%(pro)s is booked for “%(title)s”. You can call them now."
+msgstr "%(pro)s “%(title)s”f qabameera. Amma bilbiluufii dandeessu."
+
+msgid "Booking fee refunded"
+msgstr "Kaffaltiin qabachiisaa deebi’eera"
+
+msgid "%(amount)s for %(ref)s is on its way back to you."
+msgstr "%(amount)s %(ref)sf kaffaltan gara keessanitti deebi’aa jira."
+
+msgid "Payment confirmed – booking completed"
+msgstr "Kaffaltiin mirkanaa’eera – qabannoon xumurameera"
+
+msgid "Payment recorded"
+msgstr "Kaffaltiin galmaa’eera"
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you! Please rate your professional."
+msgstr "%(pro)s kaffaltii keessan kan %(ref)s mirkaneesseera. Galatoomaa! Maaloo ogeessa keessan madaalaa."
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you!"
+msgstr "%(pro)s kaffaltii keessan kan %(ref)s mirkaneesseera. Galatoomaa!"
+
+msgid "New request for your team"
+msgstr "Gaaffii haaraa garee keessaniif"
+
+msgid "%(pro)s: “%(title)s” (%(when)s)."
+msgstr "%(pro)s: “%(title)s” (%(when)s)."
+
+msgid "New booking for your team"
+msgstr "Qabannoo haaraa garee keessaniif"
+
+msgid "Request expired"
+msgstr "Yeroon gaaffii darbeera"
+
+msgid "The booking fee for “%(title)s” wasn't paid in time, so the request was closed."
+msgstr "Kaffaltiin qabachiisaa “%(title)s” yeroon waan hin kaffalamneef gaaffiin cufameera."
+
+msgid "Customer didn't confirm"
+msgstr "Maamilli hin mirkaneessine"
+
+msgid "%(customer)s didn't pay the booking fee for “%(title)s”. You're free to take other jobs."
+msgstr "%(customer)s kaffaltii qabachiisaa “%(title)s” hin kaffalle. Hojii biraa fudhachuu dandeessu."
+
+msgid "No answer yet"
+msgstr "Hanga ammaatti deebiin hin jiru"
+
+msgid "%(pro)s didn't answer your request for “%(title)s”. Try another professional nearby."
+msgstr "%(pro)s gaaffii keessan kan “%(title)s” hin deebisne. Ogeessa biraa naannoo keessan jiru yaalaa."
+
+msgid "Cash payment"
+msgstr "Kaffaltii maallaqa harkaa"
+
+msgid "%(customer)s will pay %(amount)s in cash for %(ref)s. Confirm in the app when you receive it."
+msgstr "%(customer)s %(ref)sf %(amount)s maallaqa harkaan ni kaffalu. Yeroo isin ga’u appii keessatti mirkaneessaa."
+
+msgid "Dispute resolved"
+msgstr "Komiin furameera"
+
+msgid "Booking accepted"
+msgstr "Qabannoon fudhatameera"
+
+msgid "%(who)s accepted “%(title)s”."
+msgstr "%(who)s “%(title)s” fudhateera."
+
+msgid "Request accepted – book now"
+msgstr "Gaaffiin keessan fudhatameera – amma qabadhaa"
+
+msgid "%(who)s accepted “%(title)s”. Pay the %(fee)s booking fee within %(minutes)s minutes to book them."
+msgstr "%(who)s “%(title)s” fudhateera. Isaan qabachuuf kaffaltii qabachiisaa %(fee)s daqiiqaa %(minutes)s keessatti kaffalaa."
+
+msgid "%(who)s is on the way to you. Follow them live in the app."
+msgstr "%(who)s gara keessan dhufaa jira. Appii keessatti yeroo qabatamaan hordofaa."
+
+msgid "Your professional has arrived"
+msgstr "Ogeessi keessan ga’eera"
+
+msgid "%(who)s has arrived for “%(title)s”."
+msgstr "%(who)s “%(title)s”f ga’eera."
+
+msgid "Booking declined"
+msgstr "Qabannoon didameera"
+
+msgid "%(who)s can't take “%(title)s”. Your booking fee will be refunded."
+msgstr "%(who)s “%(title)s” fudhachuu hin danda’u. Kaffaltiin qabachiisaa keessan isiniif ni deebi’a."
+
+msgid "%(who)s can't take “%(title)s”."
+msgstr "%(who)s “%(title)s” fudhachuu hin danda’u."
+
+msgid "Work started"
+msgstr "Hojiin jalqabameera"
+
+msgid "%(who)s has started “%(title)s”."
+msgstr "%(who)s “%(title)s” jalqabeera."
+
+msgid "Job done – please pay"
+msgstr "Hojiin xumurameera – maaloo kaffalaa"
+
+msgid "%(who)s finished “%(title)s”. Pay the remaining %(balance)s (cash or Chapa) to complete the booking."
+msgstr "%(who)s “%(title)s” xumureera. Qabannoo xumuruuf %(balance)s hafe (maallaqa harkaa ykn Chapa’n) kaffalaa."
+
+msgid "Job completed"
+msgstr "Hojiin xumurameera"
+
+msgid "“%(title)s” is complete. Please rate your professional."
+msgstr "“%(title)s” xumurameera. Maaloo ogeessa keessan madaalaa."
+
+msgid "Booking cancelled"
+msgstr "Qabannoon haqameera"
+
+msgid "“%(title)s” was cancelled. The booking fee will be refunded."
+msgstr "“%(title)s” haqameera. Kaffaltiin qabachiisaa ni deebi’a."
+
+msgid "“%(title)s” was cancelled."
+msgstr "“%(title)s” haqameera."
+
+msgid "Problem reported"
+msgstr "Rakkoon gabaafameera"
+
+msgid "The professional reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "Ogeessi “%(title)s” irratti rakkoo gabaaseera: %(reason)s. Gareen deeggarsa Degaf lamaan keessanuu ni quunnama."
+
+msgid "The customer reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "Maamilli “%(title)s” irratti rakkoo gabaaseera: %(reason)s. Gareen deeggarsa Degaf lamaan keessanuu ni quunnama."
+
+msgid "Request cancelled"
+msgstr "Gaaffiin haqameera"
+
+msgid "%(customer)s cancelled the request for “%(title)s”."
+msgstr "%(customer)s gaaffii “%(title)s” haqeera."
+
+msgid "%(who)s can no longer take “%(title)s”."
+msgstr "%(who)s kana booda “%(title)s” fudhachuu hin danda’u."
+
+msgid "Only customer accounts can book workers."
+msgstr "Ogeeyyii qabachuu kan danda’an herrega maamilaa qofa."
+
+msgid "You cannot book yourself."
+msgstr "Of qabachuu hin dandeessan."
+
+msgid "This professional is not accepting new bookings right now."
+msgstr "Ogeessi kun amma qabannoo haaraa hin fudhatu."
+
+msgid "You are not part of this booking."
+msgstr "Isin qabannoo kana keessa hin jirtan."
+
+msgid "This booking can't be changed that way any more. Pull down to refresh it."
+msgstr "Qabannoon kun kana booda haala kanaan jijjiiramuu hin danda’u. Haaromsuuf gadi harkisaa."
+
+msgid "The professional confirms cash payments when they receive the money."
+msgstr "Kaffaltii maallaqa harkaa ogeessi yeroo maallaqa fudhatu ni mirkaneessa."
+
+msgid "Payment is confirmed once the job is done."
+msgstr "Kaffaltiin kan mirkanaa’u erga hojiin xumuramee booda."
+
+msgid "This booking is already paid."
+msgstr "Qabannoon kun duraan kaffalameera."
+
+msgid "Online payments are confirmed automatically by Chapa. Use the 'Pay online' button instead."
+msgstr "Kaffaltiin onlaayinii Chapa’n ofumaan mirkanaa’a. Qooda kanaa qabduu kaffaltii onlaayinii fayyadamaa."
+
+msgid "Only the customer chooses how to pay."
+msgstr "Akkaataa kaffaltii kan filatu maamila qofa."
+
+msgid "Cash payments are turned off. Please pay with Chapa."
+msgstr "Kaffaltiin maallaqa harkaa cufameera. Maaloo Chapa’n kaffalaa."
+
+msgid "Online payment of the rest is turned off. Please pay in cash."
+msgstr "Hafee onlaayiniin kaffaluun cufameera. Maaloo maallaqa harkaan kaffalaa."
+
+msgid "Only the professional on this job shares their location."
+msgstr "Bakka isaa kan qoodu ogeessa hojii kana irra jiru qofa."
+
+msgid "Live location is only shared for active jobs."
+msgstr "Bakki yeroo qabatamaa hojii hojiirra jiraniif qofa qoodama."
+
+msgid "Only disputed bookings can be resolved."
+msgstr "Kan furamuu danda’u qabannoo komiin irratti dhiyaate qofa."
+
+msgid "Only Degaf staff can resolve disputes."
+msgstr "Komii furuu kan danda’an hojjettoota Degaf qofa."
+
+msgid "Choose a reason from the list."
+msgstr "Tarreeffama keessaa sababa filadhaa."
+
+msgid "Please explain in a few words."
+msgstr "Maaloo jechoota muraasaan ibsaa."
+
+msgid "Only the professional can do this."
+msgstr "Kana gochuu kan danda’u ogeessa qofa."
+
+msgid "Only the customer can do this."
+msgstr "Kana gochuu kan danda’u maamila qofa."
+
+msgid "You can't do this on this booking."
+msgstr "Qabannoo kana irratti kana gochuu hin dandeessan."
+
+msgid "Unknown outcome."
+msgstr "Murtii hin beekamne."
+
+msgid "Tell us why you're cancelling."
+msgstr "Maaliif akka haqxan nutti himaa."
+
+msgid "Choose what went wrong."
+msgstr "Rakkoon maal akka ta’e filadhaa."
+
+msgid "Your plan allows %(n)s active jobs at a time. Complete a job or upgrade your membership."
+msgstr "Karoorri keessan yeroo tokkotti hojii hojiirra jiru %(n)s eeyyama. Hojii tokko xumuraa ykn miseensummaa keessan olkaasaa."
+
+msgid "A valid latitude and longitude are required."
+msgstr "Bakka sirrii (latitude fi longitude) barbaachisa."
+
+msgid "Your agency has no location yet."
+msgstr "Ejensiin keessan hanga ammaatti bakka hin qabu."
+
+msgid "Unknown location source."
+msgstr "Madda bakkaa hin beekamne."
+
+msgid "Memberships are available to workers and agencies only."
+msgstr "Miseensummaan ogeeyyii fi ejensiiwwan qofaaf."
+
+msgid "This plan is not available for your account type."
+msgstr "Karoorri kun gosa herrega keessaniif hin jiru."
+
+msgid "Did you receive this payment?"
+msgstr "Kaffaltiin kun isin ga’eeraa?"
+
+msgid "Payment not confirmed"
+msgstr "Kaffaltiin hin mirkanoofne"
+
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. You can send the proof again."
+msgstr "%(who)s kaffaltii keessan kan %(amount)s mirkaneessuu hin dandeenye: %(reason)s. Ragaa irra deebi’uun erguu dandeessu."
+
+msgid "Unknown payment."
+msgstr "Kaffaltii hin beekamne."
+
+msgid "Paying by transfer is turned off. Please use Chapa."
+msgstr "Dabarsaan kaffaluun cufameera. Maaloo Chapa fayyadamaa."
+
+msgid "You already sent a payment for this. Please wait until it is checked."
+msgstr "Kanaaf duraan kaffaltii ergitaniittu. Maaloo hanga mirkanaa’utti eegaa."
+
+msgid "You can't re-check this payment."
+msgstr "Kaffaltii kana irra deebi’anii mirkaneessuu hin dandeessan."
+
+msgid "This payment is already settled."
+msgstr "Kaffaltiin kun duraan xumurameera."
+
+msgid "You already sent newer proof for this payment."
+msgstr "Kaffaltii kanaaf ragaa haaraa duraan ergitaniittu."
+
+msgid "Only the person who received the money can confirm it."
+msgstr "Mirkaneessuu kan danda’u nama maallaqa fudhate qofa."
+
+msgid "This payment was rejected."
+msgstr "Kaffaltiin kun didameera."
+
+msgid "The bank check is still running. Try again in a moment."
+msgstr "Mirkaneessi baankii ammallee adeemsa irra jira. Yeroo muraasa booda irra deebi’aa yaalaa."
+
+msgid "This is already paid another way (Chapa, cash or another transfer). If this money also arrived, send it back to the customer and mark this transfer as not received."
+msgstr "Kun duraan karaa biraatiin (Chapa, maallaqa harkaa ykn dabarsa biraa) kaffalameera. Maallaqni kunis yoo isin ga’e, maamilaaf deebisaatii dabarsa kana akka hin geenyetti mallatteessaa."
+
+msgid "Only the person who should have received the money can reject it."
+msgstr "Diduu kan danda’u nama maallaqni ga’uu qabu qofa."
+
+msgid "Only the customer can pay the booking fee."
+msgstr "Kaffaltii qabachiisaa kaffaluu kan danda’u maamila qofa."
+
+msgid "This booking doesn't need a booking fee payment."
+msgstr "Qabannoon kun kaffaltii qabachiisaa hin barbaadu."
+
+msgid "This booking has no booking fee."
+msgstr "Qabannoon kun kaffaltii qabachiisaa hin qabu."
+
+msgid "Only the customer can pay for this booking."
+msgstr "Qabannoo kanaaf kaffaluu kan danda’u maamila qofa."
+
+msgid "You can pay once the professional marks the job as done."
+msgstr "Ogeessi hojiin akka xumurame yeroo mallatteessu kaffaluu dandeessu."
+
+msgid "This membership belongs to another account."
+msgstr "Miseensummaan kun kan herrega biraa ti."
+
+msgid "This membership is not waiting for payment."
+msgstr "Miseensummaan kun kaffaltii hin eegu."
+
+msgid "Choose the account you paid to."
+msgstr "Herrega itti kaffaltan filadhaa."
+
+msgid "Add the reference number, the receipt link or a screenshot of the receipt."
+msgstr "Lakkoofsa wabii, liinkii nagahee ykn suuraa nagahee dabalaa."
+
+msgid "Tell the customer what is wrong."
+msgstr "Rakkoon maal akka ta’e maamilatti himaa."
+
+msgid "The file is too big (4 MB at most). Send a screenshot instead."
+msgstr "Faayiliin kun baay’ee guddaa dha (yoo baay’ate 4 MB). Qooda isaa suuraa nagahee ergaa."
+
+msgid "Send a screenshot (JPG or PNG) or a PDF receipt."
+msgstr "Suuraa nagahee (JPG ykn PNG) ykn nagahee PDF ergaa."
+
+msgid "This receipt link is from another bank than %(bank)s. Choose the account you really paid to."
+msgstr "Liinkiin nagahee kun %(bank)s irraa osoo hin taane baankii biraa irraa ti. Herrega dhugumaan itti kaffaltan filadhaa."
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. The bank confirmed the receipt."
+msgstr "%(payer)s %(ref)sf %(amount)s gara herrega keessan %(account)s (%(last4)s) akka ergan himaniiru. Baankiin nagahee mirkaneesseera."
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. Please check your account."
+msgstr "%(payer)s %(ref)sf %(amount)s gara herrega keessan %(account)s (%(last4)s) akka ergan himaniiru. Maaloo herrega keessan ilaalaa."
+
+msgid "Enter the account or wallet number using digits only."
+msgstr "Lakkoofsa herregaa ykn waalleetii lakkoofsota qofaan galchaa."
+
+msgid "Use digits only (account number, or phone number for a wallet)."
+msgstr "Lakkoofsota qofa fayyadamaa (lakkoofsa herregaa, ykn waalleetiif lakkoofsa bilbilaa)."
+
+msgid "Enter the bank's name."
+msgstr "Maqaa baankii galchaa."
+
+msgid "Enter the wallet's phone number, e.g. 0911223344."
+msgstr "Lakkoofsa bilbilaa waalleetii galchaa, fkn. 0911223344."
+
+msgid "Your bank transfer for this is still being checked. Please wait for the result before paying again."
+msgstr "Dabarsi baankii isin kanaaf ergitan ammallee mirkanaa’aa jira. Irra deebi’anii kaffaluu dura maaloo bu’aa eegaa."
+
+msgid "You can pay once the professional accepts your request."
+msgstr "Ogeessi gaaffii keessan yeroo fudhatu kaffaluu dandeessu."
+
+msgid "Online payment of the rest is turned off. Please pay the professional in cash."
+msgstr "Hafee onlaayiniin kaffaluun cufameera. Maaloo ogeessaaf maallaqa harkaan kaffalaa."
+
+msgid "Nothing left to pay."
+msgstr "Kan kaffalamu hin hafne."
+
+msgid "Free plans don't need payment."
+msgstr "Karoorri bilisaa kaffaltii hin barbaadu."
+
+msgid "Payment received"
+msgstr "Kaffaltiin ga’eera"
+
+msgid "%(customer)s paid %(amount)s for %(ref)s. The booking is completed."
+msgstr "%(customer)s %(ref)sf %(amount)s kaffalaniiru. Qabannoon xumurameera."
+
+msgid "%(customer)s paid %(amount)s for %(ref)s."
+msgstr "%(customer)s %(ref)sf %(amount)s kaffalaniiru."
+
+msgid "Payment successful"
+msgstr "Kaffaltiin milkaa’eera"
+
+msgid "Your payment for %(ref)s was received. The booking is completed – please rate your professional."
+msgstr "Kaffaltiin keessan kan %(ref)s ga’eera. Qabannoon xumurameera – maaloo ogeessa keessan madaalaa."
+
+msgid "Your payment for %(ref)s was received."
+msgstr "Kaffaltiin keessan kan %(ref)s ga’eera."
+
+msgid "Membership activated"
+msgstr "Miseensummaan hojii eegaleera"
+
+msgid "Your %(plan)s membership is now active."
+msgstr "Miseensummaan %(plan)s keessan amma hojiirra jira."
+
+msgid "Only professionals and agencies receive payments."
+msgstr "Kaffaltii kan fudhatan ogeeyyii fi ejensiiwwan qofa."
+
+msgid "You can add up to 8 accounts."
+msgstr "Hanga herrega 8 dabaluu dandeessu."
+
+msgid "No payment has been started for this membership."
+msgstr "Miseensummaa kanaaf kaffaltiin hin jalqabamne."
+
+msgid "Payment not completed yet."
+msgstr "Kaffaltiin ammallee hin xumuramne."
+
+msgid "This subscription cannot be cancelled."
+msgstr "Miseensummaan kun haqamuu hin danda’u."
+
+msgid "You can only review your own bookings."
+msgstr "Kan madaaluu dandeessan qabannoo keessan qofa."
+
+msgid "You can rate the professional once the job is done."
+msgstr "Erga hojiin xumuramee booda ogeessa madaaluu dandeessu."
+
+msgid "This booking has already been reviewed."
+msgstr "Qabannoon kun duraan madaalameera."
+
+msgid "Reviews must be left within %(n)s days of completion."
+msgstr "Madaalliin erga hojiin xumuramee guyyoota %(n)s keessatti kennamuu qaba."
+
+msgid "New review"
+msgstr "Madaallii haaraa"
+
+msgid "You received a %(n)s★ review."
+msgstr "Madaallii %(n)s★ argattaniittu."
+
+msgid "Only the reviewed professional can reply."
+msgstr "Deebii kennuu kan danda’u ogeessa madaalame qofa."
+
+msgid "You're verified!"
+msgstr "Mirkanooftaniittu!"
+
+msgid "Your profile now shows the verified badge."
+msgstr "Piroofaayiliin keessan amma mallattoo mirkanaa’e agarsiisa."
+
+msgid "Credential approved"
+msgstr "Ragaan mirkanaa’eera"
+
+msgid "“%(title)s” has been verified."
+msgstr "“%(title)s” mirkanaa’eera."
+
+msgid "Verification not approved"
+msgstr "Mirkaneessi hin fudhatamne"
+
+msgid "Please upload clearer documents."
+msgstr "Maaloo sanadoota ifa ta’an olkaa’aa."
+
+msgid "Credential not approved"
+msgstr "Ragaan hin fudhatamne"
+
+msgid "Document could not be verified."
+msgstr "Sanadni mirkanaa’uu hin dandeenye."
+
+msgid "Agency verification not approved"
+msgstr "Mirkaneessi ejensii hin fudhatamne"
+
+msgid "Please contact support."
+msgstr "Maaloo garee deeggarsaa quunnamaa."
+
+msgid "Account deletion request"
+msgstr "Gaaffii herrega haquu"
+
+msgid "%(phone)s asked to delete their account on the website."
+msgstr "%(phone)s marsariitii irratti herregni isaanii akka haqamu gaafataniiru."
+
+msgid "Your plan allows %(n)s service categories. Upgrade your membership to list more."
+msgstr "Karoorri keessan gosa tajaajilaa %(n)s eeyyama. Dabalataan tarreessuuf miseensummaa keessan olkaasaa."
+
+msgid "Worker profile not found."
+msgstr "Piroofaayiliin ogeessaa hin argamne."
+
+msgid "Request sent"
+msgstr "Gaaffiin ergameera"
+
+msgid "Booking fee paid after cancellation – refund due"
+msgstr "Kaffaltiin qabachiisaa erga haqamee booda kaffalame – ni deebi’a"
+
+msgid "Fully paid – booking completed"
+msgstr "Guutummaatti kaffalameera – qabannoon xumurameera"
+
+msgid "Waiting for the rest of the payment before the booking is completed"
+msgstr "Qabannoon xumuramuu dura kaffaltii hafe eegaa jira"
+
+msgid "The booking fee was not paid in time."
+msgstr "Kaffaltiin qabachiisaa yeroon hin kaffalamne."
+
+msgid "Booking fee not paid in time"
+msgstr "Kaffaltiin qabachiisaa yeroon hin kaffalamne"
+
+msgid "The professional didn't answer in time."
+msgstr "Ogeessi yeroon hin deebisne."
+
+msgid "No answer from the professional"
+msgstr "Ogeessa irraa deebiin hin jiru"
+
+msgid "Cancelled after dispute review"
+msgstr "Erga komiin ilaalamee booda haqame"
+
+msgid "Cancelled by the professional"
+msgstr "Ogeessaan haqame"
+
+msgid "Cancelled by the customer"
+msgstr "Maamilaan haqame"
+
+msgid "Cancelled by Degaf"
+msgstr "Degaf’n haqame"
+
+msgid "Paid after the booking was cancelled"
+msgstr "Erga qabannoon haqamee booda kaffalame"
+
+msgid "Paid online via Chapa (%(ref)s)"
+msgstr "Chapa’n onlaayiniin kaffalame (%(ref)s)"
+
+msgid "Booking fee paid (%(amount)s) – booked"
+msgstr "Kaffaltiin qabachiisaa kaffalame (%(amount)s) – qabameera"
+
+msgid "Booking fee refunded (%(amount)s)"
+msgstr "Kaffaltiin qabachiisaa deebi’eera (%(amount)s)"
+
+msgid "%(amount)s received (%(method)s)"
+msgstr "%(amount)s ga’eera (%(method)s)"
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is marked completed."
+msgstr "%(ref)s: Komiin ogeessaaf murteeffameera. Hojiin akka xumurametti galmeeffameera."
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is done; the customer pays the remaining %(balance)s to complete the booking."
+msgstr "%(ref)s: Komiin ogeessaaf murteeffameera. Hojiin xumurameera; qabannoo xumuruuf maamilli %(balance)s hafe ni kaffala."
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled and the payment refunded."
+msgstr "%(ref)s: Komiin maamilaaf murteeffameera. Qabannoon haqameera, kaffaltiinis deebi’eera."
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled."
+msgstr "%(ref)s: Komiin maamilaaf murteeffameera. Qabannoon haqameera."
+
+msgid "Booking fee · %(ref)s – %(title)s"
+msgstr "Kaffaltii qabachiisaa · %(ref)s – %(title)s"
+
+msgid "%(plan)s membership (%(cycle)s)"
+msgstr "Miseensummaa %(plan)s (%(cycle)s)"
+
+msgid "%(plan)s membership"
+msgstr "Miseensummaa %(plan)s"
+
+msgid "a payment"
+msgstr "kaffaltii"
+
+msgid "Invalid request."
+msgstr "Gaaffii sirrii hin taane."
+
+msgid "Request failed."
+msgstr "Gaaffiin hin milkoofne."
+
+msgid "Server error. Please try again."
+msgstr "Dogoggora sarvarii. Maaloo irra deebi’aa yaalaa."
+
+msgid "This field is required."
+msgstr "Bakki kun barbaachisaa dha."
+
+msgid "This field may not be blank."
+msgstr "Bakki kun duwwaa ta’uu hin qabu."
+
+msgid "This field may not be null."
+msgstr "Bakki kun duwwaa ta’uu hin qabu."
+
+msgid "A valid integer is required."
+msgstr "Lakkoofsa guutuu sirrii ta’e barbaachisa."
+
+msgid "A valid number is required."
+msgstr "Lakkoofsa sirrii ta’e barbaachisa."
+
+msgid "Enter a valid email address."
+msgstr "Teessoo imeelii sirrii ta’e galchaa."
+
+msgid "Not found."
+msgstr "Hin argamne."
+
+msgid "Authentication credentials were not provided."
+msgstr "Maaloo dursa seenaa."
+
+msgid "You do not have permission to perform this action."
+msgstr "Kana gochuuf hayyama hin qabdan."
+
+msgid "Request was throttled."
+msgstr "Gaaffiiwwan baay’een ergamaniiru."
+
+msgid "Expected available in {wait} second."
+msgstr "Sekondii {wait} booda irra deebi’aa yaalaa."
+
+msgid "Expected available in {wait} seconds."
+msgstr "Sekondii {wait} booda irra deebi’aa yaalaa."
+
+msgid "Invalid page."
+msgstr "Fuula sirrii hin taane."
+
+msgid "Ensure this field has no more than {max_length} characters."
+msgstr "Bakki kun qubee {max_length} caaluu hin qabu."
+
+msgid "Ensure this field has at least {min_length} characters."
+msgstr "Bakki kun yoo xiqqaate qubee {min_length} qabaachuu qaba."
+
+msgid "Ensure this value is greater than or equal to {min_value}."
+msgstr "Gatiin kun {min_value} wajjin walqixa ykn isaa ol ta’uu qaba."
+
+msgid "Ensure this value is less than or equal to {max_value}."
+msgstr "Gatiin kun {max_value} wajjin walqixa ykn isaa gadi ta’uu qaba."
+
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" filannoo sirrii miti."
+
+msgid "Date has wrong format. Use one of these formats instead: {format}."
+msgstr "Akkaataan guyyaa sirrii miti. Kanneen keessaa tokko fayyadamaa: {format}."
+
+msgid "Time has wrong format. Use one of these formats instead: {format}."
+msgstr "Akkaataan sa’aatii sirrii miti. Kanneen keessaa tokko fayyadamaa: {format}."
+
+msgid "The submitted data was not a file. Check the encoding type on the form."
+msgstr "Wanti ergame faayilii miti. Maaloo irra deebi’aa yaalaa."
+
+msgid "No file was submitted."
+msgstr "Faayiliin hin ergamne."
+
+msgid "The submitted file is empty."
+msgstr "Faayiliin ergame duwwaa dha."
+
+msgid "Upload a valid image. The file you uploaded was either not an image or a corrupted image."
+msgstr "Suuraa sirrii ta’e olkaa’aa. Faayiliin olkaa’ame suuraa miti ykn badeera."
+
+msgid "A server error occurred."
+msgstr "Dogoggorri sarvarii uumameera."
+
+msgid "Given token not valid for any token type"
+msgstr "Yeroon seenumsa keessanii darbeera. Maaloo irra deebi’aa seenaa."
+
+msgid "Token is invalid or expired"
+msgstr "Yeroon seenumsa keessanii darbeera. Maaloo irra deebi’aa seenaa."
+
+msgid "No active account found with the given credentials"
+msgstr "Odeeffannoo kennameen herregni hojiirra jiru hin argamne."
+
+msgid "User not found"
+msgstr "Fayyadamaan hin argamne"
+
+msgid "User is inactive"
+msgstr "Herregni kun hojiirra hin jiru"

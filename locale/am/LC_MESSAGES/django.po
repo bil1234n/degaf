@@ -1196,7 +1196,7 @@ msgid "Verification"
 msgstr "ማረጋገጫ"
 
 msgid "Gold"
-msgstr "ወርቅ"
+msgstr "ጎልድ"
 
 msgid "This month"
 msgstr "በዚህ ወር"
@@ -1307,10 +1307,10 @@ msgid "Admin"
 msgstr "አስተዳዳሪ"
 
 msgid "Silver"
-msgstr "ብር"
+msgstr "ሲልቨር"
 
 msgid "Platinum"
-msgstr "ፕላቲኒየም"
+msgstr "ፕላቲነም"
 
 msgid "Workers"
 msgstr "ባለሙያዎች"
@@ -3303,3 +3303,981 @@ msgstr "links.etን ሞክር"
 
 msgid "The automatic bank check is off, so every receipt waits here for a person. Create a free key at <a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a>, add <code>LINKS_ET_API_KEY</code> to the server settings (on Vercel: Settings → Environment Variables) and redeploy – a new key only reaches the server with the next deployment."
 msgstr "አውቶማቲክ የባንክ ማረጋገጫ ጠፍቷል፣ ስለዚህ እያንዳንዱ ደረሰኝ እዚህ ሰው እስኪያረጋግጠው ይጠብቃል። በ<a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a> ነፃ ቁልፍ ይፍጠሩ፣ <code>LINKS_ET_API_KEY</code>ን በሰርቨሩ ቅንብሮች ውስጥ ያክሉ (በVercel: Settings → Environment Variables) እና እንደገና ያሰማሩ (redeploy) – አዲስ ቁልፍ ሰርቨሩ ላይ የሚደርሰው በሚቀጥለው ማሰማራት ብቻ ነው።"
+
+msgid "Name (Afaan Oromo)"
+msgstr "ስም (አፋን ኦሮሞ)"
+
+msgid "Name (Arabic)"
+msgstr "ስም (ዐረብኛ)"
+
+msgid "title (Afaan Oromo)"
+msgstr "ርዕስ (አፋን ኦሮሞ)"
+
+msgid "title (Arabic)"
+msgstr "ርዕስ (ዐረብኛ)"
+
+msgid "subtitle (Afaan Oromo)"
+msgstr "ንዑስ ርዕስ (አፋን ኦሮሞ)"
+
+msgid "subtitle (Arabic)"
+msgstr "ንዑስ ርዕስ (ዐረብኛ)"
+
+msgid "button text (Afaan Oromo)"
+msgstr "የቁልፍ ጽሑፍ (አፋን ኦሮሞ)"
+
+msgid "button text (Arabic)"
+msgstr "የቁልፍ ጽሑፍ (ዐረብኛ)"
+
+msgid "message (Afaan Oromo)"
+msgstr "መልእክት (አፋን ኦሮሞ)"
+
+msgid "message (Arabic)"
+msgstr "መልእክት (ዐረብኛ)"
+
+msgid "Afaan Oromo & Arabic"
+msgstr "አፋን ኦሮሞ እና ዐረብኛ"
+
+msgid "Optional. Shown when the app is in Afaan Oromo or Arabic; an empty field shows the English text."
+msgstr "አማራጭ። መተግበሪያው በአፋን ኦሮሞ ወይም በዐረብኛ ሲሆን ይታያል፤ ባዶ ከሆነ የእንግሊዝኛው ጽሑፍ ይታያል።"
+
+msgid "The professional can't come any more"
+msgstr "ባለሙያው ከእንግዲህ መምጣት አይችሉም"
+
+msgid "I changed my mind / don't need it any more"
+msgstr "ሀሳቤን ቀይሬያለሁ / ከእንግዲህ አያስፈልገኝም"
+
+msgid "I found someone else"
+msgstr "ሌላ ሰው አግኝቻለሁ"
+
+msgid "The professional is late or not answering"
+msgstr "ባለሙያው ዘግይቷል ወይም ስልክ አያነሳም"
+
+msgid "I booked by mistake (wrong time or place)"
+msgstr "በስህተት ነው ያስያዝኩት (የተሳሳተ ሰዓት ወይም ቦታ)"
+
+msgid "I'm busy / not available at that time"
+msgstr "በዚያ ሰዓት ሥራ ላይ ነኝ / አልመችም"
+
+msgid "The place is too far"
+msgstr "ቦታው በጣም ሩቅ ነው"
+
+msgid "This isn't a job I do"
+msgstr "ይህ የምሠራው ሥራ አይደለም"
+
+msgid "The price doesn't work"
+msgstr "ዋጋው አይመችም"
+
+msgid "Commercial Bank of Ethiopia (CBE)"
+msgstr "የኢትዮጵያ ንግድ ባንክ (CBE)"
+
+msgid "Dashen Bank"
+msgstr "ዳሽን ባንክ"
+
+msgid "Bank of Abyssinia"
+msgstr "አቢሲኒያ ባንክ"
+
+msgid "Awash Bank"
+msgstr "አዋሽ ባንክ"
+
+msgid "Zemen Bank"
+msgstr "ዘመን ባንክ"
+
+msgid "Amhara Bank"
+msgstr "አማራ ባንክ"
+
+msgid "Cooperative Bank of Oromia (COOPay)"
+msgstr "የኦሮሚያ ኅብረት ሥራ ባንክ (COOPay)"
+
+msgid "Oromia Bank"
+msgstr "ኦሮሚያ ባንክ"
+
+msgid "Berhan Bank"
+msgstr "ብርሃን ባንክ"
+
+msgid "Abay Bank"
+msgstr "አባይ ባንክ"
+
+msgid "Ahadu Bank"
+msgstr "አሐዱ ባንክ"
+
+msgid "ZamZam Bank"
+msgstr "ዘምዘም ባንክ"
+
+msgid "Siinqee Bank"
+msgstr "ሲንቄ ባንክ"
+
+msgid "Starter"
+msgstr "ጀማሪ"
+
+msgid "Agency Starter"
+msgstr "የኤጀንሲ ጀማሪ"
+
+msgid "Agency Business"
+msgstr "የኤጀንሲ ቢዝነስ"
+
+msgid "Enterprise"
+msgstr "ኢንተርፕራይዝ"
+
+msgid "Get discovered and start earning"
+msgstr "ይታወቁ፣ ገቢም ማግኘት ይጀምሩ"
+
+msgid "For growing professionals"
+msgstr "እያደጉ ላሉ ባለሙያዎች"
+
+msgid "Stand out from the crowd"
+msgstr "ከሌሎች ተለይተው ይታዩ"
+
+msgid "Top professionals, top results"
+msgstr "ምርጥ ባለሙያዎች፣ ምርጥ ውጤት"
+
+msgid "List your agency and up to 5 workers"
+msgstr "ኤጀንሲዎንና እስከ 5 ባለሙያዎችን ያስመዝግቡ"
+
+msgid "Grow your team on the platform"
+msgstr "ቡድንዎን በደጋፍ ላይ ያሳድጉ"
+
+msgid "For companies at scale"
+msgstr "ለትላልቅ ድርጅቶች"
+
+msgid "Public professional profile"
+msgstr "ለሕዝብ የሚታይ የባለሙያ መገለጫ"
+
+msgid "Up to 3 active jobs"
+msgstr "እስከ 3 ንቁ ሥራዎች"
+
+msgid "1 service category"
+msgstr "1 የአገልግሎት ዘርፍ"
+
+msgid "Customer ratings & reviews"
+msgstr "የደንበኛ ደረጃዎችና ግምገማዎች"
+
+msgid "Everything in Starter"
+msgstr "በጀማሪ ያለው ሁሉ"
+
+msgid "Up to 8 active jobs"
+msgstr "እስከ 8 ንቁ ሥራዎች"
+
+msgid "3 service categories"
+msgstr "3 የአገልግሎት ዘርፎች"
+
+msgid "12% commission"
+msgstr "12% ኮሚሽን"
+
+msgid "Search ranking boost"
+msgstr "በፍለጋ ውጤት ከፍ ብሎ መታየት"
+
+msgid "Everything in Silver"
+msgstr "በሲልቨር ያለው ሁሉ"
+
+msgid "Featured on home screen"
+msgstr "በመነሻ ገጽ ላይ ጎልቶ መታየት"
+
+msgid "Priority verification"
+msgstr "ቅድሚያ የሚሰጠው ማረጋገጫ"
+
+msgid "9% commission"
+msgstr "9% ኮሚሽን"
+
+msgid "Performance analytics"
+msgstr "የአፈጻጸም ትንተና"
+
+msgid "Everything in Gold"
+msgstr "በጎልድ ያለው ሁሉ"
+
+msgid "Unlimited jobs & categories"
+msgstr "ያልተገደበ ሥራና ዘርፍ"
+
+msgid "6% commission"
+msgstr "6% ኮሚሽን"
+
+msgid "Highest ranking boost"
+msgstr "ከሁሉም ከፍ ብሎ መታየት"
+
+msgid "Dedicated support"
+msgstr "የተለየ ድጋፍ"
+
+msgid "Agency profile page"
+msgstr "የኤጀንሲ መገለጫ ገጽ"
+
+msgid "Up to 5 workers"
+msgstr "እስከ 5 ባለሙያዎች"
+
+msgid "Booking dashboard"
+msgstr "የቀጠሮዎች ዳሽቦርድ"
+
+msgid "Up to 50 workers"
+msgstr "እስከ 50 ባለሙያዎች"
+
+msgid "Featured agency listing"
+msgstr "ጎልቶ የሚታይ የኤጀንሲ ዝርዝር"
+
+msgid "10% commission"
+msgstr "10% ኮሚሽን"
+
+msgid "Team analytics"
+msgstr "የቡድን ትንተና"
+
+msgid "Unlimited workers"
+msgstr "ያልተገደበ የባለሙያ ብዛት"
+
+msgid "7% commission"
+msgstr "7% ኮሚሽን"
+
+msgid "Account manager"
+msgstr "የተመደበ አስተባባሪ"
+
+msgid "Priority support"
+msgstr "ቅድሚያ የሚሰጠው ድጋፍ"
+
+msgid "Interior & exterior painting, finishing"
+msgstr "የውስጥና የውጭ ቀለም ቅብ፣ ፊኒሺንግ"
+
+msgid "Car, motorcycle and engine repair"
+msgstr "የመኪና፣ የሞተር ሳይክልና የሞተር ጥገና"
+
+msgid "Delivery, errands and courier rides"
+msgstr "ዕቃ ማድረስ፣ መላላክና የመልእክተኛ አገልግሎት"
+
+msgid "Event, wedding and home decoration"
+msgstr "የዝግጅት፣ የሠርግና የቤት ማስዋብ"
+
+msgid "Events, portraits, products"
+msgstr "ዝግጅቶች፣ የግል ፎቶዎች፣ ምርቶች"
+
+msgid "Event filming and editing"
+msgstr "የዝግጅት ቀረጻና ኤዲቲንግ"
+
+msgid "Child care at home, full or part time"
+msgstr "በቤት ውስጥ የሕፃናት እንክብካቤ፣ ሙሉ ወይም ትርፍ ሰዓት"
+
+msgid "Wiring, installation and repairs"
+msgstr "የኤሌክትሪክ ዝርጋታ፣ ተከላና ጥገና"
+
+msgid "Pipes, sanitary and water systems"
+msgstr "ቧንቧዎች፣ የንፅህና ዕቃዎችና የውሃ ሥርዓቶች"
+
+msgid "Furniture, doors, wood works"
+msgstr "የቤት ዕቃዎች፣ በሮች፣ የእንጨት ሥራዎች"
+
+msgid "Home, office and post-construction cleaning"
+msgstr "የቤት፣ የቢሮና ከግንባታ በኋላ ጽዳት"
+
+msgid "Private lessons for all grades"
+msgstr "ለሁሉም ክፍሎች የግል ትምህርት"
+
+msgid "Hair, makeup and beauty services"
+msgstr "የፀጉር፣ የሜካፕና የውበት አገልግሎቶች"
+
+msgid "Private, family and event drivers"
+msgstr "የግል፣ የቤተሰብና የዝግጅት ሹፌሮች"
+
+msgid "Weddings, parties and corporate events"
+msgstr "ሠርግ፣ ድግስና የድርጅት ዝግጅቶች"
+
+msgid "Dish installation and TV repair"
+msgstr "የዲሽ ተከላና የቲቪ ጥገና"
+
+msgid "An account with this email already exists."
+msgstr "በዚህ ኢሜይል የተመዘገበ መለያ አስቀድሞ አለ።"
+
+msgid "Invalid phone/email or password."
+msgstr "ስልክ ቁጥሩ/ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።"
+
+msgid "Current password is incorrect."
+msgstr "የአሁኑ የይለፍ ቃል ትክክል አይደለም።"
+
+msgid "Agency or company name is required."
+msgstr "የኤጀንሲው ወይም የድርጅቱ ስም ያስፈልጋል።"
+
+msgid "Agency verified"
+msgstr "ኤጀንሲው ተረጋግጧል"
+
+msgid "%(agency)s is now a verified agency."
+msgstr "%(agency)s አሁን የተረጋገጠ ኤጀንሲ ነው።"
+
+msgid "Agency invitation"
+msgstr "የኤጀንሲ ግብዣ"
+
+msgid "%(agency)s invited you to join their team."
+msgstr "%(agency)s ቡድናቸውን እንዲቀላቀሉ ጋብዘውዎታል።"
+
+msgid "Agency update"
+msgstr "የኤጀንሲ መረጃ"
+
+msgid "You are no longer listed under %(agency)s."
+msgstr "ከአሁን በኋላ በ%(agency)s ስር አልተዘረዘሩም።"
+
+msgid "New join request"
+msgstr "አዲስ የመቀላቀል ጥያቄ"
+
+msgid "%(name)s wants to join %(agency)s."
+msgstr "%(name)s ወደ %(agency)s መቀላቀል ይፈልጋሉ።"
+
+msgid "Invitation accepted"
+msgstr "ግብዣው ተቀባይነት አግኝቷል"
+
+msgid "%(name)s accepted the agency invitation."
+msgstr "%(name)s የኤጀንሲውን ግብዣ ተቀብለዋል።"
+
+msgid "Invitation declined"
+msgstr "ግብዣው ውድቅ ተደርጓል"
+
+msgid "%(name)s declined the agency invitation."
+msgstr "%(name)s የኤጀንሲውን ግብዣ አልተቀበሉም።"
+
+msgid "You do not own an agency."
+msgstr "የእርስዎ የሆነ ኤጀንሲ የለም።"
+
+msgid "This worker is already part of your agency."
+msgstr "ይህ ባለሙያ አስቀድሞ የኤጀንሲዎ አባል ነው።"
+
+msgid "An invitation is already pending for this worker."
+msgstr "ለዚህ ባለሙያ የተላከ ግብዣ መልስ እየጠበቀ ነው።"
+
+msgid "Only workers can request to join an agency."
+msgstr "ኤጀንሲ ለመቀላቀል መጠየቅ የሚችሉት ባለሙያዎች ብቻ ናቸው።"
+
+msgid "You already have a pending request with this agency."
+msgstr "ለዚህ ኤጀንሲ ያቀረቡት ጥያቄ መልስ እየጠበቀ ነው።"
+
+msgid "Only the invited worker can respond."
+msgstr "መልስ መስጠት የሚችሉት የተጋበዙት ባለሙያ ብቻ ናቸው።"
+
+msgid "Only the agency owner can respond."
+msgstr "መልስ መስጠት የሚችሉት የኤጀንሲው ባለቤት ብቻ ናቸው።"
+
+msgid "Your plan allows up to %(n)s workers. Upgrade to add more."
+msgstr "ጥቅልዎ እስከ %(n)s ባለሙያዎች ይፈቅዳል። ተጨማሪ ለማከል ጥቅልዎን ያሳድጉ።"
+
+msgid "The date cannot be in the past."
+msgstr "ቀኑ ያለፈ ሊሆን አይችልም።"
+
+msgid "Choose a date within the next four months."
+msgstr "በሚቀጥሉት አራት ወራት ውስጥ ያለ ቀን ይምረጡ።"
+
+msgid "Must be greater than zero."
+msgstr "ከዜሮ በላይ መሆን አለበት።"
+
+msgid "Show where the job is: use your location or pick it on the map."
+msgstr "ሥራው የት እንደሆነ ያሳዩ፦ አካባቢዎን ይጠቀሙ ወይም በካርታው ላይ ይምረጡ።"
+
+msgid "Choose a date, or book for now."
+msgstr "ቀን ይምረጡ ወይም ለአሁኑ ይያዙ።"
+
+msgid "That time has already passed today."
+msgstr "ያ ሰዓት ዛሬ አልፏል።"
+
+msgid "Explain what happened (at least %(n)s characters)."
+msgstr "የሆነውን ያብራሩ (ቢያንስ %(n)s ፊደላት)።"
+
+msgid "New job request"
+msgstr "አዲስ የሥራ ጥያቄ"
+
+msgid "%(customer)s needs “%(title)s” (%(when)s). Accept to let them book you."
+msgstr "%(customer)s “%(title)s” ይፈልጋሉ (%(when)s)። እንዲቀጥሩዎት ጥያቄውን ይቀበሉ።"
+
+msgid "You're booked"
+msgstr "ቀጠሮ ተይዞልዎታል"
+
+msgid "%(customer)s paid the booking fee for “%(title)s” (%(when)s). You can now see the exact place and call them."
+msgstr "%(customer)s ለ“%(title)s” የማስያዣ ክፍያ ከፍለዋል (%(when)s)። አሁን ትክክለኛውን ቦታ ማየትና መደወል ይችላሉ።"
+
+msgid "Booking confirmed"
+msgstr "ቀጠሮው ተረጋግጧል"
+
+msgid "%(pro)s is booked for “%(title)s”. You can call them now."
+msgstr "%(pro)s ለ“%(title)s” ተይዘዋል። አሁን መደወል ይችላሉ።"
+
+msgid "Booking fee refunded"
+msgstr "የማስያዣ ክፍያው ተመልሷል"
+
+msgid "%(amount)s for %(ref)s is on its way back to you."
+msgstr "ለ%(ref)s የከፈሉት %(amount)s ወደ እርስዎ እየተመለሰ ነው።"
+
+msgid "Payment confirmed – booking completed"
+msgstr "ክፍያው ተረጋግጧል – ቀጠሮው ተጠናቋል"
+
+msgid "Payment recorded"
+msgstr "ክፍያው ተመዝግቧል"
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you! Please rate your professional."
+msgstr "%(pro)s ለ%(ref)s የከፈሉትን አረጋግጠዋል። እናመሰግናለን! እባክዎ ባለሙያዎን ይገምግሙ።"
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you!"
+msgstr "%(pro)s ለ%(ref)s የከፈሉትን አረጋግጠዋል። እናመሰግናለን!"
+
+msgid "New request for your team"
+msgstr "ለቡድንዎ አዲስ ጥያቄ"
+
+msgid "%(pro)s: “%(title)s” (%(when)s)."
+msgstr "%(pro)s፦ “%(title)s” (%(when)s)።"
+
+msgid "New booking for your team"
+msgstr "ለቡድንዎ አዲስ ቀጠሮ"
+
+msgid "Request expired"
+msgstr "ጥያቄው ጊዜው አልፎበታል"
+
+msgid "The booking fee for “%(title)s” wasn't paid in time, so the request was closed."
+msgstr "ለ“%(title)s” የማስያዣ ክፍያ በጊዜው ስላልተከፈለ ጥያቄው ተዘግቷል።"
+
+msgid "Customer didn't confirm"
+msgstr "ደንበኛው አላረጋገጡም"
+
+msgid "%(customer)s didn't pay the booking fee for “%(title)s”. You're free to take other jobs."
+msgstr "%(customer)s ለ“%(title)s” የማስያዣ ክፍያ አልከፈሉም። ሌሎች ሥራዎችን መቀበል ይችላሉ።"
+
+msgid "No answer yet"
+msgstr "እስካሁን መልስ የለም"
+
+msgid "%(pro)s didn't answer your request for “%(title)s”. Try another professional nearby."
+msgstr "%(pro)s ለ“%(title)s” ላቀረቡት ጥያቄ መልስ አልሰጡም። በአቅራቢያዎ ያለ ሌላ ባለሙያ ይሞክሩ።"
+
+msgid "Cash payment"
+msgstr "የጥሬ ገንዘብ ክፍያ"
+
+msgid "%(customer)s will pay %(amount)s in cash for %(ref)s. Confirm in the app when you receive it."
+msgstr "%(customer)s ለ%(ref)s %(amount)s በጥሬ ገንዘብ ይከፍላሉ። ሲደርስዎ በመተግበሪያው ያረጋግጡ።"
+
+msgid "Dispute resolved"
+msgstr "ቅሬታው ተፈትቷል"
+
+msgid "Booking accepted"
+msgstr "ቀጠሮው ተቀባይነት አግኝቷል"
+
+msgid "%(who)s accepted “%(title)s”."
+msgstr "%(who)s “%(title)s”ን ተቀብለዋል።"
+
+msgid "Request accepted – book now"
+msgstr "ጥያቄዎ ተቀባይነት አግኝቷል – አሁን ይያዙ"
+
+msgid "%(who)s accepted “%(title)s”. Pay the %(fee)s booking fee within %(minutes)s minutes to book them."
+msgstr "%(who)s “%(title)s”ን ተቀብለዋል። እርሳቸውን ለመያዝ የ%(fee)s የማስያዣ ክፍያውን በ%(minutes)s ደቂቃ ውስጥ ይክፈሉ።"
+
+msgid "%(who)s is on the way to you. Follow them live in the app."
+msgstr "%(who)s ወደ እርስዎ በመምጣት ላይ ናቸው። በመተግበሪያው በቀጥታ ይከታተሏቸው።"
+
+msgid "Your professional has arrived"
+msgstr "ባለሙያዎ ደርሰዋል"
+
+msgid "%(who)s has arrived for “%(title)s”."
+msgstr "%(who)s ለ“%(title)s” ደርሰዋል።"
+
+msgid "Booking declined"
+msgstr "ቀጠሮው ውድቅ ተደርጓል"
+
+msgid "%(who)s can't take “%(title)s”. Your booking fee will be refunded."
+msgstr "%(who)s “%(title)s”ን መውሰድ አይችሉም። የማስያዣ ክፍያዎ ይመለስልዎታል።"
+
+msgid "%(who)s can't take “%(title)s”."
+msgstr "%(who)s “%(title)s”ን መውሰድ አይችሉም።"
+
+msgid "Work started"
+msgstr "ሥራው ተጀምሯል"
+
+msgid "%(who)s has started “%(title)s”."
+msgstr "%(who)s “%(title)s”ን ጀምረዋል።"
+
+msgid "Job done – please pay"
+msgstr "ሥራው ተጠናቋል – እባክዎ ይክፈሉ"
+
+msgid "%(who)s finished “%(title)s”. Pay the remaining %(balance)s (cash or Chapa) to complete the booking."
+msgstr "%(who)s “%(title)s”ን አጠናቀዋል። ቀጠሮውን ለማጠናቀቅ ቀሪውን %(balance)s (በጥሬ ገንዘብ ወይም በቻፓ) ይክፈሉ።"
+
+msgid "“%(title)s” is complete. Please rate your professional."
+msgstr "“%(title)s” ተጠናቋል። እባክዎ ባለሙያዎን ይገምግሙ።"
+
+msgid "Booking cancelled"
+msgstr "ቀጠሮው ተሰርዟል"
+
+msgid "“%(title)s” was cancelled. The booking fee will be refunded."
+msgstr "“%(title)s” ተሰርዟል። የማስያዣ ክፍያው ይመለሳል።"
+
+msgid "“%(title)s” was cancelled."
+msgstr "“%(title)s” ተሰርዟል።"
+
+msgid "The professional reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "ባለሙያው በ“%(title)s” ላይ ችግር ሪፖርት አድርገዋል፦ %(reason)s። የደጋፍ ድጋፍ ቡድን ሁለታችሁንም ያነጋግራል።"
+
+msgid "The customer reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "ደንበኛው በ“%(title)s” ላይ ችግር ሪፖርት አድርገዋል፦ %(reason)s። የደጋፍ ድጋፍ ቡድን ሁለታችሁንም ያነጋግራል።"
+
+msgid "Request cancelled"
+msgstr "ጥያቄው ተሰርዟል"
+
+msgid "%(customer)s cancelled the request for “%(title)s”."
+msgstr "%(customer)s የ“%(title)s” ጥያቄውን ሰርዘዋል።"
+
+msgid "%(who)s can no longer take “%(title)s”."
+msgstr "%(who)s ከአሁን በኋላ “%(title)s”ን መውሰድ አይችሉም።"
+
+msgid "Only customer accounts can book workers."
+msgstr "ባለሙያዎችን መቅጠር የሚችሉት የደንበኛ መለያዎች ብቻ ናቸው።"
+
+msgid "You cannot book yourself."
+msgstr "ራስዎን መቅጠር አይችሉም።"
+
+msgid "This professional is not accepting new bookings right now."
+msgstr "ይህ ባለሙያ በአሁኑ ጊዜ አዲስ ቀጠሮ አይቀበሉም።"
+
+msgid "You are not part of this booking."
+msgstr "የዚህ ቀጠሮ አካል አይደሉም።"
+
+msgid "This booking can't be changed that way any more. Pull down to refresh it."
+msgstr "ይህ ቀጠሮ ከአሁን በኋላ በዚህ መንገድ ሊቀየር አይችልም። ለማደስ ወደ ታች ይጎትቱ።"
+
+msgid "The professional confirms cash payments when they receive the money."
+msgstr "የጥሬ ገንዘብ ክፍያን ባለሙያው ገንዘቡ ሲደርሳቸው ያረጋግጣሉ።"
+
+msgid "Payment is confirmed once the job is done."
+msgstr "ክፍያው የሚረጋገጠው ሥራው ሲጠናቀቅ ነው።"
+
+msgid "This booking is already paid."
+msgstr "ይህ ቀጠሮ አስቀድሞ ተከፍሏል።"
+
+msgid "Online payments are confirmed automatically by Chapa. Use the 'Pay online' button instead."
+msgstr "የኦንላይን ክፍያዎች በቻፓ በራስ-ሰር ይረጋገጣሉ። በምትኩ በኦንላይን የመክፈያ ቁልፉን ይጠቀሙ።"
+
+msgid "Only the customer chooses how to pay."
+msgstr "የመክፈያ መንገዱን የሚመርጡት ደንበኛው ብቻ ናቸው።"
+
+msgid "Cash payments are turned off. Please pay with Chapa."
+msgstr "የጥሬ ገንዘብ ክፍያ ተዘግቷል። እባክዎ በቻፓ ይክፈሉ።"
+
+msgid "Online payment of the rest is turned off. Please pay in cash."
+msgstr "ቀሪውን በኦንላይን መክፈል ተዘግቷል። እባክዎ በጥሬ ገንዘብ ይክፈሉ።"
+
+msgid "Only the professional on this job shares their location."
+msgstr "አካባቢውን የሚያጋሩት በዚህ ሥራ ላይ ያሉት ባለሙያ ብቻ ናቸው።"
+
+msgid "Live location is only shared for active jobs."
+msgstr "የቀጥታ አካባቢ የሚጋራው ለንቁ ሥራዎች ብቻ ነው።"
+
+msgid "Only disputed bookings can be resolved."
+msgstr "መፍታት የሚቻለው ቅሬታ የቀረበባቸውን ቀጠሮዎች ብቻ ነው።"
+
+msgid "Only Degaf staff can resolve disputes."
+msgstr "ቅሬታዎችን መፍታት የሚችሉት የደጋፍ ሠራተኞች ብቻ ናቸው።"
+
+msgid "Choose a reason from the list."
+msgstr "ከዝርዝሩ ምክንያት ይምረጡ።"
+
+msgid "Please explain in a few words."
+msgstr "እባክዎ በጥቂት ቃላት ያብራሩ።"
+
+msgid "Only the professional can do this."
+msgstr "ይህን ማድረግ የሚችሉት ባለሙያው ብቻ ናቸው።"
+
+msgid "Only the customer can do this."
+msgstr "ይህን ማድረግ የሚችሉት ደንበኛው ብቻ ናቸው።"
+
+msgid "You can't do this on this booking."
+msgstr "በዚህ ቀጠሮ ላይ ይህን ማድረግ አይችሉም።"
+
+msgid "Unknown outcome."
+msgstr "ያልታወቀ ውሳኔ።"
+
+msgid "Tell us why you're cancelling."
+msgstr "ለምን እንደሚሰርዙ ይንገሩን።"
+
+msgid "Choose what went wrong."
+msgstr "ችግሩ ምን እንደሆነ ይምረጡ።"
+
+msgid "Your plan allows %(n)s active jobs at a time. Complete a job or upgrade your membership."
+msgstr "ጥቅልዎ በአንድ ጊዜ %(n)s ንቁ ሥራዎችን ይፈቅዳል። አንድ ሥራ ያጠናቅቁ ወይም አባልነትዎን ያሳድጉ።"
+
+msgid "A valid latitude and longitude are required."
+msgstr "ትክክለኛ የኬክሮስና የኬንትሮስ መጋጠሚያዎች ያስፈልጋሉ።"
+
+msgid "Your agency has no location yet."
+msgstr "ኤጀንሲዎ እስካሁን አካባቢ አልተመዘገበለትም።"
+
+msgid "Unknown location source."
+msgstr "ያልታወቀ የአካባቢ ምንጭ።"
+
+msgid "Memberships are available to workers and agencies only."
+msgstr "አባልነት ለባለሙያዎችና ለኤጀንሲዎች ብቻ ነው።"
+
+msgid "This plan is not available for your account type."
+msgstr "ይህ ጥቅል ለመለያዎ ዓይነት አይገኝም።"
+
+msgid "Did you receive this payment?"
+msgstr "ይህ ክፍያ ደርሶዎታል?"
+
+msgid "Payment not confirmed"
+msgstr "ክፍያው አልተረጋገጠም"
+
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. You can send the proof again."
+msgstr "%(who)s የ%(amount)s ክፍያዎን ማረጋገጥ አልቻሉም፦ %(reason)s። ማስረጃውን እንደገና መላክ ይችላሉ።"
+
+msgid "Unknown payment."
+msgstr "ያልታወቀ ክፍያ።"
+
+msgid "Paying by transfer is turned off. Please use Chapa."
+msgstr "በዝውውር መክፈል ተዘግቷል። እባክዎ ቻፓን ይጠቀሙ።"
+
+msgid "You already sent a payment for this. Please wait until it is checked."
+msgstr "ለዚህ ክፍያ አስቀድመው ልከዋል። እስኪረጋገጥ ድረስ እባክዎ ይጠብቁ።"
+
+msgid "You can't re-check this payment."
+msgstr "ይህን ክፍያ እንደገና ማረጋገጥ አይችሉም።"
+
+msgid "This payment is already settled."
+msgstr "ይህ ክፍያ አስቀድሞ ተጠናቋል።"
+
+msgid "You already sent newer proof for this payment."
+msgstr "ለዚህ ክፍያ አዲስ ማስረጃ አስቀድመው ልከዋል።"
+
+msgid "Only the person who received the money can confirm it."
+msgstr "ማረጋገጥ የሚችሉት ገንዘቡን የተቀበሉት ብቻ ናቸው።"
+
+msgid "This payment was rejected."
+msgstr "ይህ ክፍያ ውድቅ ተደርጓል።"
+
+msgid "The bank check is still running. Try again in a moment."
+msgstr "የባንኩ ማረጋገጫ ገና በሂደት ላይ ነው። ትንሽ ቆይተው እንደገና ይሞክሩ።"
+
+msgid "This is already paid another way (Chapa, cash or another transfer). If this money also arrived, send it back to the customer and mark this transfer as not received."
+msgstr "ይህ በሌላ መንገድ (በቻፓ፣ በጥሬ ገንዘብ ወይም በሌላ ዝውውር) አስቀድሞ ተከፍሏል። ይህም ገንዘብ ከደረሰዎ ለደንበኛው ይመልሱና ይህን ዝውውር እንዳልደረሰ ምልክት ያድርጉ።"
+
+msgid "Only the person who should have received the money can reject it."
+msgstr "ውድቅ ማድረግ የሚችሉት ገንዘቡ ሊደርሳቸው የሚገባው ብቻ ናቸው።"
+
+msgid "Only the customer can pay the booking fee."
+msgstr "የማስያዣ ክፍያውን መክፈል የሚችሉት ደንበኛው ብቻ ናቸው።"
+
+msgid "This booking doesn't need a booking fee payment."
+msgstr "ይህ ቀጠሮ የማስያዣ ክፍያ አያስፈልገውም።"
+
+msgid "This booking has no booking fee."
+msgstr "ይህ ቀጠሮ የማስያዣ ክፍያ የለውም።"
+
+msgid "Only the customer can pay for this booking."
+msgstr "ለዚህ ቀጠሮ መክፈል የሚችሉት ደንበኛው ብቻ ናቸው።"
+
+msgid "You can pay once the professional marks the job as done."
+msgstr "ባለሙያው ሥራው መጠናቀቁን ሲያመለክቱ መክፈል ይችላሉ።"
+
+msgid "This membership belongs to another account."
+msgstr "ይህ አባልነት የሌላ መለያ ነው።"
+
+msgid "This membership is not waiting for payment."
+msgstr "ይህ አባልነት ክፍያ እየጠበቀ አይደለም።"
+
+msgid "Choose the account you paid to."
+msgstr "የከፈሉበትን ሂሳብ ይምረጡ።"
+
+msgid "Add the reference number, the receipt link or a screenshot of the receipt."
+msgstr "የማጣቀሻ ቁጥሩን፣ የደረሰኙን ሊንክ ወይም የደረሰኙን ፎቶ ያክሉ።"
+
+msgid "Tell the customer what is wrong."
+msgstr "ችግሩ ምን እንደሆነ ለደንበኛው ይንገሩ።"
+
+msgid "The file is too big (4 MB at most). Send a screenshot instead."
+msgstr "ፋይሉ በጣም ትልቅ ነው (ቢበዛ 4 ሜባ)። በምትኩ የደረሰኝ ፎቶ ይላኩ።"
+
+msgid "Send a screenshot (JPG or PNG) or a PDF receipt."
+msgstr "የደረሰኝ ፎቶ (JPG ወይም PNG) ወይም PDF ደረሰኝ ይላኩ።"
+
+msgid "This receipt link is from another bank than %(bank)s. Choose the account you really paid to."
+msgstr "ይህ የደረሰኝ ሊንክ ከ%(bank)s ሳይሆን ከሌላ ባንክ ነው። በትክክል የከፈሉበትን ሂሳብ ይምረጡ።"
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. The bank confirmed the receipt."
+msgstr "%(payer)s ለ%(ref)s %(amount)s ወደ %(account)s ሂሳብዎ (%(last4)s) እንደላኩ ገልጸዋል። ባንኩ ደረሰኙን አረጋግጧል።"
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. Please check your account."
+msgstr "%(payer)s ለ%(ref)s %(amount)s ወደ %(account)s ሂሳብዎ (%(last4)s) እንደላኩ ገልጸዋል። እባክዎ ሂሳብዎን ያረጋግጡ።"
+
+msgid "Enter the account or wallet number using digits only."
+msgstr "የሂሳብ ወይም የዋሌት ቁጥሩን በቁጥሮች ብቻ ያስገቡ።"
+
+msgid "Enter the wallet's phone number, e.g. 0911223344."
+msgstr "የዋሌቱን ስልክ ቁጥር ያስገቡ፤ ለምሳሌ 0911223344።"
+
+msgid "Your bank transfer for this is still being checked. Please wait for the result before paying again."
+msgstr "ለዚህ የላኩት የባንክ ዝውውር ገና እየተረጋገጠ ነው። እንደገና ከመክፈልዎ በፊት እባክዎ ውጤቱን ይጠብቁ።"
+
+msgid "You can pay once the professional accepts your request."
+msgstr "ባለሙያው ጥያቄዎን ሲቀበሉ መክፈል ይችላሉ።"
+
+msgid "Online payment of the rest is turned off. Please pay the professional in cash."
+msgstr "ቀሪውን በኦንላይን መክፈል ተዘግቷል። እባክዎ ለባለሙያው በጥሬ ገንዘብ ይክፈሉ።"
+
+msgid "Nothing left to pay."
+msgstr "የሚከፈል ቀሪ ገንዘብ የለም።"
+
+msgid "Free plans don't need payment."
+msgstr "ነጻ ጥቅሎች ክፍያ አያስፈልጋቸውም።"
+
+msgid "Payment received"
+msgstr "ክፍያ ደርሷል"
+
+msgid "%(customer)s paid %(amount)s for %(ref)s. The booking is completed."
+msgstr "%(customer)s ለ%(ref)s %(amount)s ከፍለዋል። ቀጠሮው ተጠናቋል።"
+
+msgid "%(customer)s paid %(amount)s for %(ref)s."
+msgstr "%(customer)s ለ%(ref)s %(amount)s ከፍለዋል።"
+
+msgid "Your payment for %(ref)s was received. The booking is completed – please rate your professional."
+msgstr "ለ%(ref)s የከፈሉት ደርሷል። ቀጠሮው ተጠናቋል – እባክዎ ባለሙያዎን ይገምግሙ።"
+
+msgid "Your payment for %(ref)s was received."
+msgstr "ለ%(ref)s የከፈሉት ደርሷል።"
+
+msgid "Membership activated"
+msgstr "አባልነቱ ተጀምሯል"
+
+msgid "Your %(plan)s membership is now active."
+msgstr "የ%(plan)s አባልነትዎ አሁን ንቁ ነው።"
+
+msgid "Only professionals and agencies receive payments."
+msgstr "ክፍያ የሚቀበሉት ባለሙያዎችና ኤጀንሲዎች ብቻ ናቸው።"
+
+msgid "You can add up to 8 accounts."
+msgstr "እስከ 8 ሂሳቦች ማከል ይችላሉ።"
+
+msgid "No payment has been started for this membership."
+msgstr "ለዚህ አባልነት ክፍያ አልተጀመረም።"
+
+msgid "Payment not completed yet."
+msgstr "ክፍያው ገና አልተጠናቀቀም።"
+
+msgid "This subscription cannot be cancelled."
+msgstr "ይህ አባልነት ሊሰረዝ አይችልም።"
+
+msgid "You can only review your own bookings."
+msgstr "መገምገም የሚችሉት የራስዎን ቀጠሮዎች ብቻ ነው።"
+
+msgid "You can rate the professional once the job is done."
+msgstr "ሥራው ሲጠናቀቅ ባለሙያውን መገምገም ይችላሉ።"
+
+msgid "This booking has already been reviewed."
+msgstr "ይህ ቀጠሮ አስቀድሞ ተገምግሟል።"
+
+msgid "Reviews must be left within %(n)s days of completion."
+msgstr "ግምገማ መስጠት የሚቻለው ሥራው ከተጠናቀቀ በ%(n)s ቀናት ውስጥ ነው።"
+
+msgid "New review"
+msgstr "አዲስ ግምገማ"
+
+msgid "You received a %(n)s★ review."
+msgstr "የ%(n)s★ ግምገማ ደርሶዎታል።"
+
+msgid "Only the reviewed professional can reply."
+msgstr "መልስ መስጠት የሚችሉት የተገመገሙት ባለሙያ ብቻ ናቸው።"
+
+msgid "You're verified!"
+msgstr "ተረጋግጠዋል!"
+
+msgid "Your profile now shows the verified badge."
+msgstr "መገለጫዎ አሁን የማረጋገጫ ምልክቱን ያሳያል።"
+
+msgid "Credential approved"
+msgstr "ማስረጃው ጸድቋል"
+
+msgid "“%(title)s” has been verified."
+msgstr "“%(title)s” ተረጋግጧል።"
+
+msgid "Verification not approved"
+msgstr "ማረጋገጫው አልጸደቀም"
+
+msgid "Please upload clearer documents."
+msgstr "እባክዎ ይበልጥ ግልጽ የሆኑ ሰነዶችን ይጫኑ።"
+
+msgid "Credential not approved"
+msgstr "ማስረጃው አልጸደቀም"
+
+msgid "Document could not be verified."
+msgstr "ሰነዱ ሊረጋገጥ አልቻለም።"
+
+msgid "Agency verification not approved"
+msgstr "የኤጀንሲው ማረጋገጫ አልጸደቀም"
+
+msgid "Please contact support."
+msgstr "እባክዎ የድጋፍ ቡድኑን ያነጋግሩ።"
+
+msgid "Account deletion request"
+msgstr "መለያ የመሰረዝ ጥያቄ"
+
+msgid "%(phone)s asked to delete their account on the website."
+msgstr "%(phone)s በድረ ገጹ ላይ መለያቸው እንዲሰረዝ ጠይቀዋል።"
+
+msgid "Your plan allows %(n)s service categories. Upgrade your membership to list more."
+msgstr "ጥቅልዎ %(n)s የአገልግሎት ዘርፎችን ይፈቅዳል። ተጨማሪ ለመዘርዘር አባልነትዎን ያሳድጉ።"
+
+msgid "Worker profile not found."
+msgstr "የባለሙያው መገለጫ አልተገኘም።"
+
+msgid "Request sent"
+msgstr "ጥያቄው ተልኳል"
+
+msgid "Booking fee paid after cancellation – refund due"
+msgstr "የማስያዣ ክፍያው ከስረዛ በኋላ ተከፍሏል – ይመለሳል"
+
+msgid "Fully paid – booking completed"
+msgstr "ሙሉ በሙሉ ተከፍሏል – ቀጠሮው ተጠናቋል"
+
+msgid "Waiting for the rest of the payment before the booking is completed"
+msgstr "ቀጠሮው ከመጠናቀቁ በፊት ቀሪውን ክፍያ በመጠበቅ ላይ"
+
+msgid "The booking fee was not paid in time."
+msgstr "የማስያዣ ክፍያው በጊዜው አልተከፈለም።"
+
+msgid "Booking fee not paid in time"
+msgstr "የማስያዣ ክፍያ በጊዜው አልተከፈለም"
+
+msgid "The professional didn't answer in time."
+msgstr "ባለሙያው በጊዜው መልስ አልሰጡም።"
+
+msgid "No answer from the professional"
+msgstr "ከባለሙያው መልስ የለም"
+
+msgid "Cancelled after dispute review"
+msgstr "ቅሬታው ከታየ በኋላ ተሰርዟል"
+
+msgid "Cancelled by the professional"
+msgstr "በባለሙያው ተሰርዟል"
+
+msgid "Cancelled by the customer"
+msgstr "በደንበኛው ተሰርዟል"
+
+msgid "Cancelled by Degaf"
+msgstr "በደጋፍ ተሰርዟል"
+
+msgid "Paid after the booking was cancelled"
+msgstr "ቀጠሮው ከተሰረዘ በኋላ ተከፍሏል"
+
+msgid "Paid online via Chapa (%(ref)s)"
+msgstr "በቻፓ በኦንላይን ተከፍሏል (%(ref)s)"
+
+msgid "Booking fee paid (%(amount)s) – booked"
+msgstr "የማስያዣ ክፍያ ተከፍሏል (%(amount)s) – ተይዟል"
+
+msgid "Booking fee refunded (%(amount)s)"
+msgstr "የማስያዣ ክፍያ ተመልሷል (%(amount)s)"
+
+msgid "%(amount)s received (%(method)s)"
+msgstr "%(amount)s ደርሷል (%(method)s)"
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is marked completed."
+msgstr "%(ref)s፦ ቅሬታው ለባለሙያው ተወስኗል። ሥራው እንደተጠናቀቀ ተመዝግቧል።"
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is done; the customer pays the remaining %(balance)s to complete the booking."
+msgstr "%(ref)s፦ ቅሬታው ለባለሙያው ተወስኗል። ሥራው ተጠናቋል፤ ቀጠሮውን ለማጠናቀቅ ደንበኛው ቀሪውን %(balance)s ይከፍላሉ።"
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled and the payment refunded."
+msgstr "%(ref)s፦ ቅሬታው ለደንበኛው ተወስኗል። ቀጠሮው ተሰርዟል፤ ክፍያውም ተመልሷል።"
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled."
+msgstr "%(ref)s፦ ቅሬታው ለደንበኛው ተወስኗል። ቀጠሮው ተሰርዟል።"
+
+msgid "Booking fee · %(ref)s – %(title)s"
+msgstr "የማስያዣ ክፍያ · %(ref)s – %(title)s"
+
+msgid "%(plan)s membership (%(cycle)s)"
+msgstr "የ%(plan)s አባልነት (%(cycle)s)"
+
+msgid "%(plan)s membership"
+msgstr "የ%(plan)s አባልነት"
+
+msgid "a payment"
+msgstr "ክፍያ"
+
+msgid "Invalid request."
+msgstr "ልክ ያልሆነ ጥያቄ።"
+
+msgid "Request failed."
+msgstr "ጥያቄው አልተሳካም።"
+
+msgid "Server error. Please try again."
+msgstr "የሰርቨር ስህተት። እባክዎ እንደገና ይሞክሩ።"
+
+msgid "This field is required."
+msgstr "ይህ መስክ ያስፈልጋል።"
+
+msgid "This field may not be blank."
+msgstr "ይህ መስክ ባዶ መሆን የለበትም።"
+
+msgid "This field may not be null."
+msgstr "ይህ መስክ ባዶ መሆን የለበትም።"
+
+msgid "A valid integer is required."
+msgstr "ትክክለኛ ሙሉ ቁጥር ያስፈልጋል።"
+
+msgid "A valid number is required."
+msgstr "ትክክለኛ ቁጥር ያስፈልጋል።"
+
+msgid "Enter a valid email address."
+msgstr "ትክክለኛ የኢሜይል አድራሻ ያስገቡ።"
+
+msgid "Not found."
+msgstr "አልተገኘም።"
+
+msgid "Authentication credentials were not provided."
+msgstr "እባክዎ መጀመሪያ ይግቡ።"
+
+msgid "You do not have permission to perform this action."
+msgstr "ይህን ለማድረግ ፈቃድ የለዎትም።"
+
+msgid "Request was throttled."
+msgstr "በጣም ብዙ ጥያቄዎች ተልከዋል።"
+
+msgid "Expected available in {wait} second."
+msgstr "ከ{wait} ሰከንድ በኋላ እንደገና ይሞክሩ።"
+
+msgid "Expected available in {wait} seconds."
+msgstr "ከ{wait} ሰከንዶች በኋላ እንደገና ይሞክሩ።"
+
+msgid "Invalid page."
+msgstr "ልክ ያልሆነ ገጽ።"
+
+msgid "Ensure this field has no more than {max_length} characters."
+msgstr "ይህ መስክ ከ{max_length} ፊደላት መብለጥ የለበትም።"
+
+msgid "Ensure this field has at least {min_length} characters."
+msgstr "ይህ መስክ ቢያንስ {min_length} ፊደላት ሊኖሩት ይገባል።"
+
+msgid "Ensure this value is greater than or equal to {min_value}."
+msgstr "ዋጋው ከ{min_value} ጋር እኩል ወይም በላይ መሆን አለበት።"
+
+msgid "Ensure this value is less than or equal to {max_value}."
+msgstr "ዋጋው ከ{max_value} ጋር እኩል ወይም በታች መሆን አለበት።"
+
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" ትክክለኛ ምርጫ አይደለም።"
+
+msgid "Date has wrong format. Use one of these formats instead: {format}."
+msgstr "የቀኑ አጻጻፍ ትክክል አይደለም። ከእነዚህ አንዱን ይጠቀሙ፦ {format}።"
+
+msgid "Time has wrong format. Use one of these formats instead: {format}."
+msgstr "የሰዓቱ አጻጻፍ ትክክል አይደለም። ከእነዚህ አንዱን ይጠቀሙ፦ {format}።"
+
+msgid "The submitted data was not a file. Check the encoding type on the form."
+msgstr "የተላከው ፋይል አይደለም። እባክዎ እንደገና ይሞክሩ።"
+
+msgid "No file was submitted."
+msgstr "ምንም ፋይል አልተላከም።"
+
+msgid "The submitted file is empty."
+msgstr "የተላከው ፋይል ባዶ ነው።"
+
+msgid "Upload a valid image. The file you uploaded was either not an image or a corrupted image."
+msgstr "ትክክለኛ ምስል ይጫኑ። የጫኑት ፋይል ምስል አይደለም ወይም ተበላሽቷል።"
+
+msgid "A server error occurred."
+msgstr "የሰርቨር ስህተት ተፈጥሯል።"
+
+msgid "Given token not valid for any token type"
+msgstr "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።"
+
+msgid "Token is invalid or expired"
+msgstr "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።"
+
+msgid "No active account found with the given credentials"
+msgstr "በተሰጠው መረጃ ንቁ መለያ አልተገኘም።"
+
+msgid "User not found"
+msgstr "ተጠቃሚው አልተገኘም"
+
+msgid "User is inactive"
+msgstr "መለያው ታግዷል"

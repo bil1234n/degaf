@@ -1,6 +1,7 @@
 from django.db.models import Avg, Count, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.translation import gettext
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -32,15 +33,16 @@ class ReviewViewSet(mixins.CreateModelMixin, mixins.ListModelMixin, mixins.Retri
 
     def perform_create(self, serializer):
         review = serializer.save()
-        notify(review.worker.user, "New review", f"You received a {review.rating}★ review.",
-               kind="review", data={"review_id": review.id, "booking_id": review.booking_id})
+        notify(review.worker.user, "New review", "You received a %(n)s★ review.",
+               kind="review", data={"review_id": review.id, "booking_id": review.booking_id},
+               params={"n": review.rating})
 
     @extend_schema(request=ReplySerializer, responses={200: ReviewSerializer})
     @action(detail=True, methods=["post"], permission_classes=[permissions.IsAuthenticated])
     def reply(self, request, pk=None):
         review = self.get_object()
         if review.worker.user_id != request.user.id:
-            raise PermissionDenied("Only the reviewed professional can reply.")
+            raise PermissionDenied(gettext("Only the reviewed professional can reply."))
         serializer = ReplySerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         review.worker_reply = serializer.validated_data["reply"]

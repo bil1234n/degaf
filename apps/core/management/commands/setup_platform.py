@@ -65,14 +65,37 @@ AGENCY_PLANS = [
 ]
 
 
+# Afaan Oromo and Arabic names of the services above.
+CATEGORY_NAMES = {
+    "Painter": ("Dibaa Halluu", "دهّان"),
+    "Mechanic": ("Makaanikii", "ميكانيكي"),
+    "Motorcycle Delivery": ("Geejjiba Motoraa", "مندوب توصيل"),
+    "Décor": ("Dekoorii", "ديكور"),
+    "Photographer": ("Suuraa Kaasaa", "مصوّر فوتوغرافي"),
+    "Videographer": ("Viidiyoo Kaasaa", "مصوّر فيديو"),
+    "Babysitter": ("Guddiftuu", "جليسة أطفال"),
+    "Electrician": ("Ogeessa Elektirikii", "كهربائي"),
+    "Plumber": ("Ogeessa Ujummoo", "سبّاك"),
+    "Carpenter": ("Hojjetaa Mukaa", "نجّار"),
+    "Cleaner": ("Qulqulleessaa", "عامل نظافة"),
+    "Tutor": ("Barsiisaa Dhuunfaa", "مدرّس خصوصي"),
+    "Hair & Beauty": ("Rifeensaa fi Bareedina", "الشعر والتجميل"),
+    "Driver": ("Konkolaachisaa", "سائق"),
+    "Event Planner": ("Qindeessaa Ayyaanaa", "منظّم مناسبات"),
+    "Satellite & TV Technician": ("Diishii fi TV", "فنّي الدش والتلفزيون"),
+}
+
+
 class Command(BaseCommand):
     help = "Create default service categories and membership plans."
 
     def handle(self, *args, **options):
         for order, (name, am, icon, color, desc) in enumerate(CATEGORIES):
+            om, ar = CATEGORY_NAMES.get(name, ("", ""))
             ServiceCategory.objects.update_or_create(
                 name=name,
-                defaults=dict(name_am=am, icon=icon, color=color, description=desc, sort_order=order),
+                defaults=dict(name_am=am, name_om=om, name_ar=ar, icon=icon, color=color, description=desc,
+                              sort_order=order),
             )
         for audience, plans in (("worker", WORKER_PLANS), ("agency", AGENCY_PLANS)):
             for order, plan in enumerate(plans):

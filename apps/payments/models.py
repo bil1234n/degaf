@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _
 
 from apps.core.models import TimeStampedModel
 
@@ -60,11 +60,13 @@ class Payment(TimeStampedModel):
     @property
     def description(self):
         if self.booking_id and self.purpose == self.Purpose.BOOKING_FEE:
-            return f"Booking fee · {self.booking.reference} – {self.booking.title}"
+            return gettext("Booking fee · %(ref)s – %(title)s") % {"ref": self.booking.reference,
+                                                                    "title": self.booking.title}
         if self.booking_id:
             return f"{self.booking.reference} – {self.booking.title}"
         if self.subscription_id:
-            return f"{self.subscription.plan.name} membership ({self.subscription.get_billing_cycle_display()})"
+            return gettext("%(plan)s membership (%(cycle)s)") % {
+                "plan": gettext(self.subscription.plan.name), "cycle": self.subscription.get_billing_cycle_display()}
         return self.get_purpose_display()
 
 
@@ -219,8 +221,10 @@ class ManualPayment(TimeStampedModel):
     @property
     def description(self):
         if self.booking_id:
-            prefix = "Booking fee · " if self.purpose == Payment.Purpose.BOOKING_FEE else ""
-            return f"{prefix}{self.booking.reference} – {self.booking.title}"
+            if self.purpose == Payment.Purpose.BOOKING_FEE:
+                return gettext("Booking fee · %(ref)s – %(title)s") % {"ref": self.booking.reference,
+                                                                        "title": self.booking.title}
+            return f"{self.booking.reference} – {self.booking.title}"
         if self.subscription_id:
-            return f"{self.subscription.plan.name} membership"
+            return gettext("%(plan)s membership") % {"plan": gettext(self.subscription.plan.name)}
         return self.get_purpose_display()

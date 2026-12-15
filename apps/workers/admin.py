@@ -13,7 +13,7 @@ class ServiceCategoryAdmin(admin.ModelAdmin):
     list_display = ("name", "name_am", "slug", "icon", "swatch", "is_active", "sort_order")
     list_editable = ("is_active", "sort_order")
     prepopulated_fields = {"slug": ("name",)}
-    search_fields = ("name", "name_am")
+    search_fields = ("name", "name_am", "name_om", "name_ar")
 
     @admin.display(description="Color")
     def swatch(self, obj):
@@ -80,8 +80,8 @@ class CredentialAdmin(admin.ModelAdmin):
             credential.reviewed_at = timezone.now()
             credential.save()
             refresh_verification(credential.worker)
-            notify(credential.worker.user, "Credential approved", f"“{credential.title}” has been verified.",
-                   kind="verification", data={"credential_id": credential.id})
+            notify(credential.worker.user, "Credential approved", "“%(title)s” has been verified.",
+                   kind="verification", data={"credential_id": credential.id}, params={"title": credential.title})
 
     @admin.action(description="Reject selected credentials")
     def reject(self, request, queryset):

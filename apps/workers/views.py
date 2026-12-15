@@ -1,5 +1,6 @@
 from django.db.models import Count, F, Min, Q
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, parsers, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -30,7 +31,7 @@ class ServiceCategoryViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = (permissions.AllowAny,)
     pagination_class = None
     lookup_field = "slug"
-    search_fields = ("name", "name_am", "description")
+    search_fields = ("name", "name_am", "name_om", "name_ar", "description")
 
     def get_queryset(self):
         live = Q(workers__is_active=True, workers__user__is_active=True)
@@ -48,7 +49,8 @@ class WorkerViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.G
 
     permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
     filterset_class = WorkerFilter
-    search_fields = ("user__first_name", "user__last_name", "headline", "bio", "categories__name", "skills")
+    search_fields = ("user__first_name", "user__last_name", "headline", "bio", "categories__name", "categories__name_am",
+                     "categories__name_om", "categories__name_ar", "skills")
     ordering_fields = ("rank_score", "average_rating", "rate", "completed_jobs", "years_of_experience",
                        "success_rate", "created_at", "distance_km")
     ordering = ("-is_featured", "-rank_score")
@@ -177,7 +179,7 @@ class OwnWorkerObjectsMixin:
     def worker(self):
         profile = getattr(self.request.user, "worker_profile", None)
         if not profile:
-            raise PermissionDenied("Worker profile not found.")
+            raise PermissionDenied(gettext("Worker profile not found."))
         return profile
 
     def perform_create(self, serializer):

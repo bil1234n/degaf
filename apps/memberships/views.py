@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema
 from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
@@ -78,7 +79,7 @@ class SubscriptionViewSet(viewsets.ReadOnlyModelViewSet):
         if sub.status == Subscription.Status.PENDING_PAYMENT:
             payment = sub.payments.order_by("-created_at").first()
             if not payment:
-                return Response({"detail": "No payment has been started for this membership."},
+                return Response({"detail": gettext("No payment has been started for this membership.")},
                                 status=status.HTTP_400_BAD_REQUEST)
             try:
                 payment_services.confirm(payment)
@@ -86,14 +87,14 @@ class SubscriptionViewSet(viewsets.ReadOnlyModelViewSet):
                 return Response({"detail": str(exc)}, status=status.HTTP_502_BAD_GATEWAY)
             sub.refresh_from_db()
         if sub.status != Subscription.Status.ACTIVE:
-            return Response({"detail": "Payment not completed yet."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": gettext("Payment not completed yet.")}, status=status.HTTP_400_BAD_REQUEST)
         return Response(SubscriptionSerializer(sub).data)
 
     @action(detail=True, methods=["post"])
     def cancel(self, request, pk=None):
         sub = self.get_object()
         if sub.status not in (Subscription.Status.ACTIVE, Subscription.Status.PENDING_PAYMENT):
-            return Response({"detail": "This subscription cannot be cancelled."}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": gettext("This subscription cannot be cancelled.")}, status=status.HTTP_400_BAD_REQUEST)
         sub.status = Subscription.Status.CANCELLED
         sub.auto_renew = False
         sub.save(update_fields=["status", "auto_renew", "updated_at"])

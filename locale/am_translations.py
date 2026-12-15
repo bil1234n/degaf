@@ -1156,4 +1156,17 @@ TR = {
     "The automatic bank check is on (links.et key <code>%(key)s…</code>).": "አውቶማቲክ የባንክ ማረጋገጫ በርቷል (links.et ቁልፍ <code>%(key)s…</code>)።",
     "Test links.et": "links.etን ሞክር",
     "The automatic bank check is off, so every receipt waits here for a person. Create a free key at <a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a>, add <code>LINKS_ET_API_KEY</code> to the server settings (on Vercel: Settings → Environment Variables) and redeploy – a new key only reaches the server with the next deployment.": "አውቶማቲክ የባንክ ማረጋገጫ ጠፍቷል፣ ስለዚህ እያንዳንዱ ደረሰኝ እዚህ ሰው እስኪያረጋግጠው ይጠብቃል። በ<a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a> ነፃ ቁልፍ ይፍጠሩ፣ <code>LINKS_ET_API_KEY</code>ን በሰርቨሩ ቅንብሮች ውስጥ ያክሉ (በVercel: Settings → Environment Variables) እና እንደገና ያሰማሩ (redeploy) – አዲስ ቁልፍ ሰርቨሩ ላይ የሚደርሰው በሚቀጥለው ማሰማራት ብቻ ነው።",
+    # Afaan Oromo and Arabic fields in the console (December 2026)
+    'Name (Afaan Oromo)': 'ስም (አፋን ኦሮሞ)',
+    'Name (Arabic)': 'ስም (ዐረብኛ)',
+    'title (Afaan Oromo)': 'ርዕስ (አፋን ኦሮሞ)',
+    'title (Arabic)': 'ርዕስ (ዐረብኛ)',
+    'subtitle (Afaan Oromo)': 'ንዑስ ርዕስ (አፋን ኦሮሞ)',
+    'subtitle (Arabic)': 'ንዑስ ርዕስ (ዐረብኛ)',
+    'button text (Afaan Oromo)': 'የቁልፍ ጽሑፍ (አፋን ኦሮሞ)',
+    'button text (Arabic)': 'የቁልፍ ጽሑፍ (ዐረብኛ)',
+    'message (Afaan Oromo)': 'መልእክት (አፋን ኦሮሞ)',
+    'message (Arabic)': 'መልእክት (ዐረብኛ)',
+    'Afaan Oromo & Arabic': 'አፋን ኦሮሞ እና ዐረብኛ',
+    'Optional. Shown when the app is in Afaan Oromo or Arabic; an empty field shows the English text.': 'አማራጭ። መተግበሪያው በአፋን ኦሮሞ ወይም በዐረብኛ ሲሆን ይታያል፤ ባዶ ከሆነ የእንግሊዝኛው ጽሑፍ ይታያል።',
 }

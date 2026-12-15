@@ -1,4 +1,5 @@
 import re
+from django.utils.translation import gettext
 
 from rest_framework import serializers
 
@@ -47,16 +48,16 @@ class PaymentAccountSerializer(serializers.ModelSerializer):
     def validate_account_number(self, value):
         number = re.sub(r"[\s-]", "", value or "")
         if not re.fullmatch(r"\+?\d{6,20}", number):
-            raise serializers.ValidationError("Use digits only (account number, or phone number for a wallet).")
+            raise serializers.ValidationError(gettext("Use digits only (account number, or phone number for a wallet)."))
         return number.lstrip("+")
 
     def validate(self, attrs):
         provider = attrs.get("provider", getattr(self.instance, "provider", ""))
         number = attrs.get("account_number", getattr(self.instance, "account_number", ""))
         if provider == Provider.OTHER and not (attrs.get("bank_name") or getattr(self.instance, "bank_name", "")):
-            raise serializers.ValidationError({"bank_name": "Enter the bank's name."})
+            raise serializers.ValidationError({"bank_name": gettext("Enter the bank's name.")})
         if provider in WALLETS and not re.fullmatch(r"(251|0)?[79]\d{8}", number or ""):
-            raise serializers.ValidationError({"account_number": "Enter the wallet's phone number, e.g. 0911223344."})
+            raise serializers.ValidationError({"account_number": gettext("Enter the wallet's phone number, e.g. 0911223344.")})
         return attrs
 
 

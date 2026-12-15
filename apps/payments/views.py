@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, permissions, viewsets
 from rest_framework.decorators import action
@@ -213,7 +214,7 @@ class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, vie
     def options(self, request):
         purpose = request.query_params.get("purpose", "")
         if purpose not in Payment.Purpose.values:
-            raise ValidationError({"purpose": "Unknown payment."})
+            raise ValidationError({"purpose": gettext("Unknown payment.")})
         booking, subscription = _manual_target(request, request.query_params)
         data = manual.options(request.user, purpose, booking, subscription)
         return Response(ManualOptionsSerializer(data, context={"request": request}).data)
@@ -250,7 +251,7 @@ class PaymentAccountViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         user = self.request.user
         if user.role not in (user.Role.WORKER, user.Role.AGENCY):
-            raise PermissionDenied("Only professionals and agencies receive payments.")
+            raise PermissionDenied(gettext("Only professionals and agencies receive payments."))
         if PaymentAccount.objects.filter(owner=user).count() >= 8:
-            raise ValidationError("You can add up to 8 accounts.")
+            raise ValidationError(gettext("You can add up to 8 accounts."))
         serializer.save(owner=user)

@@ -6,11 +6,12 @@ from django.conf import settings
 from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.bookings.models import Booking
 from apps.memberships.models import Subscription
-from apps.notifications.services import notify
+from apps.notifications.services import money, notify, word
 
 from . import chapa
 from .models import Payment
@@ -75,20 +76,20 @@ def _no_open_transfer(purpose, booking=None, subscription=None):
 
     if ManualPayment.objects.filter(purpose=purpose, booking=booking, subscription=subscription,
                                     status__in=ManualPayment.OPEN_STATUSES).exists():
-        raise ValidationError("Your bank transfer for this is still being checked. "
-                              "Please wait for the result before paying again.")
+        raise ValidationError(gettext("Your bank transfer for this is still being checked. "
+                              "Please wait for the result before paying again."))
 
 
 def checkout_booking_fee(booking, user, app=False, request=None):
     """Pay the booking fee after the professional accepted: booked as soon as Chapa confirms the payment."""
     if user != booking.customer:
-        raise PermissionDenied("Only the customer can pay the booking fee.")
+        raise PermissionDenied(gettext("Only the customer can pay the booking fee."))
     if booking.status == Booking.Status.PENDING:
-        raise ValidationError("You can pay once the professional accepts your request.")
+        raise ValidationError(gettext("You can pay once the professional accepts your request."))
     if booking.status != Booking.Status.AWAITING_PAYMENT or booking.fee_status != Booking.FeeStatus.UNPAID:
-        raise ValidationError("This booking doesn't need a booking fee payment.")
+        raise ValidationError(gettext("This booking doesn't need a booking fee payment."))
     if booking.commission_amount <= 0:
-        raise ValidationError("This booking has no booking fee.")
+        raise ValidationError(gettext("This booking has no booking fee."))
     _no_open_transfer(Payment.Purpose.BOOKING_FEE, booking=booking)
     payment = Payment.objects.create(user=user, purpose=Payment.Purpose.BOOKING_FEE, booking=booking,
                                      amount=booking.commission_amount)
@@ -107,17 +108,17 @@ def checkout_booking(booking, user, app=False, request=None):
     from apps.bookings.models import BookingSettings
 
     if user != booking.customer:
-        raise PermissionDenied("Only the customer can pay for this booking.")
+        raise PermissionDenied(gettext("Only the customer can pay for this booking."))
     if booking.status not in (Booking.Status.PAYMENT_DUE, Booking.Status.COMPLETED):
-        raise ValidationError("You can pay once the professional marks the job as done.")
+        raise ValidationError(gettext("You can pay once the professional marks the job as done."))
     if booking.payment_status == Booking.PaymentStatus.PAID:
-        raise ValidationError("This booking is already paid.")
+        raise ValidationError(gettext("This booking is already paid."))
     if not BookingSettings.load().allow_chapa_balance:
-        raise ValidationError("Online payment of the rest is turned off. Please pay the professional in cash.")
+        raise ValidationError(gettext("Online payment of the rest is turned off. Please pay the professional in cash."))
     _no_open_transfer(Payment.Purpose.BOOKING, booking=booking)
     amount = booking.balance_due
     if amount <= 0:
-        raise ValidationError("Nothing left to pay.")
+        raise ValidationError(gettext("Nothing left to pay."))
     subaccount = payee_subaccount(booking)
     payment = Payment.objects.create(user=user, purpose=Payment.Purpose.BOOKING, booking=booking, amount=amount,
                                      subaccount_id=subaccount)
@@ -127,11 +128,11 @@ def checkout_booking(booking, user, app=False, request=None):
 
 def checkout_subscription(subscription, user, app=False, request=None):
     if subscription.user_id != user.id:
-        raise PermissionDenied("This membership belongs to another account.")
+        raise PermissionDenied(gettext("This membership belongs to another account."))
     if subscription.status != Subscription.Status.PENDING_PAYMENT:
-        raise ValidationError("This membership is not waiting for payment.")
+        raise ValidationError(gettext("This membership is not waiting for payment."))
     if subscription.amount <= 0:
-        raise ValidationError("Free plans don't need payment.")
+        raise ValidationError(gettext("Free plans don't need payment."))
     _no_open_transfer(Payment.Purpose.SUBSCRIPTION, subscription=subscription)
     payment = Payment.objects.create(user=user, purpose=Payment.Purpose.SUBSCRIPTION, subscription=subscription,
                                      amount=subscription.amount)
@@ -215,17 +216,18 @@ def _apply_success(payment):
             from apps.bookings.services import complete_if_paid
 
             completed = complete_if_paid(booking, payment.user)  # job done + fully paid → completed
+            params = {"customer": booking.customer.full_name, "amount": money(payment.amount), "ref": booking.reference}
             notify(booking.worker.user, "Payment received",
-                   f"{booking.customer.full_name} paid {payment.amount} ETB for {booking.reference}."
-                   + (" The booking is completed." if completed else ""),
-                   kind="booking", data={"booking_id": booking.id})
+                   "%(customer)s paid %(amount)s for %(ref)s. The booking is completed." if completed
+                   else "%(customer)s paid %(amount)s for %(ref)s.",
+                   kind="booking", data={"booking_id": booking.id}, params=params)
             notify(booking.customer, "Payment successful",
-                   f"Your payment for {booking.reference} was received."
-                   + (" The booking is completed – please rate your professional." if completed else ""),
-                   kind="booking", data={"booking_id": booking.id})
+                   "Your payment for %(ref)s was received. The booking is completed – please rate your professional."
+                   if completed else "Your payment for %(ref)s was received.",
+                   kind="booking", data={"booking_id": booking.id}, params=params)
     elif payment.subscription_id:
         sub = payment.subscription
         if sub.status != Subscription.Status.ACTIVE:
             sub.activate(payment_method="manual" if payment.provider == "manual" else "chapa")
-            notify(sub.user, "Membership activated", f"Your {sub.plan.name} membership is now active.",
-                   kind="membership", data={"subscription_id": sub.id})
+            notify(sub.user, "Membership activated", "Your %(plan)s membership is now active.",
+                   kind="membership", data={"subscription_id": sub.id}, params={"plan": word(sub.plan.name)})

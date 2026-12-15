@@ -16,6 +16,7 @@ from apps.bookings import services as booking_services
 from apps.bookings.models import Booking
 from apps.core.tests_utils import PlatformTestCase
 from apps.notifications.models import Notification
+from apps.notifications.services import localized, user_language
 
 from . import receipts
 from .models import ManualPayment, Payment, PaymentAccount
@@ -191,7 +192,8 @@ class ManualPaymentTests(PlatformTestCase):
         mp_id = res.data["id"]
         res = self.client.post(f"/api/v1/manual-payments/{mp_id}/reject/", {"reason": "No money arrived"})
         self.assertEqual(res.data["status"], "rejected")
-        self.assertTrue(Notification.objects.filter(recipient=self.customer, title="Payment not confirmed").exists())
+        title = localized(user_language(self.customer), "Payment not confirmed")  # in the customer's language
+        self.assertTrue(Notification.objects.filter(recipient=self.customer, title=title).exists())
         res = self.send(bid, self.degaf_cbe, proof="FT24123ABCD8")  # can send again after a rejection
         self.assertEqual(res.status_code, 201)
 
@@ -257,8 +259,8 @@ class ManualPaymentTests(PlatformTestCase):
             res = self.send(bid, account, purpose="booking", proof="DSH123456789")
         self.assertEqual(calls[0]["url"], "https://receipt.dashensuperapp.com/receipt/DSH123456789")
         self.assertEqual(res.data["status"], "verified", res.data["checks"])
-        self.assertTrue(Notification.objects.filter(recipient=self.worker.user,
-                                                    title="Did you receive this payment?").exists())
+        title = localized(user_language(self.worker.user), "Did you receive this payment?")
+        self.assertTrue(Notification.objects.filter(recipient=self.worker.user, title=title).exists())
         self.login(self.customer)
         self.assertEqual(self.client.post(f"/api/v1/manual-payments/{res.data['id']}/confirm/").status_code, 403)
         self.login(self.worker.user)

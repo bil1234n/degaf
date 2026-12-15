@@ -16,6 +16,8 @@ class ServiceCategory(TimeStampedModel):
 
     name = models.CharField(max_length=80, unique=True)
     name_am = models.CharField("Name (Amharic)", max_length=80, blank=True)
+    name_om = models.CharField("Name (Afaan Oromo)", max_length=80, blank=True)
+    name_ar = models.CharField("Name (Arabic)", max_length=80, blank=True)
     slug = models.SlugField(max_length=90, unique=True, blank=True)
     description = models.CharField(max_length=255, blank=True)
     icon = models.CharField(max_length=50, default="briefcase-outline", help_text="Ionicons icon name used by the app")

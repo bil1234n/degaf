@@ -1,0 +1,1238 @@
+msgid ""
+msgstr "Project-Id-Version: Degaf 1.0\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Customer"
+msgstr "عميل"
+
+msgid "Worker / Professional"
+msgstr "محترف"
+
+msgid "Agency / Company"
+msgstr "وكالة / شركة"
+
+msgid "Platform Admin"
+msgstr "مسؤول المنصة"
+
+msgid "Pending review"
+msgstr "بانتظار المراجعة"
+
+msgid "Verified"
+msgstr "موثّق"
+
+msgid "Rejected"
+msgstr "مرفوض"
+
+msgid "Agency"
+msgstr "وكالة"
+
+msgid "Company"
+msgstr "شركة"
+
+msgid "Agency invited worker"
+msgstr "دعت الوكالة المحترف"
+
+msgid "Worker requested to join"
+msgstr "طلب المحترف الانضمام"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Accepted"
+msgstr "مقبول"
+
+msgid "Declined"
+msgstr "مرفوض"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Requested"
+msgstr "مطلوب"
+
+msgid "Accepted · awaiting booking fee"
+msgstr "مقبول · بانتظار رسوم الحجز"
+
+msgid "Booked"
+msgstr "محجوز"
+
+msgid "On the way"
+msgstr "في الطريق"
+
+msgid "Arrived"
+msgstr "وصل"
+
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+msgid "Job done · payment due"
+msgstr "اكتمل العمل · الدفع مستحق"
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Disputed"
+msgstr "متنازع عليه"
+
+msgid "No fee"
+msgstr "بدون رسوم"
+
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+msgid "Paid"
+msgstr "مدفوع"
+
+msgid "Refund due"
+msgstr "مستحق الاسترداد"
+
+msgid "Refunded"
+msgstr "تم الاسترداد"
+
+msgid "Not needed"
+msgstr "غير مطلوب"
+
+msgid "Due to the professional"
+msgstr "مستحق للمحترف"
+
+msgid "Paid out"
+msgstr "تم الصرف"
+
+msgid "Sent by Chapa split"
+msgstr "أُرسل عبر تقسيم Chapa"
+
+msgid "Cash"
+msgstr "نقدًا"
+
+msgid "Bank transfer"
+msgstr "تحويل بنكي"
+
+msgid "Worker"
+msgstr "محترف"
+
+msgid "Admin"
+msgstr "المسؤول"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "The work isn't done or isn't finished"
+msgstr "لم يُنجز العمل أو لم يكتمل"
+
+msgid "Poor quality work"
+msgstr "جودة العمل سيئة"
+
+msgid "The professional didn't come or was very late"
+msgstr "لم يحضر المحترف أو تأخر كثيرًا"
+
+msgid "Disagreement about the price"
+msgstr "خلاف على السعر"
+
+msgid "The customer hasn't paid"
+msgstr "لم يدفع العميل"
+
+msgid "The professional can't come any more"
+msgstr "لم يعد بإمكان المحترف الحضور"
+
+msgid "Damage, theft or a safety problem"
+msgstr "ضرر أو سرقة أو مشكلة تتعلق بالسلامة"
+
+msgid "Rude or unprofessional behaviour"
+msgstr "سلوك غير لائق أو غير مهني"
+
+msgid "Something else"
+msgstr "شيء آخر"
+
+msgid "I changed my mind / don't need it any more"
+msgstr "غيّرت رأيي / لم أعد بحاجة إليه"
+
+msgid "I found someone else"
+msgstr "وجدت شخصًا آخر"
+
+msgid "The professional is late or not answering"
+msgstr "المحترف متأخر أو لا يرد"
+
+msgid "I booked by mistake (wrong time or place)"
+msgstr "حجزت بالخطأ (وقت أو مكان خاطئ)"
+
+msgid "I'm busy / not available at that time"
+msgstr "أنا مشغول / غير متاح في ذلك الوقت"
+
+msgid "The place is too far"
+msgstr "المكان بعيد جدًا"
+
+msgid "This isn't a job I do"
+msgstr "هذا ليس عملًا أقوم به"
+
+msgid "The price doesn't work"
+msgstr "السعر غير مناسب"
+
+msgid "Driving"
+msgstr "بالسيارة"
+
+msgid "Walking"
+msgstr "سيرًا على الأقدام"
+
+msgid "Free"
+msgstr "مجاني"
+
+msgid "Workers"
+msgstr "المحترفون"
+
+msgid "Agencies & Companies"
+msgstr "الوكالات والشركات"
+
+msgid "Pending payment"
+msgstr "بانتظار الدفع"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Expired"
+msgstr "منتهي"
+
+msgid "Monthly"
+msgstr "شهري"
+
+msgid "Yearly"
+msgstr "سنوي"
+
+msgid "Booking"
+msgstr "حجز"
+
+msgid "Review"
+msgstr "تقييم"
+
+msgid "Membership"
+msgstr "العضوية"
+
+msgid "Verification"
+msgstr "التوثيق"
+
+msgid "Commercial Bank of Ethiopia (CBE)"
+msgstr "البنك التجاري الإثيوبي (CBE)"
+
+msgid "Dashen Bank"
+msgstr "بنك داشن"
+
+msgid "Bank of Abyssinia"
+msgstr "بنك أبيسينيا"
+
+msgid "Awash Bank"
+msgstr "بنك أواش"
+
+msgid "Zemen Bank"
+msgstr "بنك زمن"
+
+msgid "Amhara Bank"
+msgstr "بنك أمهرة"
+
+msgid "Cooperative Bank of Oromia (COOPay)"
+msgstr "البنك التعاوني لأوروميا (COOPay)"
+
+msgid "Oromia Bank"
+msgstr "بنك أوروميا"
+
+msgid "Berhan Bank"
+msgstr "بنك برهان"
+
+msgid "Abay Bank"
+msgstr "بنك أباي"
+
+msgid "Ahadu Bank"
+msgstr "بنك أحادو"
+
+msgid "ZamZam Bank"
+msgstr "بنك زمزم"
+
+msgid "Siinqee Bank"
+msgstr "بنك سينقي"
+
+msgid "Other bank"
+msgstr "بنك آخر"
+
+msgid "Booking fee"
+msgstr "رسوم الحجز"
+
+msgid "Job payment (rest)"
+msgstr "دفعة العمل (المتبقي)"
+
+msgid "Membership payment"
+msgstr "دفعة العضوية"
+
+msgid "Successful"
+msgstr "ناجحة"
+
+msgid "Failed"
+msgstr "فشلت"
+
+msgid "Checking with the bank"
+msgstr "جارٍ التحقق مع البنك"
+
+msgid "Verified – waiting for the receiver"
+msgstr "تم التحقق – بانتظار المستلم"
+
+msgid "Needs a manual check"
+msgstr "يحتاج إلى تحقق يدوي"
+
+msgid "Check failed"
+msgstr "فشل التحقق"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Skilled (no formal certificate)"
+msgstr "ماهر (بدون شهادة رسمية)"
+
+msgid "Short training certificate"
+msgstr "شهادة تدريب قصير"
+
+msgid "TVET / Vocational certificate"
+msgstr "شهادة تدريب مهني وتقني"
+
+msgid "Diploma"
+msgstr "دبلوم"
+
+msgid "Bachelor's degree"
+msgstr "درجة البكالوريوس"
+
+msgid "Master's degree or higher"
+msgstr "ماجستير أو أعلى"
+
+msgid "Independent"
+msgstr "مستقل"
+
+msgid "Under an agency"
+msgstr "تابع لوكالة"
+
+msgid "Under a company"
+msgstr "تابع لشركة"
+
+msgid "per hour"
+msgstr "في الساعة"
+
+msgid "per day"
+msgstr "في اليوم"
+
+msgid "per job"
+msgstr "لكل عمل"
+
+msgid "Unverified"
+msgstr "غير موثّق"
+
+msgid "University degree"
+msgstr "شهادة جامعية"
+
+msgid "Certificate (TVET / COC)"
+msgstr "شهادة (TVET / COC)"
+
+msgid "Training / Course"
+msgstr "تدريب / دورة"
+
+msgid "Professional / Driving license"
+msgstr "رخصة مهنية / رخصة قيادة"
+
+msgid "Award / Recognition"
+msgstr "جائزة / تقدير"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Starter"
+msgstr "الأساسية"
+
+msgid "Silver"
+msgstr "الفضية"
+
+msgid "Gold"
+msgstr "الذهبية"
+
+msgid "Platinum"
+msgstr "البلاتينية"
+
+msgid "Agency Starter"
+msgstr "الأساسية للوكالات"
+
+msgid "Agency Business"
+msgstr "التجارية للوكالات"
+
+msgid "Enterprise"
+msgstr "المؤسسية"
+
+msgid "Get discovered and start earning"
+msgstr "اجعل العملاء يجدونك وابدأ الكسب"
+
+msgid "For growing professionals"
+msgstr "للمحترفين الذين يتطورون"
+
+msgid "Stand out from the crowd"
+msgstr "تميّز عن الآخرين"
+
+msgid "Top professionals, top results"
+msgstr "أفضل المحترفين، أفضل النتائج"
+
+msgid "List your agency and up to 5 workers"
+msgstr "أدرج وكالتك وما يصل إلى 5 محترفين"
+
+msgid "Grow your team on the platform"
+msgstr "نمِّ فريقك على المنصة"
+
+msgid "For companies at scale"
+msgstr "للشركات الكبيرة"
+
+msgid "Public professional profile"
+msgstr "ملف مهني يراه الجميع"
+
+msgid "Up to 3 active jobs"
+msgstr "حتى 3 أعمال نشطة"
+
+msgid "1 service category"
+msgstr "فئة خدمة واحدة"
+
+msgid "Customer ratings & reviews"
+msgstr "تقييمات ومراجعات العملاء"
+
+msgid "Everything in Starter"
+msgstr "كل ما في العضوية الأساسية"
+
+msgid "Up to 8 active jobs"
+msgstr "حتى 8 أعمال نشطة"
+
+msgid "3 service categories"
+msgstr "3 فئات خدمات"
+
+msgid "12% commission"
+msgstr "عمولة 12%"
+
+msgid "Search ranking boost"
+msgstr "ترتيب أعلى في نتائج البحث"
+
+msgid "Everything in Silver"
+msgstr "كل ما في العضوية الفضية"
+
+msgid "Featured on home screen"
+msgstr "الظهور المميز في الصفحة الرئيسية"
+
+msgid "Priority verification"
+msgstr "توثيق بأولوية"
+
+msgid "9% commission"
+msgstr "عمولة 9%"
+
+msgid "Performance analytics"
+msgstr "تحليلات الأداء"
+
+msgid "Everything in Gold"
+msgstr "كل ما في العضوية الذهبية"
+
+msgid "Unlimited jobs & categories"
+msgstr "أعمال وفئات غير محدودة"
+
+msgid "6% commission"
+msgstr "عمولة 6%"
+
+msgid "Highest ranking boost"
+msgstr "أعلى ترتيب في البحث"
+
+msgid "Dedicated support"
+msgstr "دعم مخصص"
+
+msgid "Agency profile page"
+msgstr "صفحة ملف الوكالة"
+
+msgid "Up to 5 workers"
+msgstr "حتى 5 محترفين"
+
+msgid "Booking dashboard"
+msgstr "لوحة الحجوزات"
+
+msgid "Up to 50 workers"
+msgstr "حتى 50 محترفًا"
+
+msgid "Featured agency listing"
+msgstr "إدراج مميز للوكالة"
+
+msgid "10% commission"
+msgstr "عمولة 10%"
+
+msgid "Team analytics"
+msgstr "تحليلات الفريق"
+
+msgid "Unlimited workers"
+msgstr "عدد غير محدود من المحترفين"
+
+msgid "7% commission"
+msgstr "عمولة 7%"
+
+msgid "Account manager"
+msgstr "مدير حساب مخصص"
+
+msgid "Priority support"
+msgstr "دعم بأولوية"
+
+msgid "Interior & exterior painting, finishing"
+msgstr "طلاء داخلي وخارجي وتشطيبات"
+
+msgid "Car, motorcycle and engine repair"
+msgstr "إصلاح السيارات والدراجات النارية والمحركات"
+
+msgid "Delivery, errands and courier rides"
+msgstr "توصيل الطلبات وقضاء المشاوير والبريد السريع"
+
+msgid "Event, wedding and home decoration"
+msgstr "تزيين المناسبات والأعراس والمنازل"
+
+msgid "Events, portraits, products"
+msgstr "المناسبات والصور الشخصية والمنتجات"
+
+msgid "Event filming and editing"
+msgstr "تصوير المناسبات بالفيديو والمونتاج"
+
+msgid "Child care at home, full or part time"
+msgstr "رعاية الأطفال في المنزل بدوام كامل أو جزئي"
+
+msgid "Wiring, installation and repairs"
+msgstr "تمديدات كهربائية وتركيب وإصلاح"
+
+msgid "Pipes, sanitary and water systems"
+msgstr "الأنابيب والأدوات الصحية وأنظمة المياه"
+
+msgid "Furniture, doors, wood works"
+msgstr "الأثاث والأبواب والأعمال الخشبية"
+
+msgid "Home, office and post-construction cleaning"
+msgstr "تنظيف المنازل والمكاتب وما بعد البناء"
+
+msgid "Private lessons for all grades"
+msgstr "دروس خصوصية لجميع المراحل"
+
+msgid "Hair, makeup and beauty services"
+msgstr "خدمات الشعر والمكياج والتجميل"
+
+msgid "Private, family and event drivers"
+msgstr "سائقون خاصون وللعائلات والمناسبات"
+
+msgid "Weddings, parties and corporate events"
+msgstr "الأعراس والحفلات وفعاليات الشركات"
+
+msgid "Dish installation and TV repair"
+msgstr "تركيب الأطباق اللاقطة وإصلاح التلفزيون"
+
+msgid "An account with this email already exists."
+msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل."
+
+msgid "Invalid phone/email or password."
+msgstr "رقم الهاتف/البريد الإلكتروني أو كلمة المرور غير صحيحة."
+
+msgid "Current password is incorrect."
+msgstr "كلمة المرور الحالية غير صحيحة."
+
+msgid "Agency or company name is required."
+msgstr "اسم الوكالة أو الشركة مطلوب."
+
+msgid "Agency verified"
+msgstr "تم توثيق الوكالة"
+
+msgid "%(agency)s is now a verified agency."
+msgstr "أصبحت %(agency)s وكالة موثّقة."
+
+msgid "Agency invitation"
+msgstr "دعوة من وكالة"
+
+msgid "%(agency)s invited you to join their team."
+msgstr "دعتك %(agency)s للانضمام إلى فريقها."
+
+msgid "Agency update"
+msgstr "تحديث من الوكالة"
+
+msgid "You are no longer listed under %(agency)s."
+msgstr "لم تعد مدرجًا ضمن %(agency)s."
+
+msgid "New join request"
+msgstr "طلب انضمام جديد"
+
+msgid "%(name)s wants to join %(agency)s."
+msgstr "يريد %(name)s الانضمام إلى %(agency)s."
+
+msgid "Invitation accepted"
+msgstr "تم قبول الدعوة"
+
+msgid "%(name)s accepted the agency invitation."
+msgstr "قبل %(name)s دعوة الوكالة."
+
+msgid "Invitation declined"
+msgstr "تم رفض الدعوة"
+
+msgid "%(name)s declined the agency invitation."
+msgstr "رفض %(name)s دعوة الوكالة."
+
+msgid "You do not own an agency."
+msgstr "ليست لديك وكالة."
+
+msgid "This worker is already part of your agency."
+msgstr "هذا المحترف عضو في وكالتك بالفعل."
+
+msgid "An invitation is already pending for this worker."
+msgstr "توجد دعوة معلّقة لهذا المحترف بالفعل."
+
+msgid "Only workers can request to join an agency."
+msgstr "يمكن للمحترفين فقط طلب الانضمام إلى وكالة."
+
+msgid "You already have a pending request with this agency."
+msgstr "لديك طلب معلّق لدى هذه الوكالة بالفعل."
+
+msgid "Only the invited worker can respond."
+msgstr "يمكن للمحترف المدعو فقط الرد."
+
+msgid "Only the agency owner can respond."
+msgstr "يمكن لصاحب الوكالة فقط الرد."
+
+msgid "Your plan allows up to %(n)s workers. Upgrade to add more."
+msgstr "تسمح خطتك بما يصل إلى %(n)s من المحترفين. قم بالترقية لإضافة المزيد."
+
+msgid "The date cannot be in the past."
+msgstr "لا يمكن أن يكون التاريخ في الماضي."
+
+msgid "Choose a date within the next four months."
+msgstr "اختر تاريخًا خلال الأشهر الأربعة القادمة."
+
+msgid "Must be greater than zero."
+msgstr "يجب أن تكون القيمة أكبر من صفر."
+
+msgid "Show where the job is: use your location or pick it on the map."
+msgstr "حدّد مكان العمل: استخدم موقعك أو اختره على الخريطة."
+
+msgid "Choose a date, or book for now."
+msgstr "اختر تاريخًا، أو احجز للآن."
+
+msgid "That time has already passed today."
+msgstr "لقد مضى ذلك الوقت اليوم."
+
+msgid "Explain what happened (at least %(n)s characters)."
+msgstr "اشرح ما حدث (%(n)s أحرف على الأقل)."
+
+msgid "New job request"
+msgstr "طلب عمل جديد"
+
+msgid "%(customer)s needs “%(title)s” (%(when)s). Accept to let them book you."
+msgstr "يحتاج %(customer)s إلى “%(title)s” (%(when)s). اقبل الطلب ليتمكن من حجزك."
+
+msgid "You're booked"
+msgstr "تم حجزك"
+
+msgid "%(customer)s paid the booking fee for “%(title)s” (%(when)s). You can now see the exact place and call them."
+msgstr "دفع %(customer)s رسوم الحجز لـ“%(title)s” (%(when)s). يمكنك الآن رؤية المكان بالتحديد والاتصال به."
+
+msgid "Booking confirmed"
+msgstr "تم تأكيد الحجز"
+
+msgid "%(pro)s is booked for “%(title)s”. You can call them now."
+msgstr "تم حجز %(pro)s لـ“%(title)s”. يمكنك الاتصال به الآن."
+
+msgid "Booking fee refunded"
+msgstr "تم استرداد رسوم الحجز"
+
+msgid "%(amount)s for %(ref)s is on its way back to you."
+msgstr "يجري إرجاع مبلغ %(amount)s الخاص بـ%(ref)s إليك."
+
+msgid "Payment confirmed – booking completed"
+msgstr "تم تأكيد الدفع – اكتمل الحجز"
+
+msgid "Payment recorded"
+msgstr "تم تسجيل الدفع"
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you! Please rate your professional."
+msgstr "أكّد %(pro)s دفعتك الخاصة بـ%(ref)s. شكرًا لك! يرجى تقييم المحترف."
+
+msgid "%(pro)s confirmed your payment for %(ref)s. Thank you!"
+msgstr "أكّد %(pro)s دفعتك الخاصة بـ%(ref)s. شكرًا لك!"
+
+msgid "New request for your team"
+msgstr "طلب جديد لفريقك"
+
+msgid "%(pro)s: “%(title)s” (%(when)s)."
+msgstr "%(pro)s: “%(title)s” (%(when)s)."
+
+msgid "New booking for your team"
+msgstr "حجز جديد لفريقك"
+
+msgid "Request expired"
+msgstr "انتهت صلاحية الطلب"
+
+msgid "The booking fee for “%(title)s” wasn't paid in time, so the request was closed."
+msgstr "لم تُدفع رسوم الحجز لـ“%(title)s” في الوقت المحدد، لذا أُغلق الطلب."
+
+msgid "Customer didn't confirm"
+msgstr "لم يؤكد العميل"
+
+msgid "%(customer)s didn't pay the booking fee for “%(title)s”. You're free to take other jobs."
+msgstr "لم يدفع %(customer)s رسوم الحجز لـ“%(title)s”. يمكنك قبول أعمال أخرى."
+
+msgid "No answer yet"
+msgstr "لا يوجد رد بعد"
+
+msgid "%(pro)s didn't answer your request for “%(title)s”. Try another professional nearby."
+msgstr "لم يردّ %(pro)s على طلبك لـ“%(title)s”. جرّب محترفًا آخر قريبًا منك."
+
+msgid "Cash payment"
+msgstr "دفع نقدي"
+
+msgid "%(customer)s will pay %(amount)s in cash for %(ref)s. Confirm in the app when you receive it."
+msgstr "سيدفع %(customer)s مبلغ %(amount)s نقدًا مقابل %(ref)s. أكّد في التطبيق عند استلامه."
+
+msgid "Dispute resolved"
+msgstr "تمت تسوية النزاع"
+
+msgid "Booking accepted"
+msgstr "تم قبول الحجز"
+
+msgid "%(who)s accepted “%(title)s”."
+msgstr "قبل %(who)s “%(title)s”."
+
+msgid "Request accepted – book now"
+msgstr "تم قبول الطلب – احجز الآن"
+
+msgid "%(who)s accepted “%(title)s”. Pay the %(fee)s booking fee within %(minutes)s minutes to book them."
+msgstr "قبل %(who)s “%(title)s”. ادفع رسوم الحجز البالغة %(fee)s خلال %(minutes)s دقيقة لحجزه."
+
+msgid "%(who)s is on the way to you. Follow them live in the app."
+msgstr "%(who)s في الطريق إليك. تابعه مباشرة في التطبيق."
+
+msgid "Your professional has arrived"
+msgstr "وصل المحترف"
+
+msgid "%(who)s has arrived for “%(title)s”."
+msgstr "وصل %(who)s من أجل “%(title)s”."
+
+msgid "Booking declined"
+msgstr "تم رفض الحجز"
+
+msgid "%(who)s can't take “%(title)s”. Your booking fee will be refunded."
+msgstr "لا يستطيع %(who)s تولي “%(title)s”. ستُعاد إليك رسوم الحجز."
+
+msgid "%(who)s can't take “%(title)s”."
+msgstr "لا يستطيع %(who)s تولي “%(title)s”."
+
+msgid "Work started"
+msgstr "بدأ العمل"
+
+msgid "%(who)s has started “%(title)s”."
+msgstr "بدأ %(who)s “%(title)s”."
+
+msgid "Job done – please pay"
+msgstr "اكتمل العمل – يرجى الدفع"
+
+msgid "%(who)s finished “%(title)s”. Pay the remaining %(balance)s (cash or Chapa) to complete the booking."
+msgstr "أنهى %(who)s “%(title)s”. ادفع المبلغ المتبقي %(balance)s (نقدًا أو عبر Chapa) لإتمام الحجز."
+
+msgid "Job completed"
+msgstr "اكتمل العمل"
+
+msgid "“%(title)s” is complete. Please rate your professional."
+msgstr "اكتمل “%(title)s”. يرجى تقييم المحترف."
+
+msgid "Booking cancelled"
+msgstr "تم إلغاء الحجز"
+
+msgid "“%(title)s” was cancelled. The booking fee will be refunded."
+msgstr "تم إلغاء “%(title)s”. ستُعاد رسوم الحجز."
+
+msgid "“%(title)s” was cancelled."
+msgstr "تم إلغاء “%(title)s”."
+
+msgid "Problem reported"
+msgstr "تم الإبلاغ عن مشكلة"
+
+msgid "The professional reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "أبلغ المحترف عن مشكلة في “%(title)s”: %(reason)s. سيتواصل دعم Degaf معكما."
+
+msgid "The customer reported a problem with “%(title)s”: %(reason)s. Degaf support will contact you both."
+msgstr "أبلغ العميل عن مشكلة في “%(title)s”: %(reason)s. سيتواصل دعم Degaf معكما."
+
+msgid "Request cancelled"
+msgstr "تم إلغاء الطلب"
+
+msgid "%(customer)s cancelled the request for “%(title)s”."
+msgstr "ألغى %(customer)s طلب “%(title)s”."
+
+msgid "%(who)s can no longer take “%(title)s”."
+msgstr "لم يعد بإمكان %(who)s تولي “%(title)s”."
+
+msgid "Only customer accounts can book workers."
+msgstr "يمكن لحسابات العملاء فقط حجز المحترفين."
+
+msgid "You cannot book yourself."
+msgstr "لا يمكنك حجز نفسك."
+
+msgid "This professional is not accepting new bookings right now."
+msgstr "هذا المحترف لا يقبل حجوزات جديدة حاليًا."
+
+msgid "You are not part of this booking."
+msgstr "أنت لست طرفًا في هذا الحجز."
+
+msgid "This booking can't be changed that way any more. Pull down to refresh it."
+msgstr "لم يعد بالإمكان تغيير هذا الحجز بهذه الطريقة. اسحب للأسفل لتحديثه."
+
+msgid "The professional confirms cash payments when they receive the money."
+msgstr "يؤكد المحترف الدفعات النقدية عند استلامه المال."
+
+msgid "Payment is confirmed once the job is done."
+msgstr "يتم تأكيد الدفع بعد إنجاز العمل."
+
+msgid "This booking is already paid."
+msgstr "تم دفع هذا الحجز بالفعل."
+
+msgid "Online payments are confirmed automatically by Chapa. Use the 'Pay online' button instead."
+msgstr "تؤكد Chapa الدفعات الإلكترونية تلقائيًا. استخدم زر الدفع الإلكتروني بدلاً من ذلك."
+
+msgid "Only the customer chooses how to pay."
+msgstr "العميل وحده يختار طريقة الدفع."
+
+msgid "Cash payments are turned off. Please pay with Chapa."
+msgstr "الدفع النقدي متوقف. يرجى الدفع عبر Chapa."
+
+msgid "Online payment of the rest is turned off. Please pay in cash."
+msgstr "الدفع الإلكتروني للمبلغ المتبقي متوقف. يرجى الدفع نقدًا."
+
+msgid "Only the professional on this job shares their location."
+msgstr "يشارك المحترف المكلّف بهذا العمل فقط موقعه."
+
+msgid "Live location is only shared for active jobs."
+msgstr "تتم مشاركة الموقع المباشر للأعمال الجارية فقط."
+
+msgid "Only disputed bookings can be resolved."
+msgstr "يمكن تسوية الحجوزات المتنازع عليها فقط."
+
+msgid "Only Degaf staff can resolve disputes."
+msgstr "يمكن لفريق Degaf فقط تسوية النزاعات."
+
+msgid "Choose a reason from the list."
+msgstr "اختر سببًا من القائمة."
+
+msgid "Please explain in a few words."
+msgstr "يرجى التوضيح ببضع كلمات."
+
+msgid "Only the professional can do this."
+msgstr "يمكن للمحترف فقط القيام بذلك."
+
+msgid "Only the customer can do this."
+msgstr "يمكن للعميل فقط القيام بذلك."
+
+msgid "You can't do this on this booking."
+msgstr "لا يمكنك القيام بذلك في هذا الحجز."
+
+msgid "Unknown outcome."
+msgstr "نتيجة غير معروفة."
+
+msgid "Tell us why you're cancelling."
+msgstr "أخبرنا بسبب الإلغاء."
+
+msgid "Choose what went wrong."
+msgstr "اختر ما الذي حدث."
+
+msgid "Your plan allows %(n)s active jobs at a time. Complete a job or upgrade your membership."
+msgstr "تسمح خطتك بـ%(n)s من الأعمال النشطة في الوقت نفسه. أكمل عملاً أو قم بترقية عضويتك."
+
+msgid "A valid latitude and longitude are required."
+msgstr "يلزم إدخال خط عرض وخط طول صالحين."
+
+msgid "Your agency has no location yet."
+msgstr "لم يتم تحديد موقع لوكالتك بعد."
+
+msgid "Unknown location source."
+msgstr "مصدر موقع غير معروف."
+
+msgid "Memberships are available to workers and agencies only."
+msgstr "العضويات متاحة للمحترفين والوكالات فقط."
+
+msgid "This plan is not available for your account type."
+msgstr "هذه الخطة غير متاحة لنوع حسابك."
+
+msgid "Did you receive this payment?"
+msgstr "هل استلمت هذه الدفعة؟"
+
+msgid "Payment not confirmed"
+msgstr "لم يتم تأكيد الدفع"
+
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. You can send the proof again."
+msgstr "تعذّر على %(who)s تأكيد دفعتك البالغة %(amount)s: %(reason)s. يمكنك إرسال الإثبات مرة أخرى."
+
+msgid "Unknown payment."
+msgstr "دفعة غير معروفة."
+
+msgid "Paying by transfer is turned off. Please use Chapa."
+msgstr "الدفع بالتحويل متوقف. يرجى استخدام Chapa."
+
+msgid "You already sent a payment for this. Please wait until it is checked."
+msgstr "لقد أرسلت دفعة لهذا بالفعل. يرجى الانتظار حتى يتم التحقق منها."
+
+msgid "You can't re-check this payment."
+msgstr "لا يمكنك إعادة التحقق من هذه الدفعة."
+
+msgid "This payment is already settled."
+msgstr "تمت تسوية هذه الدفعة بالفعل."
+
+msgid "You already sent newer proof for this payment."
+msgstr "لقد أرسلت إثباتًا أحدث لهذه الدفعة بالفعل."
+
+msgid "Only the person who received the money can confirm it."
+msgstr "يمكن فقط لمستلم المال تأكيده."
+
+msgid "This payment was rejected."
+msgstr "تم رفض هذه الدفعة."
+
+msgid "The bank check is still running. Try again in a moment."
+msgstr "لا يزال التحقق البنكي جاريًا. حاول مرة أخرى بعد قليل."
+
+msgid "This is already paid another way (Chapa, cash or another transfer). If this money also arrived, send it back to the customer and mark this transfer as not received."
+msgstr "تم الدفع بالفعل بطريقة أخرى (Chapa أو نقدًا أو بتحويل آخر). إذا وصلك هذا المبلغ أيضًا، فأعده إلى العميل وضع علامة على هذا التحويل بأنه لم يُستلم."
+
+msgid "Only the person who should have received the money can reject it."
+msgstr "يمكن فقط لمن كان يُفترض أن يستلم المال رفضه."
+
+msgid "Only the customer can pay the booking fee."
+msgstr "يمكن للعميل فقط دفع رسوم الحجز."
+
+msgid "This booking doesn't need a booking fee payment."
+msgstr "هذا الحجز لا يتطلب دفع رسوم حجز."
+
+msgid "This booking has no booking fee."
+msgstr "لا توجد رسوم حجز لهذا الحجز."
+
+msgid "Only the customer can pay for this booking."
+msgstr "يمكن للعميل فقط الدفع مقابل هذا الحجز."
+
+msgid "You can pay once the professional marks the job as done."
+msgstr "يمكنك الدفع بعد أن يحدد المحترف أن العمل قد اكتمل."
+
+msgid "This membership belongs to another account."
+msgstr "هذه العضوية تابعة لحساب آخر."
+
+msgid "This membership is not waiting for payment."
+msgstr "هذه العضوية لا تنتظر الدفع."
+
+msgid "Choose the account you paid to."
+msgstr "اختر الحساب الذي دفعت إليه."
+
+msgid "Add the reference number, the receipt link or a screenshot of the receipt."
+msgstr "أضف الرقم المرجعي أو رابط الإيصال أو لقطة شاشة للإيصال."
+
+msgid "Tell the customer what is wrong."
+msgstr "أخبر العميل بما هو الخطأ."
+
+msgid "The file is too big (4 MB at most). Send a screenshot instead."
+msgstr "الملف كبير جدًا (4 ميغابايت كحد أقصى). أرسل لقطة شاشة بدلاً منه."
+
+msgid "Send a screenshot (JPG or PNG) or a PDF receipt."
+msgstr "أرسل لقطة شاشة (JPG أو PNG) أو إيصال PDF."
+
+msgid "This receipt link is from another bank than %(bank)s. Choose the account you really paid to."
+msgstr "رابط الإيصال هذا من بنك غير %(bank)s. اختر الحساب الذي دفعت إليه فعلًا."
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. The bank confirmed the receipt."
+msgstr "يقول %(payer)s إنه أرسل %(amount)s إلى حسابك في %(account)s (%(last4)s) مقابل %(ref)s. أكّد البنك صحة الإيصال."
+
+msgid "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. Please check your account."
+msgstr "يقول %(payer)s إنه أرسل %(amount)s إلى حسابك في %(account)s (%(last4)s) مقابل %(ref)s. يرجى التحقق من حسابك."
+
+msgid "Enter the account or wallet number using digits only."
+msgstr "أدخل رقم الحساب أو المحفظة باستخدام الأرقام فقط."
+
+msgid "Use digits only (account number, or phone number for a wallet)."
+msgstr "استخدم الأرقام فقط (رقم الحساب، أو رقم الهاتف للمحفظة)."
+
+msgid "Enter the bank's name."
+msgstr "أدخل اسم البنك."
+
+msgid "Enter the wallet's phone number, e.g. 0911223344."
+msgstr "أدخل رقم هاتف المحفظة، مثل 0911223344."
+
+msgid "Your bank transfer for this is still being checked. Please wait for the result before paying again."
+msgstr "لا يزال تحويلك البنكي لهذا قيد التحقق. يرجى انتظار النتيجة قبل الدفع مرة أخرى."
+
+msgid "You can pay once the professional accepts your request."
+msgstr "يمكنك الدفع بعد أن يقبل المحترف طلبك."
+
+msgid "Online payment of the rest is turned off. Please pay the professional in cash."
+msgstr "الدفع الإلكتروني للمبلغ المتبقي متوقف. يرجى الدفع للمحترف نقدًا."
+
+msgid "Nothing left to pay."
+msgstr "لا يوجد مبلغ متبقٍ للدفع."
+
+msgid "Free plans don't need payment."
+msgstr "الخطط المجانية لا تحتاج إلى دفع."
+
+msgid "Payment received"
+msgstr "تم استلام الدفعة"
+
+msgid "%(customer)s paid %(amount)s for %(ref)s. The booking is completed."
+msgstr "دفع %(customer)s مبلغ %(amount)s مقابل %(ref)s. اكتمل الحجز."
+
+msgid "%(customer)s paid %(amount)s for %(ref)s."
+msgstr "دفع %(customer)s مبلغ %(amount)s مقابل %(ref)s."
+
+msgid "Payment successful"
+msgstr "تم الدفع بنجاح"
+
+msgid "Your payment for %(ref)s was received. The booking is completed – please rate your professional."
+msgstr "تم استلام دفعتك الخاصة بـ%(ref)s. اكتمل الحجز – يرجى تقييم المحترف."
+
+msgid "Your payment for %(ref)s was received."
+msgstr "تم استلام دفعتك الخاصة بـ%(ref)s."
+
+msgid "Membership activated"
+msgstr "تم تفعيل العضوية"
+
+msgid "Your %(plan)s membership is now active."
+msgstr "عضويتك %(plan)s مفعّلة الآن."
+
+msgid "Only professionals and agencies receive payments."
+msgstr "يستلم المدفوعات المحترفون والوكالات فقط."
+
+msgid "You can add up to 8 accounts."
+msgstr "يمكنك إضافة ما يصل إلى 8 حسابات."
+
+msgid "No payment has been started for this membership."
+msgstr "لم تبدأ أي دفعة لهذه العضوية."
+
+msgid "Payment not completed yet."
+msgstr "لم تكتمل الدفعة بعد."
+
+msgid "This subscription cannot be cancelled."
+msgstr "لا يمكن إلغاء هذا الاشتراك."
+
+msgid "You can only review your own bookings."
+msgstr "يمكنك تقييم حجوزاتك فقط."
+
+msgid "You can rate the professional once the job is done."
+msgstr "يمكنك تقييم المحترف بعد إنجاز العمل."
+
+msgid "This booking has already been reviewed."
+msgstr "تم تقييم هذا الحجز بالفعل."
+
+msgid "Reviews must be left within %(n)s days of completion."
+msgstr "يجب ترك التقييم خلال %(n)s يومًا من إتمام العمل."
+
+msgid "New review"
+msgstr "تقييم جديد"
+
+msgid "You received a %(n)s★ review."
+msgstr "حصلت على تقييم %(n)s★."
+
+msgid "Only the reviewed professional can reply."
+msgstr "يمكن للمحترف الذي تم تقييمه فقط الرد."
+
+msgid "You're verified!"
+msgstr "تم توثيق حسابك!"
+
+msgid "Your profile now shows the verified badge."
+msgstr "يعرض ملفك الشخصي الآن شارة التوثيق."
+
+msgid "Credential approved"
+msgstr "تمت الموافقة على المؤهل"
+
+msgid "“%(title)s” has been verified."
+msgstr "تم توثيق “%(title)s”."
+
+msgid "Verification not approved"
+msgstr "لم تتم الموافقة على التوثيق"
+
+msgid "Please upload clearer documents."
+msgstr "يرجى رفع مستندات أوضح."
+
+msgid "Credential not approved"
+msgstr "لم تتم الموافقة على المؤهل"
+
+msgid "Document could not be verified."
+msgstr "تعذّر التحقق من المستند."
+
+msgid "Agency verification not approved"
+msgstr "لم تتم الموافقة على توثيق الوكالة"
+
+msgid "Please contact support."
+msgstr "يرجى التواصل مع الدعم."
+
+msgid "Account deletion request"
+msgstr "طلب حذف حساب"
+
+msgid "%(phone)s asked to delete their account on the website."
+msgstr "طلب %(phone)s حذف حسابه عبر الموقع الإلكتروني."
+
+msgid "Your plan allows %(n)s service categories. Upgrade your membership to list more."
+msgstr "تسمح خطتك بـ%(n)s من فئات الخدمات. قم بترقية عضويتك لإدراج المزيد."
+
+msgid "Worker profile not found."
+msgstr "لم يتم العثور على ملف المحترف."
+
+msgid "Request sent"
+msgstr "تم إرسال الطلب"
+
+msgid "Booking fee paid after cancellation – refund due"
+msgstr "دُفعت رسوم الحجز بعد الإلغاء – مستحقة الاسترداد"
+
+msgid "Fully paid – booking completed"
+msgstr "تم الدفع بالكامل – اكتمل الحجز"
+
+msgid "Waiting for the rest of the payment before the booking is completed"
+msgstr "بانتظار باقي الدفعة قبل إتمام الحجز"
+
+msgid "The booking fee was not paid in time."
+msgstr "لم تُدفع رسوم الحجز في الوقت المحدد."
+
+msgid "Booking fee not paid in time"
+msgstr "لم تُدفع رسوم الحجز في الوقت المحدد"
+
+msgid "The professional didn't answer in time."
+msgstr "لم يردّ المحترف في الوقت المحدد."
+
+msgid "No answer from the professional"
+msgstr "لا يوجد رد من المحترف"
+
+msgid "Cancelled after dispute review"
+msgstr "أُلغي بعد مراجعة النزاع"
+
+msgid "Cancelled by the professional"
+msgstr "ألغاه المحترف"
+
+msgid "Cancelled by the customer"
+msgstr "ألغاه العميل"
+
+msgid "Cancelled by Degaf"
+msgstr "ألغته Degaf"
+
+msgid "Paid after the booking was cancelled"
+msgstr "دُفع بعد إلغاء الحجز"
+
+msgid "Paid online via Chapa (%(ref)s)"
+msgstr "تم الدفع إلكترونيًا عبر Chapa (%(ref)s)"
+
+msgid "Booking fee paid (%(amount)s) – booked"
+msgstr "تم دفع رسوم الحجز (%(amount)s) – تم الحجز"
+
+msgid "Booking fee refunded (%(amount)s)"
+msgstr "تم استرداد رسوم الحجز (%(amount)s)"
+
+msgid "%(amount)s received (%(method)s)"
+msgstr "تم استلام %(amount)s (%(method)s)"
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is marked completed."
+msgstr "%(ref)s: تمت تسوية النزاع لصالح المحترف. تم تسجيل العمل كمكتمل."
+
+msgid "%(ref)s: Dispute resolved in favour of the professional. The job is done; the customer pays the remaining %(balance)s to complete the booking."
+msgstr "%(ref)s: تمت تسوية النزاع لصالح المحترف. اكتمل العمل؛ يدفع العميل المبلغ المتبقي %(balance)s لإتمام الحجز."
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled and the payment refunded."
+msgstr "%(ref)s: تمت تسوية النزاع لصالح العميل. أُلغي الحجز وتم استرداد المبلغ."
+
+msgid "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled."
+msgstr "%(ref)s: تمت تسوية النزاع لصالح العميل. أُلغي الحجز."
+
+msgid "Booking fee · %(ref)s – %(title)s"
+msgstr "رسوم الحجز · %(ref)s – %(title)s"
+
+msgid "%(plan)s membership (%(cycle)s)"
+msgstr "عضوية %(plan)s (%(cycle)s)"
+
+msgid "%(plan)s membership"
+msgstr "عضوية %(plan)s"
+
+msgid "a payment"
+msgstr "دفعة"
+
+msgid "Invalid request."
+msgstr "طلب غير صالح."
+
+msgid "Request failed."
+msgstr "فشل الطلب."
+
+msgid "Server error. Please try again."
+msgstr "خطأ في الخادم. يرجى المحاولة مرة أخرى."
+
+msgid "This field is required."
+msgstr "هذا الحقل مطلوب."
+
+msgid "This field may not be blank."
+msgstr "لا يمكن ترك هذا الحقل فارغًا."
+
+msgid "This field may not be null."
+msgstr "لا يمكن أن يكون هذا الحقل فارغًا."
+
+msgid "A valid integer is required."
+msgstr "يلزم إدخال عدد صحيح صالح."
+
+msgid "A valid number is required."
+msgstr "يلزم إدخال رقم صالح."
+
+msgid "Enter a valid email address."
+msgstr "أدخل عنوان بريد إلكتروني صالحًا."
+
+msgid "Not found."
+msgstr "غير موجود."
+
+msgid "Authentication credentials were not provided."
+msgstr "يرجى تسجيل الدخول أولاً."
+
+msgid "You do not have permission to perform this action."
+msgstr "ليس لديك إذن للقيام بهذا الإجراء."
+
+msgid "Request was throttled."
+msgstr "تم إرسال طلبات كثيرة جدًا."
+
+msgid "Expected available in {wait} second."
+msgstr "حاول مرة أخرى بعد {wait} ثانية."
+
+msgid "Expected available in {wait} seconds."
+msgstr "حاول مرة أخرى بعد {wait} ثانية."
+
+msgid "Invalid page."
+msgstr "صفحة غير صالحة."
+
+msgid "Ensure this field has no more than {max_length} characters."
+msgstr "تأكد من أن هذا الحقل لا يتجاوز {max_length} حرفًا."
+
+msgid "Ensure this field has at least {min_length} characters."
+msgstr "تأكد من أن هذا الحقل يحتوي على {min_length} أحرف على الأقل."
+
+msgid "Ensure this value is greater than or equal to {min_value}."
+msgstr "تأكد من أن هذه القيمة أكبر من أو تساوي {min_value}."
+
+msgid "Ensure this value is less than or equal to {max_value}."
+msgstr "تأكد من أن هذه القيمة أقل من أو تساوي {max_value}."
+
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" ليس خيارًا صالحًا."
+
+msgid "Date has wrong format. Use one of these formats instead: {format}."
+msgstr "صيغة التاريخ غير صحيحة. استخدم إحدى هذه الصيغ: {format}."
+
+msgid "Time has wrong format. Use one of these formats instead: {format}."
+msgstr "صيغة الوقت غير صحيحة. استخدم إحدى هذه الصيغ: {format}."
+
+msgid "The submitted data was not a file. Check the encoding type on the form."
+msgstr "البيانات المرسلة ليست ملفًا. يرجى المحاولة مرة أخرى."
+
+msgid "No file was submitted."
+msgstr "لم يتم إرسال أي ملف."
+
+msgid "The submitted file is empty."
+msgstr "الملف المرسل فارغ."
+
+msgid "Upload a valid image. The file you uploaded was either not an image or a corrupted image."
+msgstr "ارفع صورة صالحة. الملف الذي رفعته ليس صورة أو أنه تالف."
+
+msgid "A server error occurred."
+msgstr "حدث خطأ في الخادم."
+
+msgid "Given token not valid for any token type"
+msgstr "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى."
+
+msgid "Token is invalid or expired"
+msgstr "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى."
+
+msgid "No active account found with the given credentials"
+msgstr "لم يتم العثور على حساب نشط بهذه البيانات."
+
+msgid "User not found"
+msgstr "المستخدم غير موجود"
+
+msgid "User is inactive"
+msgstr "الحساب غير نشط"

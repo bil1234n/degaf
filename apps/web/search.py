@@ -72,7 +72,8 @@ USER_FIELDS = ("first_name", "last_name", "email", "city", "sub_city")
 USER_PHONES = ("phone",)
 
 WORKER_FIELDS = ("user__first_name", "user__last_name", "user__email", "headline", "primary_category__name",
-                 "primary_category__name_am", "agency__name", "city", "sub_city")
+                 "primary_category__name_am", "primary_category__name_om", "primary_category__name_ar", "agency__name",
+                 "city", "sub_city")
 WORKER_PHONES = ("user__phone",)
 
 AGENCY_FIELDS = ("name", "owner__first_name", "owner__last_name", "license_number", "tin_number", "email", "city",
@@ -81,7 +82,7 @@ AGENCY_PHONES = ("owner__phone", "phone")
 
 BOOKING_FIELDS = ("reference", "title", "address", "customer__first_name", "customer__last_name",
                   "worker__user__first_name", "worker__user__last_name", "category__name", "category__name_am",
-                  "agency__name")
+                  "category__name_om", "category__name_ar", "agency__name")
 BOOKING_PHONES = ("customer__phone", "worker__user__phone")
 
 PAYMENT_FIELDS = ("tx_ref", "provider_reference", "method", "user__first_name", "user__last_name",

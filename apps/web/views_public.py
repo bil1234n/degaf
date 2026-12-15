@@ -2,6 +2,7 @@ from django.db.models import Avg, Count, Q
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
+from django.utils.translation import gettext
 
 from apps.agencies.models import Agency
 from apps.bookings.models import Booking
@@ -38,7 +39,7 @@ def not_found(request, exception=None):
 
 def server_error(request):
     if request.path.startswith("/api/"):
-        return JsonResponse({"detail": "Server error. Please try again.", "code": "server_error"}, status=500)
+        return JsonResponse({"detail": gettext("Server error. Please try again."), "code": "server_error"}, status=500)
     return render(request, "web/error.html", {"code": 500, "title": "Something went wrong",
                   "message": "Our team has been notified. Please try again in a moment."}, status=500)
 
@@ -90,7 +91,7 @@ def delete_account_request(request):
             logging.getLogger("degaf.deletion").warning("Account deletion requested on the web for %s: %s",
                                                          phone, request.POST.get("reason", "")[:300])
             for admin in User.objects.filter(is_staff=True, is_active=True):
-                notify(admin, "Account deletion request", f"{phone} asked to delete their account on the website.",
-                       kind="system", data={"phone": phone})
+                notify(admin, "Account deletion request", "%(phone)s asked to delete their account on the website.",
+                       kind="system", data={"phone": phone}, params={"phone": phone})
             ctx["sent"] = True  # same answer whether or not the number exists (privacy)
     return _legal(request, "delete", "Delete your Degaf account", **ctx)

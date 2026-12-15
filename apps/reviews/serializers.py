@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework import serializers
 
 from apps.accounts.serializers import PublicUserSerializer
@@ -26,15 +27,15 @@ class ReviewSerializer(serializers.ModelSerializer):
     def validate_booking(self, booking):
         user = self.context["request"].user
         if booking.customer_id != user.id:
-            raise serializers.ValidationError("You can only review your own bookings.")
+            raise serializers.ValidationError(gettext("You can only review your own bookings."))
         if booking.status not in Booking.WORK_DONE_STATUSES:
-            raise serializers.ValidationError("You can rate the professional once the job is done.")
+            raise serializers.ValidationError(gettext("You can rate the professional once the job is done."))
         if Review.objects.filter(booking=booking).exists():
-            raise serializers.ValidationError("This booking has already been reviewed.")
+            raise serializers.ValidationError(gettext("This booking has already been reviewed."))
         window = settings.PLATFORM.get("REVIEW_WINDOW_DAYS") or 0
         done_at = booking.work_done_at or booking.completed_at
         if window and done_at and done_at < timezone.now() - timedelta(days=window):
-            raise serializers.ValidationError(f"Reviews must be left within {window} days of completion.")
+            raise serializers.ValidationError(gettext("Reviews must be left within %(n)s days of completion.") % {"n": window})
         return booking
 
     def create(self, validated):

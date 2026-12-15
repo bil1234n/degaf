@@ -48,6 +48,13 @@ class Banner(TimeStampedModel):
     subtitle_am = models.CharField(_("subtitle (Amharic)"), max_length=140, blank=True)
     cta_label = models.CharField(_("button text"), max_length=30, blank=True)
     cta_label_am = models.CharField(_("button text (Amharic)"), max_length=30, blank=True)
+    # Afaan Oromo and Arabic (optional; the English text shows when empty)
+    title_om = models.CharField(_("title (Afaan Oromo)"), max_length=80, blank=True)
+    title_ar = models.CharField(_("title (Arabic)"), max_length=80, blank=True)
+    subtitle_om = models.CharField(_("subtitle (Afaan Oromo)"), max_length=140, blank=True)
+    subtitle_ar = models.CharField(_("subtitle (Arabic)"), max_length=140, blank=True)
+    cta_label_om = models.CharField(_("button text (Afaan Oromo)"), max_length=30, blank=True)
+    cta_label_ar = models.CharField(_("button text (Arabic)"), max_length=30, blank=True)
     image = models.ImageField(_("image"), max_length=255, upload_to="banners/", null=True, blank=True,
                               help_text=_("Optional. Wide picture (about 1200×560). Without it, a branded design is used."))
     icon = models.CharField(_("icon"), max_length=50, default="sparkles", help_text=_("Ionicons name for the design"))
@@ -116,6 +123,8 @@ class AppRelease(models.Model):
     message = models.CharField(_("message (English)"), max_length=300, blank=True,
                                help_text=_("Optional. What's new, shown in the popup."))
     message_am = models.CharField(_("message (Amharic)"), max_length=300, blank=True)
+    message_om = models.CharField(_("message (Afaan Oromo)"), max_length=300, blank=True)
+    message_ar = models.CharField(_("message (Arabic)"), max_length=300, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey("accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
                                    related_name="+")
@@ -156,4 +165,5 @@ class AppRelease(models.Model):
         if update != self.Update.NONE and installed and version_tuple(installed) >= version_tuple(latest):
             update = self.Update.NONE  # already up to date
         return {"platform": "ios" if ios else "android", "latest_version": latest, "installed_version": installed or "",
-                "update": update, "store_url": url, "message": self.message, "message_am": self.message_am}
+                "update": update, "store_url": url, "message": self.message, "message_am": self.message_am,
+                "message_om": self.message_om, "message_ar": self.message_ar}

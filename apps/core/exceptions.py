@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 from rest_framework.views import exception_handler
 
@@ -25,11 +26,11 @@ def api_exception_handler(exc, context):
         first = next(iter(data.values()), "")
         if isinstance(first, list) and first:
             first = first[0]
-        message = str(first) if first else "Invalid request."
+        message = str(first) if first else gettext("Invalid request.")
     elif isinstance(data, list) and data:
         message, fields = str(data[0]), {}
     else:
-        message, fields = "Request failed.", {}
+        message, fields = gettext("Request failed."), {}
 
     response.data = {
         "detail": message,

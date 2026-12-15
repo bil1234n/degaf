@@ -2,6 +2,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework import serializers
 
 from apps.accounts.serializers import PublicUserSerializer
@@ -9,6 +10,7 @@ from apps.workers.models import ServiceCategory, WorkerProfile
 from apps.workers.serializers import ServiceCategorySerializer, WorkerListSerializer
 
 from .models import Booking, BookingEvent
+from .texts import shown
 
 
 class BookingEventSerializer(serializers.ModelSerializer):
@@ -17,6 +19,11 @@ class BookingEventSerializer(serializers.ModelSerializer):
     class Meta:
         model = BookingEvent
         fields = ("id", "from_status", "to_status", "actor_name", "note", "created_at")
+
+    def to_representation(self, event):
+        data = super().to_representation(event)
+        data["note"] = shown(data.get("note"))  # saved in English, shown in the app's language
+        return data
 
 
 class BookingSerializer(serializers.ModelSerializer):
@@ -75,6 +82,8 @@ class BookingSerializer(serializers.ModelSerializer):
         hidden = (viewer is not None and viewer.is_authenticated and viewer.pk != obj.customer_id
                   and not viewer.is_staff and obj.status not in Booking.LOCATION_STATUSES)
         data["location_exact"] = not hidden
+        if data.get("cancellation_reason"):
+            data["cancellation_reason"] = shown(data["cancellation_reason"])
         if hidden:
             data["address"] = data["area"]
             for key in ("latitude", "longitude"):
@@ -130,7 +139,7 @@ class BookingCreateSerializer(serializers.ModelSerializer):
         has_point = attrs.get("latitude") is not None and attrs.get("longitude") is not None
         address = (attrs.get("address") or "").strip()
         if not address and not has_point:
-            raise serializers.ValidationError({"address": "Show where the job is: use your location or pick it on the map."})
+            raise serializers.ValidationError({"address": gettext("Show where the job is: use your location or pick it on the map.")})
         if not address:
             area = nearest_area(attrs["latitude"], attrs["longitude"])
             address = f"Pinned on the map · {area}" if area else "Pinned on the map"
@@ -144,24 +153,24 @@ class BookingCreateSerializer(serializers.ModelSerializer):
         else:
             day = attrs.get("scheduled_date")
             if day is None:
-                raise serializers.ValidationError({"scheduled_date": "Choose a date, or book for now."})
+                raise serializers.ValidationError({"scheduled_date": gettext("Choose a date, or book for now.")})
             when = attrs.get("scheduled_time")
             if day == now.date() and when is not None and (now.hour * 60 + now.minute) - (when.hour * 60 + when.minute) > 10:
-                raise serializers.ValidationError({"scheduled_time": "That time has already passed today."})
+                raise serializers.ValidationError({"scheduled_time": gettext("That time has already passed today.")})
         return attrs
 
     def validate_scheduled_date(self, value):
         if value is None:
             return value
         if value < timezone.localdate():
-            raise serializers.ValidationError("The date cannot be in the past.")
+            raise serializers.ValidationError(gettext("The date cannot be in the past."))
         if value > timezone.localdate() + timedelta(days=120):
-            raise serializers.ValidationError("Choose a date within the next four months.")
+            raise serializers.ValidationError(gettext("Choose a date within the next four months."))
         return value
 
     def validate_estimated_units(self, value):
         if value <= 0:
-            raise serializers.ValidationError("Must be greater than zero.")
+            raise serializers.ValidationError(gettext("Must be greater than zero."))
         return value
 
 
@@ -191,7 +200,7 @@ class DisputeSerializer(serializers.Serializer):
         details = " ".join((attrs.get("details") or attrs.get("note") or "").split())
         if len(details) < DISPUTE_MIN_DETAILS:
             raise serializers.ValidationError(
-                {"details": f"Explain what happened (at least {DISPUTE_MIN_DETAILS} characters)."})
+                {"details": gettext("Explain what happened (at least %(n)s characters).") % {"n": DISPUTE_MIN_DETAILS}})
         return {"reason": attrs["reason"], "details": details}
 
 

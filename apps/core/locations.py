@@ -4,6 +4,7 @@ from decimal import Decimal
 from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from .geo import Source, area_centre, spread, valid_point
@@ -24,17 +25,17 @@ def apply_location(obj, source, latitude=None, longitude=None, save=True):
     if source in (Source.GPS, Source.MAP):
         point = valid_point(latitude, longitude)
         if not point:
-            raise ValidationError({"latitude": "A valid latitude and longitude are required."})
+            raise ValidationError({"latitude": gettext("A valid latitude and longitude are required.")})
         lat, lng = point
     elif source == Source.AGENCY:
         agency = obj.agency if is_worker else None
         if not agency or agency.latitude is None:
-            raise ValidationError({"location_source": "Your agency has no location yet."})
+            raise ValidationError({"location_source": gettext("Your agency has no location yet.")})
         lat, lng = float(agency.latitude), float(agency.longitude)
     elif source == Source.AREA:
         lat, lng = _area_point(obj, f"{'w' if is_worker else 'a'}{obj.pk}")
     else:
-        raise ValidationError({"location_source": "Unknown location source."})
+        raise ValidationError({"location_source": gettext("Unknown location source.")})
     obj.latitude, obj.longitude = _dec(lat), _dec(lng)
     obj.location_source = source
     obj.location_updated_at = timezone.now()

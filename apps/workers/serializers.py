@@ -1,3 +1,4 @@
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
@@ -13,8 +14,14 @@ class ServiceCategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ServiceCategory
-        fields = ("id", "name", "name_am", "slug", "description", "icon", "color", "image", "worker_count",
-                  "starting_price")
+        fields = ("id", "name", "name_am", "name_om", "name_ar", "slug", "description", "icon", "color", "image",
+                  "worker_count", "starting_price")
+
+    def to_representation(self, category):
+        data = super().to_representation(category)
+        if category.description:  # built-in descriptions are translated into the app's language
+            data["description"] = gettext(category.description)
+        return data
 
 
 class CredentialSerializer(serializers.ModelSerializer):
@@ -147,8 +154,8 @@ class WorkerProfileUpdateSerializer(serializers.ModelSerializer):
             limit = plan.max_categories if plan else 1
             if limit and len(categories) > limit:
                 raise serializers.ValidationError(
-                    {"categories": f"Your plan allows {limit} service categor{'y' if limit == 1 else 'ies'}. "
-                                   "Upgrade your membership to list more."}
+                    {"categories": gettext("Your plan allows %(n)s service categories. Upgrade your membership to "
+                                           "list more.") % {"n": limit}}
                 )
         primary = attrs.get("primary_category")
         if primary and categories is not None and primary not in categories:

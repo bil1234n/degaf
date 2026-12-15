@@ -22,7 +22,8 @@ class AgencyAdmin(admin.ModelAdmin):
             agency.verification_status = VerificationStatus.VERIFIED
             agency.verified_at = timezone.now()
             agency.save()
-            notify(agency.owner, "Agency verified", f"{agency.name} is now a verified agency.", kind="verification")
+            notify(agency.owner, "Agency verified", "%(agency)s is now a verified agency.", kind="verification",
+                   params={"agency": agency.name})
 
     @admin.action(description="Reject selected agencies")
     def reject(self, request, queryset):

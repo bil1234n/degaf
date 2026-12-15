@@ -15,11 +15,12 @@ from datetime import timedelta
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.bookings.models import Booking, BookingSettings
 from apps.memberships.models import Subscription
-from apps.notifications.services import notify
+from apps.notifications.services import money, notify, word
 
 from . import receipts
 from .models import ManualPayment, Payment, PaymentAccount
@@ -52,27 +53,27 @@ def target(user, purpose, booking=None, subscription=None):
     """Check the customer may pay this now; returns (amount, not_before) or raises ValidationError."""
     if purpose == P.BOOKING_FEE:
         if booking is None or user != booking.customer:
-            raise PermissionDenied("Only the customer can pay the booking fee.")
+            raise PermissionDenied(gettext("Only the customer can pay the booking fee."))
         if booking.status != Booking.Status.AWAITING_PAYMENT or booking.fee_status != Booking.FeeStatus.UNPAID:
-            raise ValidationError("This booking doesn't need a booking fee payment.")
+            raise ValidationError(gettext("This booking doesn't need a booking fee payment."))
         if booking.commission_amount <= 0:
-            raise ValidationError("This booking has no booking fee.")
+            raise ValidationError(gettext("This booking has no booking fee."))
         return booking.commission_amount, booking.accepted_at or booking.created_at
     if purpose == P.BOOKING:
         if booking is None or user != booking.customer:
-            raise PermissionDenied("Only the customer can pay for this booking.")
+            raise PermissionDenied(gettext("Only the customer can pay for this booking."))
         if booking.status not in (Booking.Status.PAYMENT_DUE, Booking.Status.COMPLETED):
-            raise ValidationError("You can pay once the professional marks the job as done.")
+            raise ValidationError(gettext("You can pay once the professional marks the job as done."))
         if booking.payment_status == Booking.PaymentStatus.PAID or booking.balance_due <= 0:
-            raise ValidationError("This booking is already paid.")
+            raise ValidationError(gettext("This booking is already paid."))
         return booking.balance_due, booking.created_at
     if purpose == P.SUBSCRIPTION:
         if subscription is None or subscription.user_id != user.id:
-            raise PermissionDenied("This membership belongs to another account.")
+            raise PermissionDenied(gettext("This membership belongs to another account."))
         if subscription.status != Subscription.Status.PENDING_PAYMENT or subscription.amount <= 0:
-            raise ValidationError("This membership is not waiting for payment.")
+            raise ValidationError(gettext("This membership is not waiting for payment."))
         return subscription.amount, subscription.created_at
-    raise ValidationError("Unknown payment.")
+    raise ValidationError(gettext("Unknown payment."))
 
 
 def options(user, purpose, booking=None, subscription=None):
@@ -138,24 +139,24 @@ def submit(user, purpose, account_id, proof_text="", receipt_url="", file=None, 
            subscription=None):
     """The customer sends the proof of a transfer. Checked right away; the receiver is asked to confirm."""
     if not enabled():
-        raise ValidationError("Paying by transfer is turned off. Please use Chapa.")
+        raise ValidationError(gettext("Paying by transfer is turned off. Please use Chapa."))
     amount, not_before = target(user, purpose, booking, subscription)
     payee = payee_for(purpose, booking)
     account = accounts_for(payee).filter(pk=account_id).first()
     if account is None:
-        raise ValidationError({"account": "Choose the account you paid to."})
+        raise ValidationError({"account": gettext("Choose the account you paid to.")})
     if ManualPayment.objects.filter(purpose=purpose, booking=booking, subscription=subscription,
                                     status__in=ManualPayment.OPEN_STATUSES).exists():
-        raise ValidationError("You already sent a payment for this. Please wait until it is checked.")
+        raise ValidationError(gettext("You already sent a payment for this. Please wait until it is checked."))
 
     url, reference = receipts.extract(f"{receipt_url} {proof_text}".strip(), account.provider)
     file_kind, file_hash, pdf_text = "", "", ""
     if file is not None:
         if file.size > MAX_FILE_BYTES:
-            raise ValidationError({"file": "The file is too big (4 MB at most). Send a screenshot instead."})
+            raise ValidationError({"file": gettext("The file is too big (4 MB at most). Send a screenshot instead.")})
         file_kind, ext = _file_kind(file)
         if not file_kind:
-            raise ValidationError({"file": "Send a screenshot (JPG or PNG) or a PDF receipt."})
+            raise ValidationError({"file": gettext("Send a screenshot (JPG or PNG) or a PDF receipt.")})
         file.name = f"receipt.{ext}"  # stored under a random name with the real type's extension
         file_hash = _sha256(file)
         if file_kind == "pdf" and not (url or reference):
@@ -163,11 +164,11 @@ def submit(user, purpose, account_id, proof_text="", receipt_url="", file=None, 
             url, reference = receipts.extract(pdf_text, account.provider)
     image_b64 = receipts.image_base64(file) if file_kind == "image" else ""
     if not (url or reference or file is not None):
-        raise ValidationError({"proof": "Add the reference number, the receipt link or a screenshot of the receipt."})
+        raise ValidationError({"proof": gettext("Add the reference number, the receipt link or a screenshot of the receipt.")})
     if url and receipts.provider_for_url(url) and receipts.provider_for_url(url) != account.provider \
             and account.provider != "other":
-        raise ValidationError({"proof": f"This receipt link is from another bank than {account.label}. "
-                                        "Choose the account you really paid to."})
+        raise ValidationError({"proof": gettext("This receipt link is from another bank than %(bank)s. "
+                                                "Choose the account you really paid to.") % {"bank": account.label}})
 
     mp = ManualPayment.objects.create(
         purpose=purpose, booking=booking, subscription=subscription, payer=user, payee=payee, account=account,
@@ -306,9 +307,9 @@ def refresh(mp):
 
 def recheck(mp, user):
     if not (user.is_staff or user == mp.payer):
-        raise PermissionDenied("You can't re-check this payment.")
+        raise PermissionDenied(gettext("You can't re-check this payment."))
     if mp.status in (MS.CONFIRMED, MS.REJECTED):
-        raise ValidationError("This payment is already settled.")
+        raise ValidationError(gettext("This payment is already settled."))
     if mp.status == MS.CHECKING and mp.verify_request_id:
         return refresh(mp)  # the bank is still on it: just ask for the answer
     if mp.status == MS.VERIFIED and not user.is_staff:
@@ -316,7 +317,7 @@ def recheck(mp, user):
     if mp.status == MS.FAILED and ManualPayment.objects.filter(
             purpose=mp.purpose, booking_id=mp.booking_id, subscription_id=mp.subscription_id,
             status__in=ManualPayment.OPEN_STATUSES).exclude(pk=mp.pk).exists():
-        raise ValidationError("You already sent newer proof for this payment.")
+        raise ValidationError(gettext("You already sent newer proof for this payment."))
     before = mp.status
     mp.status = MS.CHECKING
     mp.verify_request_id = ""
@@ -350,11 +351,13 @@ def can_confirm(mp, user):
 def _tell_receiver(mp):
     if mp.status not in (MS.VERIFIED, MS.REVIEW) or mp.payee_id is None:
         return  # Degaf's own payments wait in the console queue
-    checked = "The bank confirmed the receipt." if mp.status == MS.VERIFIED else "Please check your account."
-    notify(mp.payee, "Did you receive this payment?",
-           f"{mp.payer.full_name} says they sent {mp.amount} ETB to your {mp.account_label} "
-           f"({mp.account_number[-4:]}) for {mp.booking.reference if mp.booking_id else 'a payment'}. {checked}",
-           kind="booking", data={"booking_id": mp.booking_id, "manual_payment_id": mp.id})
+    body = ("%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. The bank confirmed the receipt."
+            if mp.status == MS.VERIFIED else
+            "%(payer)s says they sent %(amount)s to your %(account)s (%(last4)s) for %(ref)s. Please check your account.")
+    notify(mp.payee, "Did you receive this payment?", body,
+           kind="booking", data={"booking_id": mp.booking_id, "manual_payment_id": mp.id},
+           params={"payer": mp.payer.full_name, "amount": money(mp.amount), "account": mp.account_label,
+                   "last4": mp.account_number[-4:], "ref": mp.booking.reference if mp.booking_id else word("a payment")})
 
 
 @transaction.atomic
@@ -362,16 +365,16 @@ def confirm(mp, user):
     """The receiver says the money arrived: apply the payment."""
     mp = ManualPayment.objects.select_for_update().get(pk=mp.pk)
     if not can_confirm(mp, user):
-        raise PermissionDenied("Only the person who received the money can confirm it.")
+        raise PermissionDenied(gettext("Only the person who received the money can confirm it."))
     if mp.status == MS.CONFIRMED:
         return mp
     if mp.status == MS.REJECTED:
-        raise ValidationError("This payment was rejected.")
+        raise ValidationError(gettext("This payment was rejected."))
     if mp.status == MS.CHECKING and not user.is_staff:
-        raise ValidationError("The bank check is still running. Try again in a moment.")
+        raise ValidationError(gettext("The bank check is still running. Try again in a moment."))
     if already_paid(mp):
-        raise ValidationError("This is already paid another way (Chapa, cash or another transfer). If this money "
-                              "also arrived, send it back to the customer and mark this transfer as not received.")
+        raise ValidationError(gettext("This is already paid another way (Chapa, cash or another transfer). If this money "
+                              "also arrived, send it back to the customer and mark this transfer as not received."))
     now = timezone.now()
     mp.status = MS.CONFIRMED
     mp.receiver_confirmed_by = user
@@ -402,12 +405,12 @@ def confirm(mp, user):
 def reject(mp, user, reason):
     mp = ManualPayment.objects.select_for_update().get(pk=mp.pk)
     if not can_confirm(mp, user):
-        raise PermissionDenied("Only the person who should have received the money can reject it.")
+        raise PermissionDenied(gettext("Only the person who should have received the money can reject it."))
     if mp.status in (MS.CONFIRMED, MS.REJECTED):
-        raise ValidationError("This payment is already settled.")
+        raise ValidationError(gettext("This payment is already settled."))
     reason = " ".join((reason or "").split())[:255]
     if len(reason) < 3:
-        raise ValidationError({"reason": "Tell the customer what is wrong."})
+        raise ValidationError({"reason": gettext("Tell the customer what is wrong.")})
     mp.status = MS.REJECTED
     mp.rejection_reason = reason
     mp.receiver_confirmed_by = user
@@ -415,7 +418,8 @@ def reject(mp, user, reason):
     mp.save()
     who = "Degaf" if mp.payee_id is None else mp.payee.full_name
     notify(mp.payer, "Payment not confirmed",
-           f"{who} couldn't confirm your {mp.amount} ETB payment: {reason}. You can send the proof again.",
+           "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. You can send the proof again.",
+           params={"who": who, "amount": money(mp.amount), "reason": reason},
            kind="booking" if mp.booking_id else "membership",
            data={"booking_id": mp.booking_id} if mp.booking_id else {"subscription_id": mp.subscription_id})
     return mp

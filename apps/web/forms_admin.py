@@ -268,10 +268,14 @@ class BroadcastForm(forms.Form):
 class BannerForm(forms.ModelForm):
     class Meta:
         model = Banner
-        fields = ("title", "title_am", "subtitle", "subtitle_am", "cta_label", "cta_label_am", "image", "icon", "theme",
+        fields = ("title", "title_am", "subtitle", "subtitle_am", "cta_label", "cta_label_am", "title_om", "title_ar",
+                  "subtitle_om", "subtitle_ar", "cta_label_om", "cta_label_ar", "image", "icon", "theme",
                   "link_type", "link_value", "audience", "starts_at", "ends_at", "sort_order", "is_active")
         widgets = {
             "image": image_input(),
+            "title_ar": forms.TextInput(attrs={"dir": "rtl"}),
+            "subtitle_ar": forms.TextInput(attrs={"dir": "rtl"}),
+            "cta_label_ar": forms.TextInput(attrs={"dir": "rtl"}),
             "starts_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
             "ends_at": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
         }
@@ -320,13 +324,15 @@ class AppReleaseForm(forms.ModelForm):
     class Meta:
         model = AppRelease
         fields = ("android_version", "android_update", "android_url", "ios_version", "ios_update", "ios_url",
-                  "message", "message_am")
+                  "message", "message_am", "message_om", "message_ar")
         widgets = {
             "android_update": forms.RadioSelect, "ios_update": forms.RadioSelect,
             "android_version": forms.TextInput(attrs={"placeholder": "1.0.0", "inputmode": "decimal"}),
             "ios_version": forms.TextInput(attrs={"placeholder": "1.0.0", "inputmode": "decimal"}),
             "message": forms.Textarea(attrs={"rows": 2, "placeholder": _("Faster live tracking and a new calendar.")}),
             "message_am": forms.Textarea(attrs={"rows": 2}),
+            "message_om": forms.Textarea(attrs={"rows": 2}),
+            "message_ar": forms.Textarea(attrs={"rows": 2, "dir": "rtl"}),
         }
 
     def clean(self):

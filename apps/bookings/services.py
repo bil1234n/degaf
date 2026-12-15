@@ -20,13 +20,15 @@ from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.memberships.models import active_plan_for
-from apps.notifications.services import notify
+from apps.notifications.services import money, notify, when, word
 from apps.workers.services import refresh_worker_stats
 
 from .models import Booking, BookingEvent, BookingSettings, TrackPoint
+from .texts import english
 
 logger = logging.getLogger(__name__)
 
@@ -67,14 +69,14 @@ def clean_cancel_reason(reason, details):
     """A cancellation needs a reason (and an explanation for "Something else"). Returns the text to keep."""
     details = " ".join((details or "").split())[:200]
     if reason and reason not in Booking.CancelReason.values:
-        raise ValidationError({"reason": "Choose a reason from the list."})
+        raise ValidationError({"reason": gettext("Choose a reason from the list.")})
     if not reason:
         if not details:
-            raise ValidationError({"reason": "Tell us why you're cancelling."})
+            raise ValidationError({"reason": gettext("Tell us why you're cancelling.")})
         return details  # older app versions send only a note
     if reason == Booking.CancelReason.OTHER and len(details) < 5:
-        raise ValidationError({"note": "Please explain in a few words."})
-    label = str(Booking.CancelReason(reason).label)
+        raise ValidationError({"note": gettext("Please explain in a few words.")})
+    label = english(Booking.CancelReason(reason).label)  # saved in English, shown in each reader's language
     return f"{label}: {details}" if details and reason != Booking.CancelReason.OTHER else (details or label)
 
 DISPUTE_MIN_DETAILS = 10  # "Report a problem" needs a reason and a short explanation
@@ -138,44 +140,37 @@ def apply_commission(booking):
     booking.worker_earning = max(amount - fee, Decimal("0"))
 
 
-def _when(booking):
-    if booking.is_asap:
-        return "now"
-    return f"{booking.scheduled_date:%b %d}" + (f" {booking.scheduled_time:%H:%M}" if booking.scheduled_time else "")
-
-
 def _notify_new_request(booking):
     worker, customer = booking.worker, booking.customer
-    body = f"{customer.full_name} needs “{booking.title}” ({_when(booking)}). Accept to let them book you."
-    notify(worker.user, "New job request", body, kind="booking", data={"booking_id": booking.id})
+    params = {"customer": customer.full_name, "pro": worker.user.full_name, "title": booking.title, "when": when(booking)}
+    notify(worker.user, "New job request", "%(customer)s needs “%(title)s” (%(when)s). Accept to let them book you.",
+           kind="booking", data={"booking_id": booking.id}, params=params)
     if booking.agency_id:
-        notify(booking.agency.owner, "New request for your team",
-               f"{worker.user.full_name}: “{booking.title}” ({_when(booking)}).", kind="booking",
-               data={"booking_id": booking.id})
+        notify(booking.agency.owner, "New request for your team", "%(pro)s: “%(title)s” (%(when)s).", kind="booking",
+               data={"booking_id": booking.id}, params=params)
 
 
 def _notify_booked(booking):
     worker, customer = booking.worker, booking.customer
+    params = {"customer": customer.full_name, "pro": worker.user.full_name, "title": booking.title, "when": when(booking)}
     notify(worker.user, "You're booked",
-           f"{customer.full_name} paid the booking fee for “{booking.title}” ({_when(booking)}). "
-           "You can now see the exact place and call them.", kind="booking", data={"booking_id": booking.id})
-    notify(customer, "Booking confirmed",
-           f"{worker.user.full_name} is booked for “{booking.title}”. You can call them now.",
-           kind="booking", data={"booking_id": booking.id})
+           "%(customer)s paid the booking fee for “%(title)s” (%(when)s). You can now see the exact place and call them.",
+           kind="booking", data={"booking_id": booking.id}, params=params)
+    notify(customer, "Booking confirmed", "%(pro)s is booked for “%(title)s”. You can call them now.",
+           kind="booking", data={"booking_id": booking.id}, params=params)
     if booking.agency_id:
-        notify(booking.agency.owner, "New booking for your team",
-               f"{worker.user.full_name}: “{booking.title}” ({_when(booking)}).", kind="booking",
-               data={"booking_id": booking.id})
+        notify(booking.agency.owner, "New booking for your team", "%(pro)s: “%(title)s” (%(when)s).", kind="booking",
+               data={"booking_id": booking.id}, params=params)
 
 
 @transaction.atomic
 def create_booking(customer, worker, **data):
     if not customer.is_customer:
-        raise PermissionDenied("Only customer accounts can book workers.")
+        raise PermissionDenied(gettext("Only customer accounts can book workers."))
     if worker.user_id == customer.id:
-        raise ValidationError("You cannot book yourself.")
+        raise ValidationError(gettext("You cannot book yourself."))
     if not worker.is_available:
-        raise ValidationError("This professional is not accepting new bookings right now.")
+        raise ValidationError(gettext("This professional is not accepting new bookings right now."))
     units = data.get("estimated_units") or Decimal("1")
     price = calculate_quote(worker, units)
     percent, fee = fee_for(worker, data.get("category"), price)
@@ -271,12 +266,13 @@ def expire_unpaid(force=False):
     count = 0
     for booking in unpaid:
         _expire(booking, "The booking fee was not paid in time.", "Booking fee not paid in time", now)
+        params = {"customer": booking.customer.full_name, "title": booking.title}
         notify(booking.customer, "Request expired",
-               f"The booking fee for “{booking.title}” wasn't paid in time, so the request was closed.",
-               kind="booking", data={"booking_id": booking.id})
+               "The booking fee for “%(title)s” wasn't paid in time, so the request was closed.",
+               kind="booking", data={"booking_id": booking.id}, params=params)
         notify(booking.worker.user, "Customer didn't confirm",
-               f"{booking.customer.full_name} didn't pay the booking fee for “{booking.title}”. "
-               "You're free to take other jobs.", kind="booking", data={"booking_id": booking.id})
+               "%(customer)s didn't pay the booking fee for “%(title)s”. You're free to take other jobs.",
+               kind="booking", data={"booking_id": booking.id}, params=params)
         count += 1
     # Requests the professional never answered: "come now" after an hour, others once their day has passed.
     unanswered = Booking.objects.filter(status=S.PENDING).filter(
@@ -285,8 +281,9 @@ def expire_unpaid(force=False):
     for booking in unanswered:
         _expire(booking, "The professional didn't answer in time.", "No answer from the professional", now)
         notify(booking.customer, "No answer yet",
-               f"{booking.worker.user.full_name} didn't answer your request for “{booking.title}”. "
-               "Try another professional nearby.", kind="booking", data={"booking_id": booking.id})
+               "%(pro)s didn't answer your request for “%(title)s”. Try another professional nearby.",
+               kind="booking", data={"booking_id": booking.id},
+               params={"pro": booking.worker.user.full_name, "title": booking.title})
         count += 1
     return count
 
@@ -341,9 +338,9 @@ def mark_fee_refunded(booking, actor=None, note=""):
     booking.save(update_fields=["fee_status", "fee_refunded_at", "fee_refund_note", "updated_at"])
     BookingEvent.objects.create(booking=booking, from_status=booking.status, to_status=booking.status,
                                 actor=actor, note=f"Booking fee refunded ({booking.commission_amount} ETB)")
-    notify(booking.customer, "Booking fee refunded",
-           f"{booking.commission_amount} ETB for {booking.reference} is on its way back to you.",
-           kind="booking", data={"booking_id": booking.id})
+    notify(booking.customer, "Booking fee refunded", "%(amount)s for %(ref)s is on its way back to you.",
+           kind="booking", data={"booking_id": booking.id},
+           params={"amount": money(booking.commission_amount), "ref": booking.reference})
     return booking
 
 
@@ -363,9 +360,9 @@ def clean_dispute(reason, details):
     """'Report a problem' must say what went wrong: a reason from the list and a few words about it."""
     details = " ".join(str(details or "").split())
     if reason not in Booking.DisputeReason.values:
-        raise ValidationError({"reason": ["Choose what went wrong."]})
+        raise ValidationError({"reason": [gettext("Choose what went wrong.")]})
     if len(details) < DISPUTE_MIN_DETAILS:
-        raise ValidationError({"details": [f"Explain what happened (at least {DISPUTE_MIN_DETAILS} characters)."]})
+        raise ValidationError({"details": [gettext("Explain what happened (at least %(n)s characters).") % {"n": DISPUTE_MIN_DETAILS}]})
     return reason, details[:1000]
 
 
@@ -379,12 +376,14 @@ def transition(booking, user, to_status, note="", final_price=None, location=Non
     booking = Booking.objects.select_for_update().select_related("worker__user", "customer").get(pk=booking.pk)
     role = _role(booking, user)
     if role is None:
-        raise PermissionDenied("You are not part of this booking.")
+        raise PermissionDenied(gettext("You are not part of this booking."))
     allowed = TRANSITIONS.get((booking.status, to_status))
     if allowed is None:
-        raise ValidationError(f"Cannot change a {booking.get_status_display().lower()} booking to {to_status}.")
+        raise ValidationError(gettext("This booking can't be changed that way any more. Pull down to refresh it."))
     if allowed != "either" and role not in (allowed, "admin"):
-        raise PermissionDenied(f"Only the {allowed} can do this.")
+        raise PermissionDenied(gettext("Only the professional can do this.") if allowed == "worker" else
+                               gettext("Only the customer can do this.") if allowed == "customer" else
+                               gettext("You can't do this on this booking."))
 
     now = timezone.now()
     from_status = booking.status
@@ -401,7 +400,7 @@ def transition(booking, user, to_status, note="", final_price=None, location=Non
         booking.dispute_details = details
         booking.disputed_by = role if role in ("customer", "worker") else Booking.CancelledBy.ADMIN
         booking.disputed_at = now
-        note = f"{Booking.DisputeReason(reason).label}: {details}"
+        note = f"{english(Booking.DisputeReason(reason).label)}: {details}"
 
     if to_status == S.ACCEPTED:
         plan = active_plan_for(booking.worker.user)
@@ -411,8 +410,8 @@ def transition(booking, user, to_status, note="", final_price=None, location=Non
             status__in=[S.AWAITING_PAYMENT, S.ACCEPTED, S.ON_THE_WAY, S.ARRIVED, S.IN_PROGRESS]).count()
         if limit and active >= limit:
             raise ValidationError(
-                f"Your {plan.name if plan else 'current'} plan allows {limit} active jobs at a time. "
-                "Complete a job or upgrade your membership."
+                gettext("Your plan allows %(n)s active jobs at a time. Complete a job or upgrade your membership.")
+                % {"n": limit}
             )
         booking.accepted_at = now
         if final_price is not None:
@@ -456,33 +455,40 @@ def transition(booking, user, to_status, note="", final_price=None, location=Non
     if role == "admin":
         other = None  # staff changes are announced to both below
     window = BookingSettings.load().payment_window_minutes
+    refunded = booking.fee_status == F.REFUND_DUE
+    # English templates; notify() writes them in each reader's language.
     messages = {
-        S.ACCEPTED: ("Booking accepted", f"{who} accepted “{booking.title}”."),
+        S.ACCEPTED: ("Booking accepted", "%(who)s accepted “%(title)s”."),
         S.AWAITING_PAYMENT: ("Request accepted – book now",
-                             f"{who} accepted “{booking.title}”. Pay the {booking.commission_amount} ETB booking fee "
-                             f"within {window} minutes to book them."),
-        S.ON_THE_WAY: ("On the way", f"{who} is on the way to you. Follow them live in the app."),
-        S.ARRIVED: ("Your professional has arrived", f"{who} has arrived for “{booking.title}”."),
-        S.DECLINED: ("Booking declined", f"{who} can't take “{booking.title}”."
-                     + (" Your booking fee will be refunded." if booking.fee_status == F.REFUND_DUE else "")),
-        S.IN_PROGRESS: ("Work started", f"{booking.worker.user.full_name} has started “{booking.title}”."),
-        S.PAYMENT_DUE: ("Job done – please pay", f"{who} finished “{booking.title}”. Pay the remaining "
-                        f"{booking.balance_due} ETB (cash or Chapa) to complete the booking."),
-        S.COMPLETED: ("Job completed", f"“{booking.title}” is complete. Please rate your professional."),
-        S.CANCELLED: ("Booking cancelled", f"“{booking.title}” was cancelled."
-                      + (" The booking fee will be refunded." if booking.fee_status == F.REFUND_DUE else "")),
-        S.DISPUTED: ("Problem reported", f"{'The professional' if role == 'worker' else 'The customer'} reported a "
-                     f"problem with “{booking.title}”: {booking.get_dispute_reason_display()}. "
-                     "Degaf support will contact you both."),
+                             "%(who)s accepted “%(title)s”. Pay the %(fee)s booking fee within %(minutes)s minutes "
+                             "to book them."),
+        S.ON_THE_WAY: ("On the way", "%(who)s is on the way to you. Follow them live in the app."),
+        S.ARRIVED: ("Your professional has arrived", "%(who)s has arrived for “%(title)s”."),
+        S.DECLINED: ("Booking declined", "%(who)s can't take “%(title)s”. Your booking fee will be refunded."
+                     if refunded else "%(who)s can't take “%(title)s”."),
+        S.IN_PROGRESS: ("Work started", "%(who)s has started “%(title)s”."),
+        S.PAYMENT_DUE: ("Job done – please pay", "%(who)s finished “%(title)s”. Pay the remaining %(balance)s "
+                        "(cash or Chapa) to complete the booking."),
+        S.COMPLETED: ("Job completed", "“%(title)s” is complete. Please rate your professional."),
+        S.CANCELLED: ("Booking cancelled", "“%(title)s” was cancelled. The booking fee will be refunded."
+                      if refunded else "“%(title)s” was cancelled."),
+        S.DISPUTED: ("Problem reported",
+                     "The professional reported a problem with “%(title)s”: %(reason)s. Degaf support will contact "
+                     "you both." if role == "worker" else
+                     "The customer reported a problem with “%(title)s”: %(reason)s. Degaf support will contact "
+                     "you both."),
     }
     title, body = messages[to_status]
     if to_status == S.CANCELLED and from_status in (S.PENDING, S.AWAITING_PAYMENT):
         title = "Request cancelled"
-        body = (f"{booking.customer.full_name} cancelled the request for “{booking.title}”." if role == "customer"
-                else f"{who} can no longer take “{booking.title}”.")
+        body = ("%(customer)s cancelled the request for “%(title)s”." if role == "customer"
+                else "%(who)s can no longer take “%(title)s”.")
+    params = {"who": who, "customer": booking.customer.full_name, "title": booking.title, "minutes": window,
+              "fee": money(booking.commission_amount), "balance": money(booking.balance_due),
+              "reason": word(Booking.DisputeReason(booking.dispute_reason).label if booking.dispute_reason else "")}
     recipients = [other] if other is not None else [booking.customer, booking.worker.user]
     for person in recipients:
-        notify(person, title, body, kind="booking", data={"booking_id": booking.id, "status": to_status})
+        notify(person, title, body, kind="booking", data={"booking_id": booking.id, "status": to_status}, params=params)
     if to_status == S.AWAITING_PAYMENT:
         from apps.workers.services import touch_presence
 
@@ -506,26 +512,27 @@ def mark_paid(booking, user, method, allow_online=False):
     if role is None and booking.agency_id and booking.agency.owner_id == user.id:
         role = "worker"  # agency owner confirms for the team
     if role not in ("worker", "admin"):
-        raise PermissionDenied("The professional confirms cash payments when they receive the money.")
+        raise PermissionDenied(gettext("The professional confirms cash payments when they receive the money."))
     if booking.status not in (S.PAYMENT_DUE, S.COMPLETED):
-        raise ValidationError("Payment is confirmed once the job is done.")
+        raise ValidationError(gettext("Payment is confirmed once the job is done."))
     if booking.payment_status == Booking.PaymentStatus.PAID:
-        raise ValidationError("This booking is already paid.")
+        raise ValidationError(gettext("This booking is already paid."))
     if method in ONLINE_METHODS and not allow_online and not user.is_staff:
-        raise ValidationError("Online payments are confirmed automatically by Chapa. "
-                              "Use the 'Pay online' button instead.")
+        raise ValidationError(gettext("Online payments are confirmed automatically by Chapa. "
+                              "Use the 'Pay online' button instead."))
     booking.payment_method = method or booking.payment_method
     booking.payment_status = Booking.PaymentStatus.PAID
     booking.paid_at = timezone.now()
     booking.save(update_fields=["payment_method", "payment_status", "paid_at", "updated_at"])
     BookingEvent.objects.create(booking=booking, from_status=booking.status, to_status=booking.status,
                                 actor=user, note=f"{booking.balance_due} ETB received "
-                                f"({booking.get_payment_method_display()})")
+                                f"({english(Booking.PaymentMethod(booking.payment_method).label) if booking.payment_method else 'Cash'})")
     completed = complete_if_paid(booking, user)
     notify(booking.customer, "Payment confirmed – booking completed" if completed else "Payment recorded",
-           f"{booking.worker.user.full_name} confirmed your payment for {booking.reference}. Thank you!"
-           + (" Please rate your professional." if completed and not hasattr(booking, "review") else ""),
-           kind="booking", data={"booking_id": booking.id})
+           "%(pro)s confirmed your payment for %(ref)s. Thank you! Please rate your professional."
+           if completed and not hasattr(booking, "review") else "%(pro)s confirmed your payment for %(ref)s. Thank you!",
+           kind="booking", data={"booking_id": booking.id},
+           params={"pro": booking.worker.user.full_name, "ref": booking.reference})
     return booking
 
 
@@ -550,19 +557,21 @@ def set_balance_method(booking, user, method):
     """The customer says how they'll pay the rest: cash to the professional, or Chapa in the app."""
     cfg = BookingSettings.load()
     if user != booking.customer:
-        raise PermissionDenied("Only the customer chooses how to pay.")
+        raise PermissionDenied(gettext("Only the customer chooses how to pay."))
     if method == "cash" and not cfg.allow_cash_balance:
-        raise ValidationError("Cash payments are turned off. Please pay with Chapa.")
+        raise ValidationError(gettext("Cash payments are turned off. Please pay with Chapa."))
     if method == "chapa" and not cfg.allow_chapa_balance:
-        raise ValidationError("Online payment of the rest is turned off. Please pay in cash.")
+        raise ValidationError(gettext("Online payment of the rest is turned off. Please pay in cash."))
     if booking.payment_status == Booking.PaymentStatus.PAID:
-        raise ValidationError("This booking is already paid.")
+        raise ValidationError(gettext("This booking is already paid."))
     booking.payment_method = method
     booking.save(update_fields=["payment_method", "updated_at"])
     if method == "cash" and booking.status in (S.PAYMENT_DUE, S.COMPLETED):
         notify(booking.worker.user, "Cash payment",
-               f"{booking.customer.full_name} will pay {booking.balance_due} ETB in cash for {booking.reference}. "
-               "Confirm in the app when you receive it.", kind="booking", data={"booking_id": booking.id})
+               "%(customer)s will pay %(amount)s in cash for %(ref)s. Confirm in the app when you receive it.",
+               kind="booking", data={"booking_id": booking.id},
+               params={"customer": booking.customer.full_name, "amount": money(booking.balance_due),
+                       "ref": booking.reference})
     return booking
 
 
@@ -585,9 +594,9 @@ def record_location(booking, user, latitude, longitude, heading=None, speed=None
     from apps.workers.services import touch_presence
 
     if booking.worker.user_id != user.id:
-        raise PermissionDenied("Only the professional on this job shares their location.")
+        raise PermissionDenied(gettext("Only the professional on this job shares their location."))
     if booking.status not in TRACK_STATUSES:
-        raise ValidationError("Live location is only shared for active jobs.")
+        raise ValidationError(gettext("Live location is only shared for active jobs."))
     now = timezone.now()
     lat, lng = Decimal(str(round(float(latitude), 6))), Decimal(str(round(float(longitude), 6)))
     changes = {"worker_latitude": lat, "worker_longitude": lng, "worker_heading": heading, "worker_speed": speed,
@@ -740,9 +749,9 @@ def resolve_dispute(booking, staff_user, outcome, note="", refund=False):
     """Degaf support closes a dispute: release payment to the worker or cancel (and refund)."""
     booking = Booking.objects.select_for_update().select_related("worker__user", "customer").get(pk=booking.pk)
     if booking.status != S.DISPUTED:
-        raise ValidationError("Only disputed bookings can be resolved.")
+        raise ValidationError(gettext("Only disputed bookings can be resolved."))
     if not staff_user.is_staff:
-        raise PermissionDenied("Only Degaf staff can resolve disputes.")
+        raise PermissionDenied(gettext("Only Degaf staff can resolve disputes."))
     from_status = booking.status
     now = timezone.now()
     if outcome == "complete":
@@ -753,11 +762,11 @@ def resolve_dispute(booking, staff_user, outcome, note="", refund=False):
         if booking.is_fully_paid:
             booking.status = S.COMPLETED
             booking.completed_at = booking.completed_at or now
-            summary = "Dispute resolved in favour of the professional. The job is marked completed."
+            summary = "%(ref)s: Dispute resolved in favour of the professional. The job is marked completed."
         else:  # still completed only once the customer pays the rest
             booking.status = S.PAYMENT_DUE
-            summary = (f"Dispute resolved in favour of the professional. The job is done; the customer pays the "
-                       f"remaining {booking.balance_due} ETB to complete the booking.")
+            summary = ("%(ref)s: Dispute resolved in favour of the professional. The job is done; the customer pays "
+                       "the remaining %(balance)s to complete the booking.")
     elif outcome == "cancel":
         booking.status = S.CANCELLED
         booking.cancelled_at = now
@@ -765,15 +774,17 @@ def resolve_dispute(booking, staff_user, outcome, note="", refund=False):
         booking.cancellation_reason = note or "Cancelled after dispute review"
         if refund and booking.payment_status == Booking.PaymentStatus.PAID:
             booking.payment_status = Booking.PaymentStatus.REFUNDED
-        summary = "Dispute resolved in favour of the customer. The booking is cancelled" + (
-            " and the payment refunded." if booking.payment_status == Booking.PaymentStatus.REFUNDED else ".")
+        summary = ("%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled and the payment "
+                   "refunded." if booking.payment_status == Booking.PaymentStatus.REFUNDED else
+                   "%(ref)s: Dispute resolved in favour of the customer. The booking is cancelled.")
     else:
-        raise ValidationError("Unknown outcome.")
+        raise ValidationError(gettext("Unknown outcome."))
     booking.save()
+    params = {"ref": booking.reference, "balance": money(booking.balance_due)}
     BookingEvent.objects.create(booking=booking, from_status=from_status, to_status=booking.status,
-                                actor=staff_user, note=(note or summary)[:255])
+                                actor=staff_user, note=(note or summary % {"ref": booking.reference,
+                                                                            "balance": f"{booking.balance_due} ETB"})[:255])
     for person in (booking.customer, booking.worker.user):
-        notify(person, "Dispute resolved", f"{booking.reference}: {summary}", kind="booking",
-               data={"booking_id": booking.id})
+        notify(person, "Dispute resolved", summary, kind="booking", data={"booking_id": booking.id}, params=params)
     refresh_worker_stats(booking.worker)
     return booking

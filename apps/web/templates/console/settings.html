@@ -83,6 +83,8 @@ CLOUDINARY_FOLDER=degaf</pre></div></div>{% endif %}
         <div class="field"><label for="{{ app_form.message.id_for_label }}">{{ app_form.message.label|capfirst }}</label>{{ app_form.message }}
           <span class="help">{{ app_form.message.help_text }}</span></div>
         <div class="field"><label for="{{ app_form.message_am.id_for_label }}">{{ app_form.message_am.label|capfirst }}</label>{{ app_form.message_am }}</div>
+        <div class="field"><label for="{{ app_form.message_om.id_for_label }}">{{ app_form.message_om.label|capfirst }}</label>{{ app_form.message_om }}</div>
+        <div class="field"><label for="{{ app_form.message_ar.id_for_label }}">{{ app_form.message_ar.label|capfirst }}</label>{{ app_form.message_ar }}</div>
         <div class="form-actions" style="justify-content:flex-start"><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save app update settings" %}</button>
           {% if release.updated_at and release.updated_by %}<span class="small subtle">{% translate "Last saved" %} {{ release.updated_at|date:"d M Y, H:i" }} · {{ release.updated_by.full_name }}</span>{% endif %}</div>
       </div>

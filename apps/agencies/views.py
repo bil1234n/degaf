@@ -2,6 +2,7 @@ from django.db import transaction
 from django.db.models import Count, Q, Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
@@ -55,7 +56,7 @@ class AgencyViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.G
     def _my_agency(self, request):
         agency = getattr(request.user, "owned_agency", None)
         if not agency:
-            raise PermissionDenied("You do not own an agency.")
+            raise PermissionDenied(gettext("You do not own an agency."))
         return agency
 
     @action(detail=False, methods=["get", "patch"], permission_classes=[IsAgencyOwner])
@@ -122,18 +123,18 @@ class AgencyViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.G
         serializer.is_valid(raise_exception=True)
         worker = get_object_or_404(WorkerProfile, pk=serializer.validated_data["worker"], is_active=True)
         if worker.agency_id == agency.id:
-            raise ValidationError("This worker is already part of your agency.")
+            raise ValidationError(gettext("This worker is already part of your agency."))
         plan = active_plan_for(request.user)
         if plan and plan.max_workers and agency.workers.count() >= plan.max_workers:
-            raise ValidationError(f"Your {plan.name} plan allows up to {plan.max_workers} workers. Upgrade to add more.")
+            raise ValidationError(gettext("Your plan allows up to %(n)s workers. Upgrade to add more.") % {"n": plan.max_workers})
         if AgencyInvitation.objects.filter(agency=agency, worker=worker, status=AgencyInvitation.Status.PENDING).exists():
-            raise ValidationError("An invitation is already pending for this worker.")
+            raise ValidationError(gettext("An invitation is already pending for this worker."))
         invitation = AgencyInvitation.objects.create(
             agency=agency, worker=worker, direction=AgencyInvitation.Direction.INVITE,
             message=serializer.validated_data.get("message", ""),
         )
-        notify(worker.user, "Agency invitation", f"{agency.name} invited you to join their team.",
-               kind="agency", data={"invitation_id": invitation.id})
+        notify(worker.user, "Agency invitation", "%(agency)s invited you to join their team.",
+               kind="agency", data={"invitation_id": invitation.id}, params={"agency": agency.name})
         return Response(AgencyInvitationSerializer(invitation).data, status=status.HTTP_201_CREATED)
 
     @action(detail=False, methods=["post"], url_path=r"mine/remove-worker/(?P<worker_id>\d+)",
@@ -144,7 +145,8 @@ class AgencyViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.G
         worker.agency = None
         worker.employment_type = WorkerProfile.EmploymentType.INDEPENDENT
         worker.save(update_fields=["agency", "employment_type", "updated_at"])
-        notify(worker.user, "Agency update", f"You are no longer listed under {agency.name}.", kind="agency")
+        notify(worker.user, "Agency update", "You are no longer listed under %(agency)s.", kind="agency",
+               params={"agency": agency.name})
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -170,17 +172,18 @@ class AgencyInvitationViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     @action(detail=False, methods=["post"], url_path=r"request/(?P<agency_id>\d+)")
     def request_join(self, request, agency_id=None):
         if not request.user.is_worker:
-            raise PermissionDenied("Only workers can request to join an agency.")
+            raise PermissionDenied(gettext("Only workers can request to join an agency."))
         agency = get_object_or_404(Agency, pk=agency_id, is_active=True)
         worker = request.user.worker_profile
         if AgencyInvitation.objects.filter(agency=agency, worker=worker, status=AgencyInvitation.Status.PENDING).exists():
-            raise ValidationError("You already have a pending request with this agency.")
+            raise ValidationError(gettext("You already have a pending request with this agency."))
         invitation = AgencyInvitation.objects.create(
             agency=agency, worker=worker, direction=AgencyInvitation.Direction.REQUEST,
             message=request.data.get("message", "")[:255],
         )
-        notify(agency.owner, "New join request", f"{request.user.full_name} wants to join {agency.name}.",
-               kind="agency", data={"invitation_id": invitation.id})
+        notify(agency.owner, "New join request", "%(name)s wants to join %(agency)s.",
+               kind="agency", data={"invitation_id": invitation.id},
+               params={"name": request.user.full_name, "agency": agency.name})
         return Response(AgencyInvitationSerializer(invitation).data, status=status.HTTP_201_CREATED)
 
     def _respond(self, request, pk, accept):
@@ -188,9 +191,9 @@ class AgencyInvitationViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
         user = request.user
         # The party that did NOT create the invitation must respond.
         if invitation.direction == AgencyInvitation.Direction.INVITE and invitation.worker.user != user:
-            raise PermissionDenied("Only the invited worker can respond.")
+            raise PermissionDenied(gettext("Only the invited worker can respond."))
         if invitation.direction == AgencyInvitation.Direction.REQUEST and invitation.agency.owner != user:
-            raise PermissionDenied("Only the agency owner can respond.")
+            raise PermissionDenied(gettext("Only the agency owner can respond."))
 
         with transaction.atomic():
             invitation.status = AgencyInvitation.Status.ACCEPTED if accept else AgencyInvitation.Status.DECLINED
@@ -210,8 +213,12 @@ class AgencyInvitationViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
                 ).update(status=AgencyInvitation.Status.CANCELLED)
 
         other = invitation.agency.owner if user == invitation.worker.user else invitation.worker.user
-        verb = "accepted" if accept else "declined"
-        notify(other, f"Invitation {verb}", f"{user.full_name} {verb} the agency invitation.", kind="agency")
+        if accept:
+            notify(other, "Invitation accepted", "%(name)s accepted the agency invitation.", kind="agency",
+                   params={"name": user.full_name})
+        else:
+            notify(other, "Invitation declined", "%(name)s declined the agency invitation.", kind="agency",
+                   params={"name": user.full_name})
         return Response(AgencyInvitationSerializer(invitation).data)
 
     @extend_schema(request=None)

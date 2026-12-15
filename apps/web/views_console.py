@@ -23,7 +23,7 @@ from apps.agencies.models import Agency, AgencyInvitation, VerificationStatus
 from apps.bookings import services as booking_services
 from apps.bookings.models import Booking
 from apps.memberships.models import MembershipPlan, Subscription
-from apps.notifications.services import notify
+from apps.notifications.services import notify, word
 from apps.payments.models import ManualPayment, Payment
 from apps.reviews.models import Review
 from apps.workers.models import Credential, ServiceCategory, WorkerProfile
@@ -313,8 +313,9 @@ def worker_action(request, pk, action):
     elif action == "reject":
         worker.verification_status = V.REJECTED
         worker.save(update_fields=["verification_status", "updated_at"])
-        notify(worker.user, "Verification not approved",
-               request.POST.get("reason") or "Please upload clearer documents.", kind="verification")
+        reason = request.POST.get("reason", "").strip()
+        notify(worker.user, "Verification not approved", "%(reason)s" if reason else "Please upload clearer documents.",
+               kind="verification", params={"reason": reason} if reason else None)
         messages.warning(request, _("Verification rejected for %(name)s.") % {"name": worker.user.full_name})
     elif action == "toggle-active":
         worker.is_active = not worker.is_active
@@ -347,15 +348,16 @@ def credential_action(request, pk, action):
         credential.rejection_reason = ""
         credential.save()
         refresh_verification(credential.worker)
-        notify(credential.worker.user, "Credential approved", f"“{credential.title}” has been verified.",
-               kind="verification", data={"credential_id": credential.id})
+        notify(credential.worker.user, "Credential approved", "“%(title)s” has been verified.",
+               kind="verification", data={"credential_id": credential.id}, params={"title": credential.title})
         messages.success(request, _("Approved “%(title)s”.") % {"title": credential.title})
     elif action == "reject":
         credential.status = Credential.Status.REJECTED
-        credential.rejection_reason = request.POST.get("reason", "")[:255] or "Document could not be verified."
+        typed = request.POST.get("reason", "").strip()[:255]
+        credential.rejection_reason = typed or "Document could not be verified."
         credential.save()
-        notify(credential.worker.user, "Credential not approved", credential.rejection_reason, kind="verification",
-               data={"credential_id": credential.id})
+        notify(credential.worker.user, "Credential not approved", "%(reason)s" if typed else "Document could not be verified.",
+               kind="verification", data={"credential_id": credential.id}, params={"reason": typed} if typed else None)
         messages.warning(request, _("Rejected “%(title)s”.") % {"title": credential.title})
     return back(request, "console:credentials")
 
@@ -397,14 +399,16 @@ def agency_action(request, pk, action):
         agency.verified_at = timezone.now()
         agency.rejection_reason = ""
         agency.save()
-        notify(agency.owner, "Agency verified", f"{agency.name} is now a verified agency.", kind="verification")
+        notify(agency.owner, "Agency verified", "%(agency)s is now a verified agency.", kind="verification",
+               params={"agency": agency.name})
         messages.success(request, _("%(name)s verified.") % {"name": agency.name})
     elif action == "reject":
         agency.verification_status = VerificationStatus.REJECTED
         agency.rejection_reason = request.POST.get("reason", "")[:255]
         agency.save()
-        notify(agency.owner, "Agency verification not approved", agency.rejection_reason or "Please contact support.",
-               kind="verification")
+        notify(agency.owner, "Agency verification not approved",
+               "%(reason)s" if agency.rejection_reason else "Please contact support.",
+               kind="verification", params={"reason": agency.rejection_reason} if agency.rejection_reason else None)
         messages.warning(request, _("%(name)s rejected.") % {"name": agency.name})
     elif action == "toggle-active":
         agency.is_active = not agency.is_active
@@ -605,7 +609,8 @@ def subscription_action(request, pk, action):
     sub = get_object_or_404(Subscription.objects.select_related("plan", "user"), pk=pk)
     if action == "activate":
         sub.activate(sub.payment_method)
-        notify(sub.user, "Membership activated", f"Your {sub.plan.name} membership is now active.", kind="membership")
+        notify(sub.user, "Membership activated", "Your %(plan)s membership is now active.", kind="membership",
+               params={"plan": word(sub.plan.name)})
         messages.success(request, _("%(plan)s activated for %(name)s.") % {"plan": sub.plan.name, "name": sub.user.full_name})
     elif action == "cancel":
         sub.status = Subscription.Status.CANCELLED
@@ -628,12 +633,14 @@ CATEGORY_ICONS = [
 class CategoryForm(forms.ModelForm):
     class Meta:
         model = ServiceCategory
-        fields = ("name", "name_am", "description", "image", "icon", "color", "booking_fee_percent", "sort_order",
-                  "is_active")
+        fields = ("name", "name_am", "name_om", "name_ar", "description", "image", "icon", "color", "booking_fee_percent",
+                  "sort_order", "is_active")
         widgets = {"color": forms.TextInput(attrs={"type": "color"}),
+                   "name_ar": forms.TextInput(attrs={"dir": "rtl"}),
                    "description": forms.TextInput(),
                    "image": forms.ClearableFileInput(attrs={"accept": "image/*"})}
-        labels = {"name": _l("Name (English)"), "name_am": _l("Name (Amharic)"), "description": _l("Short description"),
+        labels = {"name": _l("Name (English)"), "name_am": _l("Name (Amharic)"), "name_om": _l("Name (Afaan Oromo)"),
+                  "name_ar": _l("Name (Arabic)"), "description": _l("Short description"),
                   "icon": _l("Icon"), "color": _l("Color"), "sort_order": _l("Display order"), "is_active": _l("Visible"),
                   "image": _l("Illustration"), "booking_fee_percent": _l("Booking fee %")}
         help_texts = {"icon": _l("Ionicons name, e.g. construct-outline, camera-outline, car-outline."),

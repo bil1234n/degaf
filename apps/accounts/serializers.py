@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate, password_validation
 from django.db import transaction
+from django.utils.translation import gettext
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 
@@ -66,7 +67,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     def validate_email(self, value):
         if value and User.objects.filter(email__iexact=value).exists():
-            raise serializers.ValidationError("An account with this email already exists.")
+            raise serializers.ValidationError(gettext("An account with this email already exists."))
         return value or None
 
     def validate(self, attrs):
@@ -74,7 +75,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             k: v for k, v in attrs.items() if k in ("phone", "email", "first_name", "last_name")
         }))
         if attrs.get("role") == User.Role.AGENCY and not attrs.get("agency_name"):
-            raise serializers.ValidationError({"agency_name": "Agency or company name is required."})
+            raise serializers.ValidationError({"agency_name": gettext("Agency or company name is required.")})
         return attrs
 
     @transaction.atomic
@@ -105,7 +106,7 @@ class LoginSerializer(serializers.Serializer):
     def validate(self, attrs):
         user = authenticate(self.context.get("request"), username=attrs["identifier"], password=attrs["password"])
         if not user:
-            raise serializers.ValidationError("Invalid phone/email or password.")
+            raise serializers.ValidationError(gettext("Invalid phone/email or password."))
         attrs["user"] = user
         return attrs
 
@@ -116,7 +117,7 @@ class ChangePasswordSerializer(serializers.Serializer):
 
     def validate_current_password(self, value):
         if not self.context["request"].user.check_password(value):
-            raise serializers.ValidationError("Current password is incorrect.")
+            raise serializers.ValidationError(gettext("Current password is incorrect."))
         return value
 
     def validate_new_password(self, value):

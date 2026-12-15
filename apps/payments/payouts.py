@@ -1,4 +1,5 @@
 """Payout accounts: where the rest of a job price paid online is sent (Chapa split payments)."""
+from django.utils.translation import gettext
 import re
 
 from rest_framework import serializers
@@ -18,7 +19,7 @@ class PayoutSerializer(serializers.Serializer):
     def validate_account_number(self, value):
         digits = re.sub(r"[\s-]", "", value)
         if not re.fullmatch(r"\d{6,20}", digits):
-            raise serializers.ValidationError("Enter the account or wallet number using digits only.")
+            raise serializers.ValidationError(gettext("Enter the account or wallet number using digits only."))
         return digits
 
 
