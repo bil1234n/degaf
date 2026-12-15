@@ -40,6 +40,10 @@ class BookingSettings(models.Model):
         _("refund when the customer cancels before the professional sets off"), default=False)
     allow_cash_balance = models.BooleanField(_("customers may pay the rest in cash"), default=True)
     allow_chapa_balance = models.BooleanField(_("customers may pay the rest with Chapa"), default=True)
+    allow_manual_payments = models.BooleanField(
+        _("customers may pay by bank transfer / telebirr and upload the receipt"), default=True,
+        help_text=_("Checked with the bank, then confirmed by whoever received the money: Degaf for booking fees "
+                    "and memberships (console → Manual payments), the professional for the job price."))
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                    related_name="+")

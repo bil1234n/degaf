@@ -1,0 +1,72 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Manual payments" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:payments' %}">{% translate "Payments" %}</a><ion-icon name="chevron-forward"></ion-icon><strong>{% translate "Manual payments" %}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>{% translate "Manual payments" %}</h1>
+    <p>{% translate "Transfers paid outside the app (bank, telebirr…) with a receipt. Each one is checked with the bank, then confirmed by whoever received the money." %}</p></div>
+  <div class="actions"><a class="btn btn-outline" href="#accounts"><ion-icon name="wallet-outline"></ion-icon>{% translate "Degaf accounts" %}</a>
+    <a class="btn btn-outline" href="{% url 'console:commission' %}"><ion-icon name="settings-outline"></ion-icon>{% translate "Turn on / off" %}</a></div>
+</div>
+{% if not enabled %}<div class="alert warn"><ion-icon name="warning-outline"></ion-icon><div>{% translate "Paying by transfer is turned off: the app only offers Chapa." %} <a class="link" href="{% url 'console:commission' %}">{% translate "Turn it on" %}</a></div></div>{% endif %}
+{% if not checker_ready %}<div class="alert info"><ion-icon name="information-circle-outline"></ion-icon><div>{% blocktranslate %}The automatic bank check is off, so every receipt waits here for a person. Create a free key at <a class="link" href="https://links.et/signup" target="_blank" rel="noopener">links.et</a> and add <code>LINKS_ET_API_KEY</code> to the server settings to check receipts with the bank automatically.{% endblocktranslate %}</div></div>{% endif %}
+{% if enabled and not accounts %}<div class="alert warn"><ion-icon name="wallet-outline"></ion-icon><div>{% translate "Add at least one Degaf account below – customers need it to pay booking fees by transfer." %}</div></div>{% endif %}
+
+<div class="card">
+  <div class="tabs" data-live-region="tabs">
+    {% for value, label, n in tabs %}<a href="{% query tab=value page=None %}" class="{% if tab == value %}on{% endif %}">{{ label }} <span>{{ n }}</span></a>{% endfor %}
+  </div>
+  <form class="toolbar" role="search" data-live-search data-clear-label="{% translate 'Clear search' %}">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <div class="input-icon"><ion-icon name="search-outline"></ion-icon><input class="input" name="q" value="{{ q }}" placeholder="{% translate 'Receipt reference, booking, customer or phone' %}" aria-label="{% translate 'Search manual payments' %}"></div>
+  </form>
+  <div data-live-region="results">
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>#</th><th>{% translate "Payer" %}</th><th>{% translate "For" %}</th><th>{% translate "Paid to" %}</th><th>{% translate "Proof" %}</th><th>{% translate "Bank check" %}</th><th class="right">{% translate "Amount" %}</th></tr></thead>
+    <tbody>
+    {% for mp in page_obj %}
+      <tr>
+        <td class="nowrap"><a class="link mono" href="{% url 'console:manual-payment' mp.pk %}">#{{ mp.pk }}</a><div class="small subtle">{{ mp.created_at|date:"d M, H:i" }}</div></td>
+        <td><div class="person">{% avatar mp.payer "" mp.payer.pk|tone %}<div><strong>{{ mp.payer.full_name }}</strong><span>{{ mp.payer.phone }}</span></div></div></td>
+        <td class="nowrap">{% if mp.booking %}<a class="link" href="{% url 'console:booking' mp.booking_id %}">{{ mp.booking.reference }}</a>{% else %}{{ mp.subscription.plan.name }}{% endif %}<div class="small subtle">{{ mp.get_purpose_display }}</div></td>
+        <td><strong>{% if mp.payee %}{{ mp.payee.full_name }}{% else %}Degaf{% endif %}</strong><div class="small subtle">{{ mp.account_label }} {{ mp.account_number|last_digits }}</div></td>
+        <td class="small">{% if mp.reference %}<span class="mono">{{ mp.reference }}</span>{% endif %}
+          {% if mp.file_kind == "image" %}<div><ion-icon name="image-outline"></ion-icon> {% translate "Screenshot" %}</div>{% elif mp.file_kind == "pdf" %}<div><ion-icon name="document-text-outline"></ion-icon> PDF</div>{% endif %}
+          {% if mp.receipt_url %}<div><ion-icon name="link-outline"></ion-icon> {% translate "Receipt link" %}</div>{% endif %}</td>
+        <td>{% status_badge mp.status mp.get_status_display %}
+          <div class="small" style="margin-top:4px">{% for c in mp.checks %}{% if c.key != "history" %}<span title="{{ c.detail }}">{{ c.ok|check_icon }}</span>{% endif %}{% endfor %}</div></td>
+        <td class="right nowrap"><strong>{{ mp.amount|money }}</strong></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7"><div class="empty"><ion-icon name="receipt-outline"></ion-icon><h4>{% translate "Nothing here" %}</h4><p>{% translate "Transfers customers send with a receipt appear here." %}</p></div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "console/partials/pagination.html" %}
+  </div>
+</div>
+
+<div class="card card-pad mt" id="accounts">
+  <div class="row-between" style="margin-bottom:6px"><h3 style="font-size:16px">{% translate "Degaf accounts" %}</h3></div>
+  <p class="small muted" style="margin-bottom:16px">{% translate "Customers pay booking fees and memberships into these accounts. Professionals add their own accounts in the app for the job price." %}</p>
+  <div class="stack" style="gap:10px">
+  {% for a in accounts %}
+    <details class="mp-account{% if not a.is_active %} off{% endif %}">
+      <summary><span class="mp-prov">{{ a.provider|upper|slice:":3" }}</span>
+        <span style="flex:1"><strong>{{ a.label }}</strong> · <span class="mono">{{ a.account_number }}</span><span class="small muted" style="display:block">{{ a.account_name }}{% if not a.is_active %} · {% translate "Hidden from the app" %}{% endif %}</span></span>
+        <span class="btn btn-outline btn-sm"><ion-icon name="create-outline"></ion-icon>{% translate "Edit" %}</span></summary>
+      <form method="post" action="{% url 'console:payment-account-edit' a.pk %}" class="form-grid mp-form">{% csrf_token %}
+        {% include "console/partials/payment_account_fields.html" with acc=a %}
+        <div class="form-actions" style="grid-column:1/-1"><button class="btn btn-primary"><ion-icon name="save-outline"></ion-icon>{% translate "Save" %}</button>
+          <button class="btn btn-outline" formaction="{% url 'console:payment-account-delete' a.pk %}" onclick="return confirm('{% translate "Remove this account?" %}')"><ion-icon name="trash-outline"></ion-icon>{% translate "Remove" %}</button></div>
+      </form>
+    </details>
+  {% empty %}<p class="small muted">{% translate "No accounts yet." %}</p>{% endfor %}
+  </div>
+  <h4 style="font-size:14px;margin:20px 0 10px">{% translate "Add an account" %}</h4>
+  <form method="post" action="{% url 'console:payment-account-add' %}" class="form-grid mp-form">{% csrf_token %}
+    {% include "console/partials/payment_account_fields.html" with acc=None %}
+    <div class="form-actions" style="grid-column:1/-1"><button class="btn btn-primary"><ion-icon name="add-circle-outline"></ion-icon>{% translate "Add account" %}</button></div>
+  </form>
+</div>
+{% endblock %}

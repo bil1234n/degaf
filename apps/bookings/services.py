@@ -261,9 +261,13 @@ def expire_unpaid(force=False):
     deadline = now - timedelta(minutes=cfg.payment_window_minutes)
     recent_attempt = Payment.objects.filter(purpose=Payment.Purpose.BOOKING_FEE, status=Payment.Status.PENDING,
                                             created_at__gte=now - timedelta(minutes=15)).values("booking_id")
+    from apps.payments.manual import open_fee_booking_ids
+
     unpaid = (Booking.objects.filter(status=S.AWAITING_PAYMENT)
               .filter(Q(accepted_at__lt=deadline) | Q(accepted_at__isnull=True, created_at__lt=deadline))
-              .exclude(id__in=recent_attempt).select_related("customer", "worker__user"))
+              .exclude(id__in=recent_attempt)
+              .exclude(id__in=open_fee_booking_ids())  # a transfer is being checked: don't close the booking
+              .select_related("customer", "worker__user"))
     count = 0
     for booking in unpaid:
         _expire(booking, "The booking fee was not paid in time.", "Booking fee not paid in time", now)
@@ -313,6 +317,8 @@ def try_refund(booking, actor=None):
     note = ""
     if payment.provider == "test":
         note = "Test payment refunded"
+    elif payment.provider == "manual":
+        return booking  # paid by bank transfer: staff send it back by hand (console → Refund due)
     elif chapa.is_configured():
         try:
             chapa.refund(payment.tx_ref, payment.amount, reason=f"Degaf booking {booking.reference} cancelled")

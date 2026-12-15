@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% translate "Console" %}{% endblock %} · Degaf</title>
   <link rel="icon" href="{% static 'degaf/img/favicon.png' %}">
-  <link rel="stylesheet" href="{% static 'degaf/css/degaf.css' %}?v=9">
+  <link rel="stylesheet" href="{% static 'degaf/css/degaf.css' %}?v=10">
   <script src="{% static 'degaf/js/icons.js' %}?v=3"></script>
   <script src="{% static 'degaf/js/console.js' %}?v=1" defer></script>
 </head>
@@ -42,6 +42,8 @@
         {% if nav.money_due %}<span class="count">{{ nav.money_due }}</span>{% endif %}</a>
       <a href="{% url 'console:payments' %}" class="{% active 'payments' 'payment' %}"><ion-icon name="card-outline"></ion-icon>{% translate "Payments" %}
         {% if nav.pending_payments %}<span class="count">{{ nav.pending_payments }}</span>{% endif %}</a>
+      <a href="{% url 'console:manual-payments' %}" class="{% active 'manual-payments' 'manual-payment' %}"><ion-icon name="receipt-outline"></ion-icon>{% translate "Manual payments" %}
+        {% if nav.manual_waiting %}<span class="count">{{ nav.manual_waiting }}</span>{% endif %}</a>
       <a href="{% url 'console:memberships' %}" class="{% active 'memberships' 'plan-new' 'plan-edit' %}"><ion-icon name="diamond-outline"></ion-icon>{% translate "Memberships" %}
         {% if nav.pending_subs %}<span class="count">{{ nav.pending_subs }}</span>{% endif %}</a>
       <a href="{% url 'console:categories' %}" class="{% active 'categories' 'category-new' 'category-edit' %}"><ion-icon name="pricetags-outline"></ion-icon>{% translate "Services" %}</a>

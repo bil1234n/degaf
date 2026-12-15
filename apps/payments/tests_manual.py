@@ -1,0 +1,403 @@
+"""Manual payments: pay by transfer, send the proof, checked with the bank (links.et, simulated here) and
+confirmed by whoever received the money."""
+import tempfile
+from datetime import timedelta
+from decimal import Decimal
+from unittest import mock
+
+from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
+from django.utils import timezone
+
+from apps.accounts.models import User
+from apps.bookings import services as booking_services
+from apps.bookings.models import Booking
+from apps.core.tests_utils import PlatformTestCase
+from apps.notifications.models import Notification
+
+from . import receipts
+from .models import ManualPayment, Payment, PaymentAccount
+
+JOB = {"latitude": 9.0102, "longitude": 38.7631}
+KEY = {"LINKS_ET_API_KEY": "vk_live_test", "LINKS_ET_URL": "https://links.test", "LINKS_ET_WAIT_MS": 1000}
+
+
+class FakeRes:
+    def __init__(self, status, data):
+        self.status_code, self._data, self.reason = status, data, "x"
+
+    def json(self):
+        return self._data
+
+
+def receipt(amount="750.00", receiver="Degaf PLC", account="1000123456789", ref="CHQ0FJ403O", when=None,
+            match=True, source="telebirr-html"):
+    when = when or timezone.localtime()
+    paid = Decimal(amount)
+    return {
+        "ok": True, "providerKey": "telebirr", "resolvedUrl": "https://secret.example/receipt", "error": None,
+        "cached": False,
+        "receipt": {"source": source, "payerName": "Sara K", "creditedPartyName": receiver,
+                    "creditedPartyAccountNo": account, "receiptNo": ref, "paymentDate": when.strftime("%d-%m-%Y %H:%M:%S"),
+                    "settledAmount": f"{amount} Birr", "transactionStatus": "Completed"},
+        "history": {"scope": "account", "checkedBefore": False, "previousChecks": 0},
+        "receiverCheck": {"match": match, "account": "match" if match else "mismatch", "name": "match",
+                          "receiver": {"name": receiver, "account": account}},
+        "amountCheck": {"match": True, "result": "exact", "paid": float(paid)},
+    }
+
+
+def no_network(*args, **kwargs):
+    raise __import__("requests").ConnectionError("offline in tests")
+
+
+@override_settings(DEBUG=True, CHAPA_TEST_MODE=True, MEDIA_ROOT=tempfile.mkdtemp())
+@mock.patch("apps.core.routing.requests.get", side_effect=no_network)
+class ManualPaymentTests(PlatformTestCase):
+    def setUp(self):
+        self.commission(booking_fee_percent=Decimal("5"))
+        self.customer = self.make_customer()
+        self.worker = self.make_worker(rate="15000", price_unit="job")
+        self.staff = User.objects.create_user(phone="+251900000009", password="x", first_name="Admin",
+                                              role=User.Role.ADMIN, is_staff=True)
+        self.degaf_telebirr = PaymentAccount.objects.create(provider="telebirr", account_name="Degaf PLC",
+                                                            account_number="0911000000")
+        self.degaf_cbe = PaymentAccount.objects.create(provider="cbe", account_name="Degaf PLC",
+                                                       account_number="1000123456789")
+
+    def accepted(self):
+        self.login(self.customer)
+        payload = self.booking_payload(self.worker, estimated_units="1", location_source="gps", **JOB)
+        bid = self.client.post("/api/v1/bookings/", payload, format="json").data["id"]
+        self.login(self.worker.user)
+        self.client.post(f"/api/v1/bookings/{bid}/accept/", {}, format="json")
+        return bid
+
+    def send(self, bid, account, purpose="booking_fee", **extra):
+        self.login(self.customer)
+        return self.client.post("/api/v1/manual-payments/", {"purpose": purpose, "booking": bid,
+                                                             "account": account.id, **extra}, format="multipart")
+
+    # ------------------------------------------------------------------ booking fee → Degaf
+    @override_settings(**KEY)
+    def test_fee_by_telebirr_checked_then_confirmed_by_degaf(self, _get):
+        bid = self.accepted()
+        self.login(self.customer)
+        opts = self.client.get("/api/v1/manual-payments/options/", {"purpose": "booking_fee", "booking": bid}).data
+        self.assertEqual((opts["payee"], Decimal(opts["amount"])), ("degaf", Decimal("750.00")))
+        self.assertEqual({a["provider"] for a in opts["accounts"]}, {"telebirr", "cbe"})
+        self.assertTrue(opts["verification"])
+
+        calls = []
+        with mock.patch("apps.payments.receipts.requests.request",
+                        side_effect=lambda m, url, json=None, **kw: calls.append((url, json)) or FakeRes(200, receipt())):
+            res = self.send(bid, self.degaf_telebirr, proof="Dear customer, you have paid ETB 750.00 ... "
+                                                            "Your transaction number is CHQ0FJ403O. Thank you")
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual(res.data["status"], "verified", res.data["checks"])
+        self.assertEqual(calls[0][0], "https://links.test/api/verify")
+        self.assertEqual(calls[0][1]["reference"], "CHQ0FJ403O")  # found inside the SMS
+        self.assertEqual(calls[0][1]["expect"], {"amount": 750.0, "receiverAccount": "0911000000",
+                                                 "receiverName": "Degaf PLC"})
+        self.assertEqual({c["key"]: c["ok"] for c in res.data["checks"]},
+                         {"genuine": True, "receiver": True, "amount": True, "date": True, "unique": True})
+        mp = ManualPayment.objects.get(pk=res.data["id"])
+        self.assertNotIn("resolvedUrl", str(mp.verification))  # receipt links are credentials: not stored
+        # Not booked until Degaf confirms the money arrived; the booking doesn't expire meanwhile.
+        self.assertEqual(Booking.objects.get(pk=bid).status, "awaiting_payment")
+        Booking.objects.filter(pk=bid).update(accepted_at=timezone.now() - timedelta(hours=3))
+        self.assertEqual(booking_services.expire_unpaid(force=True), 0)
+        self.login(self.worker.user)  # the professional can't confirm Degaf's money
+        self.assertEqual(self.client.post(f"/api/v1/manual-payments/{mp.id}/confirm/").status_code, 404)
+        self.login(self.staff)
+        res = self.client.post(f"/api/v1/manual-payments/{mp.id}/confirm/")
+        self.assertEqual(res.data["status"], "confirmed")
+        booking = Booking.objects.get(pk=bid)
+        self.assertEqual((booking.status, booking.fee_status), ("accepted", "paid"))
+        pay = Payment.objects.get(manual_payment=mp)
+        self.assertEqual((pay.provider, pay.method, pay.status, pay.provider_reference),
+                         ("manual", "telebirr", "success", "CHQ0FJ403O"))
+
+    @override_settings(**KEY)
+    def test_cbe_reference_link_built_with_receiver_account(self, _get):
+        bid = self.accepted()
+        calls = []
+        ok = receipt(source="cbe-pdf", ref="FT24123ABCD9")
+        with mock.patch("apps.payments.receipts.requests.request",
+                        side_effect=lambda m, url, json=None, **kw: calls.append(json) or FakeRes(200, ok)):
+            res = self.send(bid, self.degaf_cbe, proof="ft24123abcd9")
+        self.assertEqual(calls[0]["url"], "https://apps.cbe.com.et:100/?id=FT24123ABCD923456789")
+        self.assertEqual(res.data["status"], "verified")
+
+    @override_settings(**KEY)
+    def test_fraud_checks(self, _get):
+        bid = self.accepted()
+        cases = [
+            (receipt(amount="500.00") | {"amountCheck": {"match": False, "result": "under", "paid": 500}}, "amount"),
+            (receipt(match=False, receiver="Someone Else"), "receiver"),
+            (receipt(when=timezone.now() - timedelta(days=20)), "date"),
+            ({"ok": False, "error": "Receipt not found", "receipt": None}, "genuine"),
+        ]
+        for data, failed in cases:
+            with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, data)):
+                res = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ4XXX")
+            self.assertEqual(res.data["status"], "failed", failed)
+            self.assertFalse(next(c for c in res.data["checks"] if c["key"] == failed)["ok"], failed)
+        # A receipt already used for an accepted payment can't be used again.
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, receipt())):
+            first = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ403O").data
+        self.assertEqual(first["status"], "verified")
+        self.login(self.customer)
+        res = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ403O")
+        self.assertEqual(res.status_code, 400)  # one open payment at a time
+        ManualPayment.objects.filter(pk=first["id"]).update(status="confirmed")
+        other = self.accepted()
+        with mock.patch("apps.payments.receipts.requests.request") as call:
+            res = self.send(other, self.degaf_telebirr, proof="CHQ0FJ403O")
+        call.assert_not_called()  # caught before asking the bank
+        self.assertEqual(res.data["status"], "failed")
+        self.assertEqual(res.data["checks"][0]["key"], "unique")
+
+    @override_settings(**KEY)
+    def test_screenshot_and_slow_bank(self, _get):
+        bid = self.accepted()
+        png = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"0" * 200, content_type="image/png")
+        calls = []
+
+        def fake(method, url, json=None, **kw):
+            calls.append((method, url, json))
+            if url.endswith("/api/verify-image"):
+                return FakeRes(202, {"processingStatus": "queued", "requestId": "req-1"})
+            return FakeRes(200, {"upstream": {"result": receipt()}, "receiverCheck": receipt()["receiverCheck"],
+                                 "amountCheck": receipt()["amountCheck"]})
+
+        with mock.patch("apps.payments.receipts.requests.request", side_effect=fake):
+            res = self.send(bid, self.degaf_telebirr, file=png)
+            self.assertEqual(res.data["status"], "checking")
+            self.assertTrue(calls[0][2]["images"][0]["imageBase64"])
+            ManualPayment.objects.filter(pk=res.data["id"]).update(verify_polled_at=timezone.now() - timedelta(minutes=1))
+            res = self.client.get(f"/api/v1/manual-payments/{res.data['id']}/")
+        self.assertEqual(calls[-1][:2], ("GET", "https://links.test/api/verify/req-1"))
+        self.assertEqual(res.data["status"], "verified")
+        self.assertEqual(res.data["file_kind"], "image")
+
+    def test_without_key_a_person_checks(self, _get):
+        bid = self.accepted()
+        res = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9", note="Paid from my CBE app")
+        self.assertEqual(res.data["status"], "review")
+        self.login(self.staff)
+        mp_id = res.data["id"]
+        res = self.client.post(f"/api/v1/manual-payments/{mp_id}/reject/", {"reason": "No money arrived"})
+        self.assertEqual(res.data["status"], "rejected")
+        self.assertTrue(Notification.objects.filter(recipient=self.customer, title="Payment not confirmed").exists())
+        res = self.send(bid, self.degaf_cbe, proof="FT24123ABCD8")  # can send again after a rejection
+        self.assertEqual(res.status_code, 201)
+
+    def test_pdf_receipt_reference_is_read(self, _get):
+        bid = self.accepted()
+        pdf = SimpleUploadedFile("receipt.pdf", minimal_pdf("Reference No. FT24999XYZ12 Amount 750.00"),
+                                 content_type="application/pdf")
+        res = self.send(bid, self.degaf_cbe, file=pdf)
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual((res.data["file_kind"], res.data["reference"]), ("pdf", "FT24999XYZ12"))
+
+    # ------------------------------------------------------------------ job price → the professional
+    @override_settings(**KEY)
+    def test_job_paid_to_professional_confirmed_by_professional(self, _get):
+        bid = self.accepted()
+        self.login(self.staff)
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, receipt())):
+            fee = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ403O").data
+        self.login(self.staff)
+        self.client.post(f"/api/v1/manual-payments/{fee['id']}/confirm/")
+        booking = Booking.objects.get(pk=bid)
+        for step in ("on_the_way", "in_progress", "completed"):
+            booking = booking_services.transition(booking, self.worker.user, step)
+        self.assertEqual(booking.status, "payment_due")
+
+        self.login(self.customer)  # no accounts yet
+        opts = self.client.get("/api/v1/manual-payments/options/", {"purpose": "booking", "booking": bid}).data
+        self.assertEqual((opts["payee"], opts["accounts"]), ("professional", []))
+        self.login(self.worker.user)
+        res = self.client.post("/api/v1/payment-accounts/", {"provider": "telebirr", "account_name": "Dawit",
+                                                             "account_number": "12345"}, format="json")
+        self.assertEqual(res.status_code, 400)  # a wallet needs a phone number
+        res = self.client.post("/api/v1/payment-accounts/", {"provider": "dashen", "account_name": "Dawit B",
+                                                             "account_number": "5015 3333 4444"}, format="json")
+        self.assertEqual(res.status_code, 201, res.data)
+        account = PaymentAccount.objects.get(pk=res.data["id"])
+        self.assertEqual(account.account_number, "501533334444")
+
+        calls = []
+        job = receipt(amount="14250.00", receiver="Dawit B", account="501533334444", ref="DSH123456789",
+                      source="dashen-html")
+        with mock.patch("apps.payments.receipts.requests.request",
+                        side_effect=lambda m, url, json=None, **kw: calls.append(json) or FakeRes(200, job)):
+            res = self.send(bid, account, purpose="booking", proof="DSH123456789")
+        self.assertEqual(calls[0]["url"], "https://receipt.dashensuperapp.com/receipt/DSH123456789")
+        self.assertEqual(res.data["status"], "verified", res.data["checks"])
+        self.assertTrue(Notification.objects.filter(recipient=self.worker.user,
+                                                    title="Did you receive this payment?").exists())
+        self.login(self.customer)
+        self.assertEqual(self.client.post(f"/api/v1/manual-payments/{res.data['id']}/confirm/").status_code, 403)
+        self.login(self.worker.user)
+        mine = self.client.get("/api/v1/manual-payments/", {"booking": bid}).data["results"]
+        self.assertTrue(mine[0]["can_confirm"])
+        res = self.client.post(f"/api/v1/manual-payments/{res.data['id']}/confirm/")
+        self.assertEqual(res.data["status"], "confirmed")
+        booking = Booking.objects.get(pk=bid)
+        self.assertEqual((booking.status, booking.payment_status, booking.payment_method),
+                         ("completed", "paid", "bank_transfer"))
+        self.assertFalse(Payment.objects.filter(booking=booking, purpose="booking").exists())  # not Degaf's money
+
+    # ------------------------------------------------------------------ safety
+    def test_only_real_screenshots_and_pdfs_are_stored(self, _get):
+        bid = self.accepted()
+        svg = SimpleUploadedFile("receipt.png", b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script>'
+                                                b"</svg>", content_type="image/png")
+        res = self.send(bid, self.degaf_cbe, file=svg)
+        self.assertEqual(res.status_code, 400)  # judged by its bytes, not by its name or content type
+        png = SimpleUploadedFile("evil.html", b"\x89PNG\r\n\x1a\n" + b"0" * 64, content_type="text/html")
+        res = self.send(bid, self.degaf_cbe, file=png)
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertRegex(ManualPayment.objects.get(pk=res.data["id"]).receipt_file.name,
+                         r"^payments/receipts/\d{4}/\d{2}/[0-9a-f]{24}\.png$")
+
+    def test_no_double_payment(self, _get):
+        bid = self.accepted()
+        mp_id = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9").data["id"]  # waits for a person (no key)
+        res = self.client.post(f"/api/v1/payments/booking/{bid}/fee-checkout/", {}, format="json")
+        self.assertEqual(res.status_code, 400)  # no Chapa payment while the transfer is checked
+        self.assertIn("still being checked", str(res.data))
+        # Paid another way meanwhile: the transfer is never applied a second time.
+        booking = Booking.objects.get(pk=bid)
+        other = Payment.objects.create(user=self.customer, purpose="booking_fee", booking=booking, status="success",
+                                       amount=booking.commission_amount, paid_at=timezone.now())
+        booking_services.fee_paid(booking, other)
+        self.login(self.staff)
+        res = self.client.post(f"/api/v1/manual-payments/{mp_id}/confirm/")
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("already paid another way", str(res.data))
+        self.assertEqual(ManualPayment.objects.get(pk=mp_id).status, "review")
+        self.assertEqual(Payment.objects.filter(booking_id=bid, purpose="booking_fee", status="success").count(), 1)
+        res = self.client.post(f"/api/v1/manual-payments/{mp_id}/reject/", {"reason": "Paid twice, sent it back"})
+        self.assertEqual(res.data["status"], "rejected")
+
+    def test_fee_paid_by_transfer_is_refunded_by_hand(self, _get):
+        bid = self.accepted()
+        mp_id = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9").data["id"]
+        self.login(self.staff)
+        self.client.post(f"/api/v1/manual-payments/{mp_id}/confirm/")
+        Booking.objects.filter(pk=bid).update(fee_status="refund_due")
+        with override_settings(CHAPA={**settings.CHAPA, "SECRET_KEY": "CHASECK_TEST-x"}), \
+                mock.patch("apps.payments.chapa.refund") as refund:
+            booking_services.try_refund(Booking.objects.get(pk=bid))
+        refund.assert_not_called()  # Chapa can't send back a bank transfer
+        self.assertEqual(Booking.objects.get(pk=bid).fee_status, "refund_due")  # staff refund it (Refund due)
+
+    @override_settings(**KEY)
+    def test_checking_again_is_limited(self, _get):
+        bid = self.accepted()
+        bad = receipt(match=False, receiver="Someone Else")
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, bad)):
+            failed = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ4XXX").data
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, receipt())):
+            newer = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ403O").data
+        self.assertEqual((failed["status"], newer["status"]), ("failed", "verified"))
+        res = self.client.post(f"/api/v1/manual-payments/{failed['id']}/recheck/")
+        self.assertEqual(res.status_code, 400)  # old proof can't come back once newer proof was sent
+        with mock.patch("apps.payments.receipts.requests.request") as call:
+            res = self.client.post(f"/api/v1/manual-payments/{newer['id']}/recheck/")
+        call.assert_not_called()  # the bank already confirmed it: no second (paid) check
+        self.assertEqual(res.data["status"], "verified")
+        codes = [self.client.post(f"/api/v1/manual-payments/{newer['id']}/recheck/").status_code for _ in range(12)]
+        self.assertEqual(codes[-1], 429)  # sending proof and checking again: 12 an hour
+
+    def test_customers_cannot_add_accounts(self, _get):
+        self.login(self.customer)
+        res = self.client.post("/api/v1/payment-accounts/", {"provider": "cbe", "account_name": "Sara",
+                                                             "account_number": "1000999988887"}, format="json")
+        self.assertEqual(res.status_code, 403)
+
+    def test_turned_off(self, _get):
+        bid = self.accepted()
+        self.commission(allow_manual_payments=False)
+        res = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9")
+        self.assertEqual(res.status_code, 400)
+
+
+class ExtractTests(PlatformTestCase):
+    def test_finds_links_and_references(self):
+        sms = ("You have transferred ETB 750.00 to Degaf. Receipt: "
+               "https://transactioninfo.ethiotelecom.et/receipt/CHQ0FJ403O Thank you")
+        self.assertEqual(receipts.extract(sms), ("https://transactioninfo.ethiotelecom.et/receipt/CHQ0FJ403O", ""))
+        self.assertEqual(receipts.extract("Ref: FT24123ABCD9, amount 750", "cbe"), ("", "FT24123ABCD9"))
+        self.assertEqual(receipts.extract("chq0fj403o"), ("", "CHQ0FJ403O"))
+        self.assertEqual(receipts.provider_for_url("https://apps.cbe.com.et:100/?id=FT1"), "cbe")
+        self.assertEqual(receipts.to_amount("1,400.50 Birr"), Decimal("1400.50"))
+        self.assertIsNotNone(receipts.to_datetime("05-12-2026 14:30:00"))
+
+
+def minimal_pdf(text):
+    """A tiny one-page PDF with a line of text (enough for the PDF reader)."""
+    stream = f"BT /F1 12 Tf 40 760 Td ({text}) Tj ET".encode()
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+            b"/Resources << /Font << /F1 5 0 R >> >> >>",
+            b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = b"%PDF-1.4\n", []
+    for i, obj in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % i + obj + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)
+    out += b"".join(b"%010d 00000 n \n" % o for o in offsets)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+    return out
+
+
+@override_settings(DEBUG=True, CHAPA_TEST_MODE=True, MEDIA_ROOT=tempfile.mkdtemp())
+@mock.patch("apps.core.routing.requests.get", side_effect=no_network)
+class ManualPaymentConsoleTests(PlatformTestCase):
+    """Degaf staff: add Degaf's accounts, review a receipt and confirm the money arrived."""
+
+    setUp = ManualPaymentTests.setUp
+    accepted = ManualPaymentTests.accepted
+    send = ManualPaymentTests.send
+
+    def test_console_queue_accounts_and_confirm(self, _get):
+        from django.test import Client
+
+        web = Client()
+        web.force_login(self.staff)
+        res = web.post("/console/payment-accounts/add/", {"provider": "awash", "account_name": "Degaf PLC",
+                                                          "account_number": "0132 0045 6789", "sort_order": 3,
+                                                          "is_active": "on"})
+        self.assertEqual(res.status_code, 302)
+        self.assertTrue(PaymentAccount.objects.filter(provider="awash", account_number="013200456789",
+                                                      owner__isnull=True).exists())
+        bid = self.accepted()
+        mp_id = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9").data["id"]  # no key: waits for a person
+        page = web.get("/console/manual-payments/")
+        self.assertContains(page, f"#{mp_id}")
+        self.assertContains(page, "links.et")  # how to turn on the automatic check
+        detail = web.get(f"/console/manual-payments/{mp_id}/")
+        self.assertContains(detail, "FT24123ABCD9")
+        self.assertContains(detail, "Money received")
+        web.post(f"/console/manual-payments/{mp_id}/confirm/")
+        self.assertEqual(ManualPayment.objects.get(pk=mp_id).status, "confirmed")
+        self.assertEqual(Booking.objects.get(pk=bid).status, "accepted")
+        self.assertContains(web.get(f"/console/bookings/{bid}/"), "Transfers with a receipt")
+
+    def test_unknown_receipt_link_is_not_clickable(self, _get):
+        from django.test import Client
+
+        web = Client()
+        web.force_login(self.staff)
+        bid = self.accepted()
+        mp_id = self.send(bid, self.degaf_cbe, proof="https://evil.example/receipt/123").data["id"]
+        page = web.get(f"/console/manual-payments/{mp_id}/")
+        self.assertContains(page, "evil.example/receipt/123")
+        self.assertNotContains(page, 'href="https://evil.example')

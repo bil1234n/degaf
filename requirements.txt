@@ -11,3 +11,4 @@ whitenoise>=6.7
 gunicorn>=22.0
 cloudinary>=1.40
 requests>=2.31
+pypdf>=4.0

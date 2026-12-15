@@ -128,6 +128,17 @@
       {% endfor %}
     </div>
     {% endif %}
+    {% if manual_payments %}
+    <div class="card">
+      <div class="card-head"><h3>{% translate "Transfers with a receipt" %}</h3></div>
+      {% for mp in manual_payments %}
+      <a class="row-between" href="{% url 'console:manual-payment' mp.pk %}" style="padding:12px 20px;border-bottom:1px solid var(--border-2)">
+        <span><span class="small"><strong>{{ mp.amount|money }}</strong> · {{ mp.get_purpose_display }}</span>
+          <div class="small subtle">{{ mp.created_at|date:"d M, H:i" }} · {{ mp.account_label }} {{ mp.account_number|last_digits }}</div></span>
+        {% status_badge mp.status mp.get_status_display %}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
     {% if can_cancel %}
     <form class="card card-pad" method="post" action="{% url 'console:booking-action' b.pk 'cancel' %}">{% csrf_token %}
       <h3 style="font-size:15px;margin-bottom:6px">{% translate "Cancel booking" %}</h3>

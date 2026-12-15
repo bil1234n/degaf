@@ -2,22 +2,26 @@ import json
 import logging
 
 from django.conf import settings
+from django.db.models import Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from drf_spectacular.utils import extend_schema
-from rest_framework import permissions, viewsets
+from rest_framework import mixins, permissions, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 
 from apps.bookings.models import Booking
 from apps.memberships.models import Subscription
 
-from . import chapa, services
-from .models import Payment
-from .serializers import CheckoutSerializer, PaymentSerializer
+from . import chapa, manual, services
+from .models import ManualPayment, Payment, PaymentAccount
+from .serializers import (CheckoutSerializer, ManualOptionsSerializer, ManualPaymentSerializer,
+                          ManualPaymentSubmitSerializer, PaymentAccountSerializer, PaymentSerializer)
 
 logger = logging.getLogger(__name__)
 
@@ -142,3 +146,111 @@ def payment_test_checkout(request, tx_ref):
         services.complete_test_payment(payment, paid=request.POST.get("action") == "pay")
         return redirect(reverse("payment-return", args=[tx_ref]) + ("?app=1" if app else ""))
     return render(request, "web/payment_test_checkout.html", {"payment": payment, "app": app})
+
+
+# --------------------------------------------------------------------------- manual payments
+def _manual_target(request, data):
+    booking = subscription = None
+    if data.get("booking"):
+        booking = get_object_or_404(Booking.objects.select_related("customer", "worker__user", "agency"),
+                                    pk=data["booking"])
+    if data.get("subscription"):
+        subscription = get_object_or_404(Subscription, pk=data["subscription"])
+    return booking, subscription
+
+
+class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+    """Pay outside the app (bank transfer, telebirr…) and send the proof.
+
+    GET  /manual-payments/options/?purpose=booking_fee&booking=12   accounts to pay to, amount, open payment
+    POST /manual-payments/   (multipart) purpose, booking|subscription, account, proof (reference, link or SMS),
+         receipt_url, file (screenshot or PDF), note  → checked with the bank right away
+    GET  /manual-payments/?booking=12   payments of a booking (as payer or receiver)
+    POST /manual-payments/{id}/confirm/   the receiver: "I received it"  (Degaf staff for booking fees)
+    POST /manual-payments/{id}/reject/    the receiver: "Not received" + reason
+    POST /manual-payments/{id}/recheck/   check with the bank again
+    """
+
+    serializer_class = ManualPaymentSerializer
+    permission_classes = (permissions.IsAuthenticated,)
+    filterset_fields = ("booking", "subscription", "status", "purpose")
+    throttle_scope = "manual_payment"
+
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return ManualPayment.objects.none()
+        qs = ManualPayment.objects.select_related("payer", "payee", "booking", "subscription__plan")
+        user = self.request.user
+        return qs if user.is_staff else qs.filter(Q(payer=user) | Q(payee=user))
+
+    def get_throttles(self):
+        # Sending proof and asking the bank again each cost a bank check: 12 an hour per person.
+        return [ScopedRateThrottle()] if self.action in ("create", "recheck") else super().get_throttles()
+
+    def list(self, request, *args, **kwargs):
+        qs = self.filter_queryset(self.get_queryset())
+        for mp in qs.filter(status=ManualPayment.Status.CHECKING)[:3]:
+            manual.refresh(mp)  # the bank was still busy: ask again
+        return super().list(request, *args, **kwargs)
+
+    def retrieve(self, request, *args, **kwargs):
+        mp = manual.refresh(self.get_object())
+        return Response(self.get_serializer(mp).data)
+
+    @extend_schema(request=ManualPaymentSubmitSerializer, responses={201: ManualPaymentSerializer})
+    def create(self, request):
+        ser = ManualPaymentSubmitSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        data = ser.validated_data
+        booking, subscription = _manual_target(request, data)
+        mp = manual.submit(request.user, data["purpose"], data["account"], proof_text=data.get("proof", ""),
+                           receipt_url=data.get("receipt_url", ""), file=data.get("file"), note=data.get("note", ""),
+                           booking=booking, subscription=subscription)
+        return Response(self.get_serializer(mp).data, status=201)
+
+    @extend_schema(responses={200: ManualOptionsSerializer})
+    @action(detail=False, methods=["get"])
+    def options(self, request):
+        purpose = request.query_params.get("purpose", "")
+        if purpose not in Payment.Purpose.values:
+            raise ValidationError({"purpose": "Unknown payment."})
+        booking, subscription = _manual_target(request, request.query_params)
+        data = manual.options(request.user, purpose, booking, subscription)
+        return Response(ManualOptionsSerializer(data, context={"request": request}).data)
+
+    @action(detail=True, methods=["post"])
+    def confirm(self, request, pk=None):
+        mp = manual.confirm(self.get_object(), request.user)
+        mp.refresh_from_db()
+        return Response(self.get_serializer(mp).data)
+
+    @action(detail=True, methods=["post"])
+    def reject(self, request, pk=None):
+        mp = manual.reject(self.get_object(), request.user, request.data.get("reason", ""))
+        return Response(self.get_serializer(mp).data)
+
+    @action(detail=True, methods=["post"])
+    def recheck(self, request, pk=None):
+        mp = manual.recheck(self.get_object(), request.user)
+        return Response(self.get_serializer(mp).data)
+
+
+class PaymentAccountViewSet(viewsets.ModelViewSet):
+    """Where customers can pay you by transfer (professionals and agency owners): bank accounts and wallets."""
+
+    serializer_class = PaymentAccountSerializer
+    permission_classes = (permissions.IsAuthenticated,)
+    pagination_class = None
+
+    def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return PaymentAccount.objects.none()
+        return PaymentAccount.objects.filter(owner=self.request.user)
+
+    def perform_create(self, serializer):
+        user = self.request.user
+        if user.role not in (user.Role.WORKER, user.Role.AGENCY):
+            raise PermissionDenied("Only professionals and agencies receive payments.")
+        if PaymentAccount.objects.filter(owner=user).count() >= 8:
+            raise ValidationError("You can add up to 8 accounts.")
+        serializer.save(owner=user)

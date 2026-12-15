@@ -261,6 +261,126 @@ def payment_verify(request, tx_ref):
     return back(request, "console:payments")
 
 
+# --------------------------------------------------------------------------- manual payments
+MP_TABS = (
+    ("degaf", _("Waiting for Degaf")),
+    ("professional", _("Waiting for professionals")),
+    ("failed", _("Check failed")),
+    ("confirmed", _("Confirmed")),
+    ("rejected", _("Rejected")),
+    ("all", _("All")),
+)
+
+
+def _mp_queryset(tab):
+    from apps.payments.models import ManualPayment
+
+    qs = ManualPayment.objects.select_related("payer", "payee", "booking", "subscription__plan", "receiver_confirmed_by")
+    if tab == "degaf":
+        return qs.filter(payee__isnull=True, status__in=ManualPayment.OPEN_STATUSES)
+    if tab == "professional":
+        return qs.filter(payee__isnull=False, status__in=ManualPayment.OPEN_STATUSES)
+    if tab in ("failed", "confirmed", "rejected"):
+        return qs.filter(status=tab)
+    return qs
+
+
+@staff_required
+def manual_payments(request):
+    """Transfers sent with a receipt: confirm the ones paid to Degaf, follow the ones paid to professionals."""
+    from apps.payments import receipts
+    from apps.payments.models import PaymentAccount
+
+    from .forms_admin import PaymentAccountForm
+
+    tab = request.GET.get("tab") or "degaf"
+    q = search.clean_query(request.GET.get("q"))
+    qs = _mp_queryset(tab)
+    if q:
+        qs = qs.filter(Q(reference__icontains=q) | Q(verified_reference__icontains=q) | Q(booking__reference__icontains=q)
+                       | Q(payer__first_name__icontains=q) | Q(payer__last_name__icontains=q)
+                       | Q(payer__phone__icontains=q.replace(" ", "")))
+    tabs = [(key, label, _mp_queryset(key).count()) for key, label in MP_TABS]
+    return page(request, "manual_payments.html", {
+        "page_obj": paginate(request, qs), "tab": tab, "tabs": tabs, "q": q,
+        "accounts": PaymentAccount.objects.filter(owner__isnull=True), "account_form": PaymentAccountForm(),
+        "checker_ready": receipts.configured(),
+        "enabled": booking_services.BookingSettings.load().allow_manual_payments,
+    })
+
+
+@staff_required
+def manual_payment_detail(request, pk):
+    from apps.payments import manual
+    from apps.payments.models import ManualPayment
+
+    mp = get_object_or_404(ManualPayment.objects.select_related("payer", "payee", "booking", "subscription__plan",
+                                                                "account", "payment", "receiver_confirmed_by"), pk=pk)
+    mp = manual.refresh(mp)
+    others = ManualPayment.objects.filter(Q(booking=mp.booking) if mp.booking_id else Q(subscription=mp.subscription)) \
+        .exclude(pk=mp.pk).order_by("-created_at")[:5]
+    return page(request, "manual_payment_detail.html", {
+        "mp": mp, "others": others, "lx": (mp.verification or {}).get("links_et") or {},
+        "receipt": ((mp.verification or {}).get("links_et") or {}).get("receipt") or {},
+    })
+
+
+@staff_required
+@require_POST
+def manual_payment_action(request, pk, action):
+    from apps.payments import manual
+    from apps.payments.models import ManualPayment
+
+    mp = get_object_or_404(ManualPayment, pk=pk)
+    try:
+        if action == "confirm":
+            manual.confirm(mp, request.user)
+            messages.success(request, _("Payment confirmed and applied."))
+        elif action == "reject":
+            manual.reject(mp, request.user, request.POST.get("reason", ""))
+            messages.success(request, _("Payment rejected. The customer was told why."))
+        elif action == "recheck":
+            mp = manual.recheck(mp, request.user)
+            messages.info(request, _("Checked again: %(s)s") % {"s": mp.get_status_display()})
+    except Exception as exc:  # noqa: BLE001
+        _error(request, exc)
+    return redirect("console:manual-payment", pk=pk)
+
+
+@staff_required
+@require_POST
+def payment_account_save(request, pk=None):
+    from apps.payments.models import PaymentAccount
+
+    from .forms_admin import PaymentAccountForm
+
+    instance = get_object_or_404(PaymentAccount, pk=pk, owner__isnull=True) if pk else None
+    form = PaymentAccountForm(request.POST, instance=instance)
+    if form.is_valid():
+        account = form.save()
+        messages.success(request, _("Saved %(a)s.") % {"a": account.label})
+    else:
+        for field, errors in form.errors.items():
+            messages.error(request, f"{form.fields[field].label if field in form.fields else ''}: {' '.join(errors)}")
+    return redirect(reverse("console:manual-payments") + "#accounts")
+
+
+@staff_required
+@require_POST
+def payment_account_delete(request, pk):
+    from apps.payments.models import PaymentAccount
+
+    account = get_object_or_404(PaymentAccount, pk=pk, owner__isnull=True)
+    if account.manual_payments.exists():
+        account.is_active = False  # keep the history of payments made to it
+        account.save(update_fields=["is_active", "updated_at"])
+        messages.info(request, _("%(a)s is hidden from the app (payments were made to it).") % {"a": account.label})
+    else:
+        account.delete()
+        messages.success(request, _("Account removed."))
+    return redirect(reverse("console:manual-payments") + "#accounts")
+
+
 # --------------------------------------------------------------------------- broadcast
 def _audience(data):
     qs = User.objects.filter(is_active=True)

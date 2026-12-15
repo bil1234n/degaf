@@ -69,6 +69,16 @@ def _start(payment, title, description, app, request=None, subaccount=None):
     return payment
 
 
+def _no_open_transfer(purpose, booking=None, subscription=None):
+    """Stop a double payment: a bank transfer for the same thing is still waiting to be checked."""
+    from .models import ManualPayment
+
+    if ManualPayment.objects.filter(purpose=purpose, booking=booking, subscription=subscription,
+                                    status__in=ManualPayment.OPEN_STATUSES).exists():
+        raise ValidationError("Your bank transfer for this is still being checked. "
+                              "Please wait for the result before paying again.")
+
+
 def checkout_booking_fee(booking, user, app=False, request=None):
     """Pay the booking fee after the professional accepted: booked as soon as Chapa confirms the payment."""
     if user != booking.customer:
@@ -79,6 +89,7 @@ def checkout_booking_fee(booking, user, app=False, request=None):
         raise ValidationError("This booking doesn't need a booking fee payment.")
     if booking.commission_amount <= 0:
         raise ValidationError("This booking has no booking fee.")
+    _no_open_transfer(Payment.Purpose.BOOKING_FEE, booking=booking)
     payment = Payment.objects.create(user=user, purpose=Payment.Purpose.BOOKING_FEE, booking=booking,
                                      amount=booking.commission_amount)
     return _start(payment, "Degaf booking", f"Booking fee {booking.reference}", app, request)
@@ -103,6 +114,7 @@ def checkout_booking(booking, user, app=False, request=None):
         raise ValidationError("This booking is already paid.")
     if not BookingSettings.load().allow_chapa_balance:
         raise ValidationError("Online payment of the rest is turned off. Please pay the professional in cash.")
+    _no_open_transfer(Payment.Purpose.BOOKING, booking=booking)
     amount = booking.balance_due
     if amount <= 0:
         raise ValidationError("Nothing left to pay.")
@@ -120,6 +132,7 @@ def checkout_subscription(subscription, user, app=False, request=None):
         raise ValidationError("This membership is not waiting for payment.")
     if subscription.amount <= 0:
         raise ValidationError("Free plans don't need payment.")
+    _no_open_transfer(Payment.Purpose.SUBSCRIPTION, subscription=subscription)
     payment = Payment.objects.create(user=user, purpose=Payment.Purpose.SUBSCRIPTION, subscription=subscription,
                                      amount=subscription.amount)
     return _start(payment, "Degaf membership", f"{subscription.plan.name} {subscription.billing_cycle}", app, request)
@@ -213,6 +226,6 @@ def _apply_success(payment):
     elif payment.subscription_id:
         sub = payment.subscription
         if sub.status != Subscription.Status.ACTIVE:
-            sub.activate(payment_method="chapa")
+            sub.activate(payment_method="manual" if payment.provider == "manual" else "chapa")
             notify(sub.user, "Membership activated", f"Your {sub.plan.name} membership is now active.",
                    kind="membership", data={"subscription_id": sub.id})

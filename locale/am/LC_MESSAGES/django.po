@@ -3042,3 +3042,255 @@ msgstr "በመኪና"
 
 msgid "Walking"
 msgstr "በእግር"
+
+msgid "Manual payments"
+msgstr "በእጅ የተከፈሉ ክፍያዎች"
+
+msgid "Transfers paid outside the app (bank, telebirr…) with a receipt. Each one is checked with the bank, then confirmed by whoever received the money."
+msgstr "ከመተግበሪያው ውጪ (በባንክ፣ በቴሌብር…) የተከፈሉ ክፍያዎች ከደረሰኝ ጋር። እያንዳንዱ ከባንኩ ጋር ይረጋገጣል፤ ከዚያም ገንዘቡን የተቀበለው ያረጋግጣል።"
+
+msgid "Degaf accounts"
+msgstr "የደጋፍ ሂሳቦች"
+
+msgid "Turn on / off"
+msgstr "አብራ / አጥፋ"
+
+msgid "Paying by transfer is turned off: the app only offers Chapa."
+msgstr "በዝውውር መክፈል ጠፍቷል፤ መተግበሪያው ቻፓን ብቻ ያቀርባል።"
+
+msgid "Turn it on"
+msgstr "አብራው"
+
+msgid "Add at least one Degaf account below – customers need it to pay booking fees by transfer."
+msgstr "ቢያንስ አንድ የደጋፍ ሂሳብ ከታች ያክሉ – ደንበኞች የማስያዣ ክፍያን በዝውውር ለመክፈል ያስፈልጋቸዋል።"
+
+msgid "Waiting for Degaf"
+msgstr "ደጋፍን በመጠባበቅ ላይ"
+
+msgid "Waiting for professionals"
+msgstr "ባለሙያዎችን በመጠባበቅ ላይ"
+
+msgid "Check failed"
+msgstr "ማረጋገጫው አልተሳካም"
+
+msgid "Confirmed"
+msgstr "ተረጋግጧል"
+
+msgid "Receipt reference, booking, customer or phone"
+msgstr "የደረሰኝ ቁጥር፣ ቀጠሮ፣ ደንበኛ ወይም ስልክ"
+
+msgid "Search manual payments"
+msgstr "በእጅ ክፍያዎችን ይፈልጉ"
+
+msgid "Paid to"
+msgstr "የተከፈለው ለ"
+
+msgid "Proof"
+msgstr "ማስረጃ"
+
+msgid "Bank check"
+msgstr "የባንክ ማረጋገጫ"
+
+msgid "Screenshot"
+msgstr "ቅጽበታዊ ገጽ እይታ"
+
+msgid "Receipt link"
+msgstr "የደረሰኝ ሊንክ"
+
+msgid "Transfers customers send with a receipt appear here."
+msgstr "ደንበኞች ከደረሰኝ ጋር የሚልኳቸው ዝውውሮች እዚህ ይታያሉ።"
+
+msgid "Customers pay booking fees and memberships into these accounts. Professionals add their own accounts in the app for the job price."
+msgstr "ደንበኞች የማስያዣና የአባልነት ክፍያ ወደነዚህ ሂሳቦች ይከፍላሉ። ባለሙያዎች ለሥራው ዋጋ የራሳቸውን ሂሳቦች በመተግበሪያው ያክላሉ።"
+
+msgid "Hidden from the app"
+msgstr "ከመተግበሪያው ተደብቋል"
+
+msgid "Save"
+msgstr "አስቀምጥ"
+
+msgid "Remove this account?"
+msgstr "ይህን ሂሳብ ላስወግድ?"
+
+msgid "No accounts yet."
+msgstr "እስካሁን ሂሳብ የለም።"
+
+msgid "Add an account"
+msgstr "ሂሳብ ያክሉ"
+
+msgid "Add account"
+msgstr "ሂሳብ አክል"
+
+msgid "Bank or wallet"
+msgstr "ባንክ ወይም ዋሌት"
+
+msgid "Bank name (for “Other bank”)"
+msgstr "የባንኩ ስም (ለ«ሌላ ባንክ»)"
+
+msgid "Account holder name"
+msgstr "የሂሳቡ ባለቤት ስም"
+
+msgid "Exactly as the bank shows it: receipts are compared with it."
+msgstr "ባንኩ እንደሚያሳየው በትክክል፤ ደረሰኞች ከዚህ ጋር ይነጻጸራሉ።"
+
+msgid "Account number (phone number for wallets)"
+msgstr "የሂሳብ ቁጥር (ለዋሌት የስልክ ቁጥር)"
+
+msgid "Note for the payer (optional)"
+msgstr "ለከፋዩ ማስታወሻ (አማራጭ)"
+
+msgid "e.g. Write your booking number as the reason"
+msgstr "ለምሳሌ፦ የቀጠሮ ቁጥርዎን በምክንያት ቦታ ይጻፉ"
+
+msgid "Show in the app"
+msgstr "በመተግበሪያው አሳይ"
+
+msgid "Manual payment"
+msgstr "በእጅ የተከፈለ ክፍያ"
+
+msgid "Check with the bank again"
+msgstr "ከባንኩ ጋር እንደገና አረጋግጥ"
+
+msgid "Confirmed by %(who)s on %(when)s."
+msgstr "በ%(who)s በ%(when)s ተረጋግጧል።"
+
+msgid "Rejected by %(who)s"
+msgstr "በ%(who)s ውድቅ ተደርጓል"
+
+msgid "Paid to %(name)s: they confirm in the app when the money arrives. You can confirm or reject for them if needed."
+msgstr "ለ%(name)s የተከፈለ፤ ገንዘቡ ሲደርስ በመተግበሪያው ያረጋግጣሉ። ካስፈለገ እርስዎ በእነሱ ፋንታ ማረጋገጥ ወይም ውድቅ ማድረግ ይችላሉ።"
+
+msgid "The bank is still answering – reload in a few seconds."
+msgstr "ባንኩ ገና እየመለሰ ነው – ከጥቂት ሰከንዶች በኋላ እንደገና ይጫኑ።"
+
+msgid "Real receipt from the bank"
+msgstr "ከባንኩ የመጣ እውነተኛ ደረሰኝ"
+
+msgid "Paid to the right account"
+msgstr "ወደ ትክክለኛው ሂሳብ ተከፍሏል"
+
+msgid "Full amount"
+msgstr "ሙሉ መጠን"
+
+msgid "Paid after the booking"
+msgstr "ከቀጠሮው በኋላ ተከፍሏል"
+
+msgid "Receipt not used before"
+msgstr "ደረሰኙ ከዚህ በፊት ጥቅም ላይ አልዋለም"
+
+msgid "Transaction completed"
+msgstr "ግብይቱ ተጠናቋል"
+
+msgid "Checked before on links.et"
+msgstr "ከዚህ በፊት በlinks.et ተረጋግጧል"
+
+msgid "Not checked yet."
+msgstr "ገና አልተረጋገጠም።"
+
+msgid "Checked with"
+msgstr "የተረጋገጠው በ"
+
+msgid "On the receipt"
+msgstr "በደረሰኙ ላይ"
+
+msgid "From"
+msgstr "ከ"
+
+msgid "To"
+msgstr "ለ"
+
+msgid "Paid on"
+msgstr "የተከፈለበት ቀን"
+
+msgid "Decide for the professional"
+msgstr "በባለሙያው ፋንታ ይወስኑ"
+
+msgid "Did the money arrive in Degaf's account?"
+msgstr "ገንዘቡ ወደ ደጋፍ ሂሳብ ደርሷል?"
+
+msgid "Look for %(amount)s on %(acc)s %(num)s before confirming. Confirming books the professional / marks it paid right away."
+msgstr "ከማረጋገጥዎ በፊት %(amount)s በ%(acc)s %(num)s ላይ መግባቱን ያረጋግጡ። ማረጋገጥ ባለሙያውን ወዲያው ያስይዛል / እንደተከፈለ ይመዘግባል።"
+
+msgid "Confirm that the money arrived?"
+msgstr "ገንዘቡ መድረሱን ላረጋግጥ?"
+
+msgid "Money received · confirm"
+msgstr "ገንዘቡ ደርሷል · አረጋግጥ"
+
+msgid "Or reject it – tell the customer why"
+msgstr "ወይም ውድቅ ያድርጉ – ለደንበኛው ምክንያቱን ይንገሩ"
+
+msgid "e.g. No money arrived on this account"
+msgstr "ለምሳሌ፦ ወደዚህ ሂሳብ ምንም ገንዘብ አልገባም"
+
+msgid "Proof sent"
+msgstr "የተላከ ማስረጃ"
+
+msgid "Receipt screenshot"
+msgstr "የደረሰኝ ቅጽበታዊ ምስል"
+
+msgid "Open PDF receipt"
+msgstr "የPDF ደረሰኙን ክፈት"
+
+msgid "Open on the bank's site"
+msgstr "በባንኩ ድረ-ገጽ ክፈት"
+
+msgid "Customer's note"
+msgstr "የደንበኛው ማስታወሻ"
+
+msgid "Problem"
+msgstr "ችግር"
+
+msgid "Must pay"
+msgstr "መከፈል ያለበት"
+
+msgid "Other attempts"
+msgstr "ሌሎች ሙከራዎች"
+
+msgid "Transfers with a receipt"
+msgstr "ከደረሰኝ ጋር የተላኩ ዝውውሮች"
+
+msgid "Payment confirmed and applied."
+msgstr "ክፍያው ተረጋግጦ ተተግብሯል።"
+
+msgid "Payment rejected. The customer was told why."
+msgstr "ክፍያው ውድቅ ተደርጓል። ለደንበኛው ምክንያቱ ተነግሯል።"
+
+msgid "Checked again: %(s)s"
+msgstr "እንደገና ተረጋግጧል፦ %(s)s"
+
+msgid "Saved %(a)s."
+msgstr "%(a)s ተቀምጧል።"
+
+msgid "%(a)s is hidden from the app (payments were made to it)."
+msgstr "%(a)s ከመተግበሪያው ተደብቋል (ክፍያዎች ተደርገውበታል)።"
+
+msgid "Account removed."
+msgstr "ሂሳቡ ተወግዷል።"
+
+msgid "Checking with the bank"
+msgstr "ከባንኩ ጋር በማረጋገጥ ላይ"
+
+msgid "Verified – waiting for the receiver"
+msgstr "ተረጋግጧል – ተቀባዩን በመጠባበቅ ላይ"
+
+msgid "Needs a manual check"
+msgstr "በሰው መረጋገጥ ያስፈልገዋል"
+
+msgid "customers may pay by bank transfer / telebirr and upload the receipt"
+msgstr "ደንበኞች በባንክ ዝውውር / በቴሌብር ከፍለው ደረሰኙን መጫን ይችላሉ"
+
+msgid "Checked with the bank, then confirmed by whoever received the money: Degaf for booking fees and memberships (console → Manual payments), the professional for the job price."
+msgstr "ከባንኩ ጋር ይረጋገጣል፤ ከዚያ ገንዘቡን የተቀበለው ያረጋግጣል፦ ለማስያዣና ለአባልነት ክፍያ ደጋፍ (ኮንሶል → በእጅ ክፍያዎች)፣ ለሥራው ዋጋ ባለሙያው።"
+
+msgid "Other bank"
+msgstr "ሌላ ባንክ"
+
+msgid "Use digits only (account number, or phone number for a wallet)."
+msgstr "ቁጥሮችን ብቻ ይጠቀሙ (የሂሳብ ቁጥር ወይም ለዋሌት የስልክ ቁጥር)።"
+
+msgid "Enter the bank's name."
+msgstr "የባንኩን ስም ያስገቡ።"
+
+msgid "Not a bank's receipt site – don't open it unless you trust it."
+msgstr "የባንክ ደረሰኝ ድረ-ገጽ አይደለም – ካላመኑት አይክፈቱት።"

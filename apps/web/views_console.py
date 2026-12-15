@@ -24,7 +24,7 @@ from apps.bookings import services as booking_services
 from apps.bookings.models import Booking
 from apps.memberships.models import MembershipPlan, Subscription
 from apps.notifications.services import notify
-from apps.payments.models import Payment
+from apps.payments.models import ManualPayment, Payment
 from apps.reviews.models import Review
 from apps.workers.models import Credential, ServiceCategory, WorkerProfile
 from apps.workers.services import refresh_verification, refresh_worker_stats
@@ -71,6 +71,8 @@ def counts():
         "pending_subs": Subscription.objects.filter(status=Subscription.Status.PENDING_PAYMENT).count(),
         "money_due": Booking.objects.filter(Q(fee_status=Booking.FeeStatus.REFUND_DUE) |
                                             Q(payout_status=Booking.PayoutStatus.DUE)).count(),
+        "manual_waiting": ManualPayment.objects.filter(payee__isnull=True,
+                                                       status__in=ManualPayment.OPEN_STATUSES).count(),
     }
 
 
@@ -453,6 +455,7 @@ def booking_detail(request, pk):
         "can_pay": booking.status in Booking.WORK_DONE_STATUSES and booking.payment_status == "unpaid",
         "payment_methods": Booking.PaymentMethod.choices,
         "online_payments": booking.payments.order_by("-created_at")[:6],
+        "manual_payments": booking.manual_payments.select_related("payee").order_by("-created_at")[:6],
         "job_point": [float(booking.latitude), float(booking.longitude)] if booking.latitude is not None else None,
         "pro_pin": {"photo": worker.user.avatar.url if worker.user.avatar else None,
                     "initials": "".join(p[0] for p in worker.user.full_name.split()[:2]).upper(),

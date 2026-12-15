@@ -298,7 +298,7 @@ class CommissionForm(forms.ModelForm):
         model = BookingSettings
         fields = ("booking_fee_percent", "min_booking_fee", "max_booking_fee", "payment_window_minutes",
                   "use_plan_rates", "refund_on_worker_cancel", "refund_on_customer_cancel",
-                  "allow_cash_balance", "allow_chapa_balance")
+                  "allow_cash_balance", "allow_chapa_balance", "allow_manual_payments")
         widgets = {
             "booking_fee_percent": forms.NumberInput(attrs={"step": "0.5", "min": "0", "max": "50"}),
             "min_booking_fee": forms.NumberInput(attrs={"step": "1", "min": "0"}),
@@ -343,4 +343,28 @@ class AppReleaseForm(forms.ModelForm):
                     self.add_error(f"{p}_version", _("Enter the version that is in the store."))
                 if not data.get(f"{p}_url"):
                     self.add_error(f"{p}_url", _("Add the store link so the popup can open it."))
+        return data
+
+
+class PaymentAccountForm(forms.ModelForm):
+    """One of Degaf's accounts that customers pay booking fees and memberships into (Manual payments)."""
+
+    class Meta:
+        from apps.payments.models import PaymentAccount
+
+        model = PaymentAccount
+        fields = ("provider", "bank_name", "account_name", "account_number", "instructions", "sort_order", "is_active")
+        widgets = {"instructions": forms.TextInput(attrs={"placeholder": _("e.g. Write your booking number as the reason")}),
+                   "sort_order": forms.NumberInput(attrs={"min": "0", "step": "1"})}
+
+    def clean(self):
+        import re
+
+        data = super().clean()
+        number = re.sub(r"[\s-]", "", data.get("account_number") or "").lstrip("+")
+        if number and not re.fullmatch(r"\d{6,20}", number):
+            self.add_error("account_number", _("Use digits only (account number, or phone number for a wallet)."))
+        data["account_number"] = number
+        if data.get("provider") == "other" and not data.get("bank_name"):
+            self.add_error("bank_name", _("Enter the bank's name."))
         return data

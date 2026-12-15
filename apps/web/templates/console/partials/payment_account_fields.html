@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="field"><label>{% translate "Bank or wallet" %}</label>
+  <select class="input" name="provider" required>{% for value, label in account_form.fields.provider.choices %}{% if value %}<option value="{{ value }}" {% if acc and acc.provider == value %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}</select></div>
+<div class="field"><label>{% translate "Bank name (for “Other bank”)" %}</label><input class="input" name="bank_name" value="{{ acc.bank_name|default:'' }}" maxlength="80"></div>
+<div class="field"><label>{% translate "Account holder name" %}</label><input class="input" name="account_name" value="{{ acc.account_name|default:'' }}" maxlength="120" required>
+  <span class="help">{% translate "Exactly as the bank shows it: receipts are compared with it." %}</span></div>
+<div class="field"><label>{% translate "Account number (phone number for wallets)" %}</label><input class="input mono" name="account_number" value="{{ acc.account_number|default:'' }}" maxlength="40" inputmode="numeric" required></div>
+<div class="field" style="grid-column:1/-1"><label>{% translate "Note for the payer (optional)" %}</label><input class="input" name="instructions" value="{{ acc.instructions|default:'' }}" maxlength="200" placeholder="{% translate 'e.g. Write your booking number as the reason' %}"></div>
+<div class="field"><label>{% translate "Order" %}</label><input class="input" type="number" min="0" name="sort_order" value="{{ acc.sort_order|default:0 }}"></div>
+<label class="row" style="gap:10px;align-items:center;align-self:end;padding-bottom:10px"><input type="checkbox" name="is_active" {% if not acc or acc.is_active %}checked{% endif %}><span>{% translate "Show in the app" %}</span></label>

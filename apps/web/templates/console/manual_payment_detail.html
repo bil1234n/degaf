@@ -1,0 +1,95 @@
+{% extends "console/base.html" %}{% load degaf i18n %}
+{% block title %}{% translate "Manual payment" %} #{{ mp.pk }}{% endblock %}
+{% block crumbs %}<a href="{% url 'console:manual-payments' %}">{% translate "Manual payments" %}</a><ion-icon name="chevron-forward"></ion-icon><strong class="mono">#{{ mp.pk }}</strong>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="row" style="gap:12px">{{ mp.amount|money }} {% status_badge mp.status mp.get_status_display %}</h1>
+    <p>{{ mp.description }} · {{ mp.created_at|date:"d M Y, H:i" }}</p></div>
+  <div class="actions">
+    {% if mp.status != "confirmed" and mp.status != "rejected" %}
+    <form method="post" action="{% url 'console:manual-payment-action' mp.pk 'recheck' %}">{% csrf_token %}<button class="btn btn-outline"><ion-icon name="refresh-outline"></ion-icon>{% translate "Check with the bank again" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+{% if mp.status == "confirmed" %}
+<div class="alert ok"><ion-icon name="checkmark-done-outline"></ion-icon><div>{% blocktranslate with who=mp.receiver_confirmed_by.full_name when=mp.receiver_confirmed_at|date:"d M Y, H:i" %}Confirmed by {{ who }} on {{ when }}.{% endblocktranslate %}{% if mp.payment %} <a class="link mono" href="{% url 'console:payment' mp.payment.tx_ref %}">{{ mp.payment.tx_ref }}</a>{% endif %}</div></div>
+{% elif mp.status == "rejected" %}
+<div class="alert warn"><ion-icon name="close-circle-outline"></ion-icon><div>{% blocktranslate with who=mp.receiver_confirmed_by.full_name %}Rejected by {{ who }}{% endblocktranslate %}: {{ mp.rejection_reason }}</div></div>
+{% elif mp.payee and mp.status != "checking" %}
+<div class="alert info"><ion-icon name="person-outline"></ion-icon><div>{% blocktranslate with name=mp.payee.full_name %}Paid to {{ name }}: they confirm in the app when the money arrives. You can confirm or reject for them if needed.{% endblocktranslate %}</div></div>
+{% endif %}
+
+<div class="grid-2" style="align-items:start">
+  <div class="stack" style="gap:20px">
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Bank check" %}</h3>
+      {% if mp.status == "checking" %}<p class="small muted"><ion-icon name="time-outline"></ion-icon> {% translate "The bank is still answering – reload in a few seconds." %}</p>{% endif %}
+      <div class="stack" style="gap:10px">
+      {% for c in mp.checks %}
+        <div class="row" style="gap:10px;align-items:flex-start"><span style="font-size:20px;line-height:1">{{ c.ok|check_icon }}</span>
+          <div><strong style="font-size:14px">{% if c.key == "genuine" %}{% translate "Real receipt from the bank" %}{% elif c.key == "receiver" %}{% translate "Paid to the right account" %}{% elif c.key == "amount" %}{% translate "Full amount" %}{% elif c.key == "date" %}{% translate "Paid after the booking" %}{% elif c.key == "unique" %}{% translate "Receipt not used before" %}{% elif c.key == "status" %}{% translate "Transaction completed" %}{% elif c.key == "history" %}{% translate "Checked before on links.et" %}{% else %}{{ c.key }}{% endif %}</strong>
+            <span class="small muted" style="display:block">{{ c.detail }}</span></div></div>
+      {% empty %}<p class="small muted">{% translate "Not checked yet." %}</p>{% endfor %}
+      </div>
+      {% if mp.verify_source == "links.et" %}<p class="small subtle mt">{% translate "Checked with" %}: links.et</p>{% endif %}
+    </div>
+
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "On the receipt" %}</h3>
+      <dl class="dl">
+        <dt>{% translate "Amount" %}</dt><dd>{% if mp.verified_amount is not None %}{{ mp.verified_amount|money }}{% else %}—{% endif %}</dd>
+        <dt>{% translate "From" %}</dt><dd>{{ mp.verified_sender|default:"—" }}</dd>
+        <dt>{% translate "To" %}</dt><dd>{{ mp.verified_receiver|default:"—" }} {% if mp.verified_receiver_account %}<span class="mono subtle">{{ mp.verified_receiver_account }}</span>{% endif %}</dd>
+        <dt>{% translate "Reference" %}</dt><dd class="mono">{{ mp.verified_reference|default:mp.reference|default:"—" }}</dd>
+        <dt>{% translate "Paid on" %}</dt><dd>{{ mp.verified_paid_at|default:"—" }}</dd>
+      </dl>
+    </div>
+
+    {% if mp.status != "confirmed" and mp.status != "rejected" %}
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:6px">{% if mp.payee %}{% translate "Decide for the professional" %}{% else %}{% translate "Did the money arrive in Degaf's account?" %}{% endif %}</h3>
+      <p class="small muted" style="margin-bottom:14px">{% blocktranslate with acc=mp.account_label num=mp.account_number amount=mp.amount|money %}Look for {{ amount }} on {{ acc }} {{ num }} before confirming. Confirming books the professional / marks it paid right away.{% endblocktranslate %}</p>
+      <form method="post" action="{% url 'console:manual-payment-action' mp.pk 'confirm' %}" onsubmit="return confirm('{% translate "Confirm that the money arrived?" %}')">{% csrf_token %}
+        <button class="btn btn-success btn-block"{% if mp.status == "checking" %} disabled{% endif %}><ion-icon name="checkmark-circle-outline"></ion-icon>{% translate "Money received · confirm" %}</button></form>
+      <form method="post" action="{% url 'console:manual-payment-action' mp.pk 'reject' %}" class="mt-sm">{% csrf_token %}
+        <div class="field"><label for="reject-reason">{% translate "Or reject it – tell the customer why" %}</label>
+          <input class="input" id="reject-reason" name="reason" required minlength="3" maxlength="255" placeholder="{% translate 'e.g. No money arrived on this account' %}"></div>
+        <button class="btn btn-outline btn-block" style="color:var(--danger)"><ion-icon name="close-circle-outline"></ion-icon>{% translate "Reject" %}</button></form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="stack" style="gap:20px">
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Proof sent" %}</h3>
+      {% if mp.receipt_file %}
+        {% if mp.file_kind == "image" %}<a href="{{ mp.receipt_file.url }}" target="_blank" rel="noopener"><img src="{{ mp.receipt_file.url }}" alt="{% translate 'Receipt screenshot' %}" class="mp-receipt"></a>
+        {% else %}<a class="btn btn-outline" href="{{ mp.receipt_file.url }}" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>{% translate "Open PDF receipt" %}</a>{% endif %}
+      {% endif %}
+      <dl class="dl mt">
+        <dt>{% translate "Reference" %}</dt><dd class="mono">{{ mp.reference|default:"—" }}</dd>
+        <dt>{% translate "Receipt link" %}</dt><dd>{% if not mp.receipt_url %}—{% elif mp.receipt_url|bank_receipt_link %}<a class="link" href="{{ mp.receipt_url }}" target="_blank" rel="noopener noreferrer">{% translate "Open on the bank's site" %}</a>{% else %}<span class="mono small">{{ mp.receipt_url|truncatechars:60 }}</span><div class="small" style="color:var(--danger)">{% translate "Not a bank's receipt site – don't open it unless you trust it." %}</div>{% endif %}</dd>
+        <dt>{% translate "Customer's note" %}</dt><dd>{{ mp.note|default:"—" }}</dd>
+        {% if mp.failure_reason %}<dt>{% translate "Problem" %}</dt><dd style="color:var(--danger)">{{ mp.failure_reason }}</dd>{% endif %}
+      </dl>
+    </div>
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:14px">{% translate "Payment" %}</h3>
+      <dl class="dl">
+        <dt>{% translate "Payer" %}</dt><dd>{{ mp.payer.full_name }} · {{ mp.payer.phone }}</dd>
+        <dt>{% translate "Paid to" %}</dt><dd>{% if mp.payee %}{{ mp.payee.full_name }}{% else %}Degaf{% endif %}</dd>
+        <dt>{% translate "Account" %}</dt><dd>{{ mp.account_label }} · <span class="mono">{{ mp.account_number }}</span><span class="small muted" style="display:block">{{ mp.account_name }}</span></dd>
+        <dt>{% translate "Must pay" %}</dt><dd>{{ mp.amount|money }}</dd>
+        <dt>{% translate "For" %}</dt><dd>{% if mp.booking %}<a class="link mono" href="{% url 'console:booking' mp.booking_id %}">{{ mp.booking.reference }}</a> · {% status_badge mp.booking.status mp.booking.get_status_display %}{% else %}{{ mp.subscription.plan.name }}{% endif %}</dd>
+      </dl>
+    </div>
+    {% if others %}
+    <div class="card card-pad">
+      <h3 style="font-size:15px;margin-bottom:10px">{% translate "Other attempts" %}</h3>
+      {% for o in others %}<div class="row-between small" style="padding:8px 0;border-bottom:1px solid var(--border-2)"><a class="link mono" href="{% url 'console:manual-payment' o.pk %}">#{{ o.pk }}</a><span>{{ o.created_at|date:"d M, H:i" }}</span>{% status_badge o.status o.get_status_display %}</div>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

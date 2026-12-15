@@ -177,7 +177,8 @@ REST_FRAMEWORK = {
     ),
     "DEFAULT_THROTTLE_RATES": {"anon": "60/min", "user": "300/min", "auth": "10/min",
                                "pin": "30/min", "pin_reset": "5/hour", "route": "40/min",
-                               "places": "90/min"},
+                               "places": "90/min",
+                               "manual_payment": "12/hour"},
     "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
 }
 
@@ -246,6 +247,14 @@ CHAPA = {
 APP_RETURN_URL = env("APP_RETURN_URL", default="degaf://payment")
 # Without Chapa keys, DEBUG servers show a local test checkout so the booking flow can be tried end to end.
 CHAPA_TEST_MODE = env.bool("CHAPA_TEST_MODE", default=DEBUG)
+
+# ---------------------------------------------------------------------------
+# Manual payments (transfer + receipt): checked with the bank through links.et (https://links.et).
+# Without a key every transfer waits for a person to check it (console → Manual payments).
+# ---------------------------------------------------------------------------
+LINKS_ET_API_KEY = env("LINKS_ET_API_KEY", default="")
+LINKS_ET_URL = env("LINKS_ET_URL", default="https://links.et")
+LINKS_ET_WAIT_MS = env.int("LINKS_ET_WAIT_MS", default=8000)
 
 # ---------------------------------------------------------------------------
 # Place search for the map picker (see apps/core/places.py); empty URL turns a service off

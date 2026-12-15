@@ -18,6 +18,8 @@ STATUS_TONES = {
     "paid": "success", "unpaid": "warning", "refunded": "muted",
     # verification
     "verified": "success", "unverified": "muted", "rejected": "danger",
+    # manual payments
+    "checking": "info", "review": "warning", "confirmed": "success",
     # subscriptions / invitations
     "active": "success", "pending_payment": "warning", "expired": "muted",
 }
@@ -138,3 +140,28 @@ def status_label(value):
         return Booking.Status(value).label
     except ValueError:
         return str(value).replace("_", " ").capitalize()
+
+
+@register.filter
+def bank_receipt_link(url):
+    """True when a receipt link points to a known bank / wallet receipt site (others are shown as text)."""
+    from apps.payments.receipts import provider_for_url
+
+    return bool(url) and bool(provider_for_url(url))
+
+
+@register.filter
+def last_digits(value, n=4):
+    """Account numbers shown short: ••4521."""
+    text = str(value or "")
+    return f"••{text[-int(n):]}" if len(text) > int(n) else text
+
+
+@register.filter
+def check_icon(ok):
+    """Icon + tone for one automatic check (True / False / None)."""
+    if ok is True:
+        return format_html('<ion-icon name="checkmark-circle" style="color:var(--success)"></ion-icon>')
+    if ok is False:
+        return format_html('<ion-icon name="close-circle-outline" style="color:var(--danger)"></ion-icon>')
+    return format_html('<ion-icon name="help-circle-outline" style="color:var(--warning)"></ion-icon>')
