@@ -26,6 +26,10 @@ def _base_url(request=None):
     return settings.SITE_URL
 
 
+def public_url(request=None):
+    return _base_url(request)
+
+
 def _urls(payment, app=False, request=None):
     base = _base_url(request)
     callback = base + reverse("chapa-webhook")

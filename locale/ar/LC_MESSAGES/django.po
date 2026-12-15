@@ -859,6 +859,39 @@ msgstr "تعذّر على %(who)s تأكيد دفعتك البالغة %(amount)
 msgid "Unknown payment."
 msgstr "دفعة غير معروفة."
 
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. Please pay with Chapa."
+msgstr "تعذّر على %(who)s تأكيد دفعتك البالغة %(amount)s: %(reason)s. يرجى الدفع عبر Chapa."
+
+msgid "You've used all %(max)s tries to send a receipt for this payment. Please pay with Chapa."
+msgstr "لقد استخدمت جميع المحاولات (%(max)s) لإرسال إيصال لهذه الدفعة. يرجى الدفع عبر Chapa."
+
+msgid "You already sent this receipt and it didn't pass the check. Send the receipt of your payment to the account shown."
+msgstr "لقد أرسلت هذا الإيصال من قبل ولم يجتز التحقق. أرسل إيصال الدفعة التي حوّلتها إلى الحساب المعروض."
+
+msgid "Only Degaf staff can check this payment with the bank again."
+msgstr "يمكن لموظفي Degaf فقط إعادة التحقق من هذه الدفعة مع البنك."
+
+msgid "Receipt verified"
+msgstr "تم التحقق من الإيصال"
+
+msgid "The bank confirmed your transfer of %(amount)s. %(name)s will confirm it soon."
+msgstr "أكّد البنك تحويلك البالغ %(amount)s. سيؤكد %(name)s استلامه قريبًا."
+
+msgid "Receipt waiting for a check"
+msgstr "الإيصال بانتظار التحقق"
+
+msgid "We couldn't check your transfer of %(amount)s automatically. %(name)s will check the account and confirm."
+msgstr "تعذّر علينا التحقق من تحويلك البالغ %(amount)s تلقائيًا. سيتحقق %(name)s من الحساب ثم يؤكد."
+
+msgid "Receipt not accepted"
+msgstr "لم يتم قبول الإيصال"
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Send the right receipt (tries left: %(left)s)."
+msgstr "لم يجتز إيصالك البالغ %(amount)s تحقق البنك. أرسل الإيصال الصحيح (المحاولات المتبقية: %(left)s)."
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Please pay with Chapa."
+msgstr "لم يجتز إيصالك البالغ %(amount)s تحقق البنك. يرجى الدفع عبر Chapa."
+
 msgid "Paying by transfer is turned off. Please use Chapa."
 msgstr "الدفع بالتحويل متوقف. يرجى استخدام Chapa."
 

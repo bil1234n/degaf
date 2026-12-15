@@ -8,9 +8,12 @@ what we expect. On top of that we check that the receipt is recent and was never
 Each check gives True (passed), False (failed) or None (can't tell – a person looks at it).
 """
 import base64
+import hashlib
+import hmac
 import io
 import logging
 import re
+import time
 import uuid
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
@@ -18,6 +21,7 @@ from urllib.parse import urlparse
 
 import requests
 from django.conf import settings
+from django.core.cache import cache
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)
@@ -213,6 +217,63 @@ def receipt_fields(receipt):
     return out
 
 
+RUNNING = ("queued", "running", "processing", "pending")
+# Words in links.et errors that say "the bank / the service had a problem", not "this receipt is wrong".
+TRANSIENT = re.compile(r"\b(time[ds]?[ _]?out|unavailable|upstream|busy|rate[ _]?limit\w*|overload\w*|temporar\w*|"
+                       r"network|internal|try again|maintenance)\b")
+
+
+def _waiting_id(data):
+    """The requestId to ask again with when links.et (or the bank behind it) is still working, else None."""
+    upstream = data.get("upstream") if isinstance(data.get("upstream"), dict) else {}
+    inner = upstream.get("result") if isinstance(upstream.get("result"), dict) else {}
+    for level in (data, upstream, inner):
+        if str(level.get("processingStatus") or "").lower() in RUNNING:
+            return str(level.get("requestId") or inner.get("requestId") or upstream.get("requestId")
+                       or data.get("requestId") or "")
+    return None
+
+
+def _transient(error):
+    """The error text when a finished check failed because of the bank or links.et itself (a person checks it)."""
+    if not error:
+        return ""
+    code = str(error.get("code") or "") if isinstance(error, dict) else ""
+    message = str(error.get("message") or "") if isinstance(error, dict) else str(error)
+    status = error.get("status") if isinstance(error, dict) else None
+    words = f"{code} {message}".lower().replace("_", " ")
+    if (isinstance(status, int) and status >= 500) or TRANSIENT.search(words):
+        return f"{code} {message}".strip() or "The bank didn't answer"
+    return ""
+
+
+def interpret(status_code, data, reason=""):
+    """links.et's answer (to a call, a poll or a webhook) → {"state": "done" | "queued" | "error", ...}."""
+    data = data if isinstance(data, dict) else {}
+    if status_code in (200, 202):
+        waiting = _waiting_id(data)
+        if waiting is not None or status_code == 202:
+            return {"state": "queued", "request_id": waiting or str(data.get("requestId") or ""), "data": data}
+        upstream = data.get("upstream") if isinstance(data.get("upstream"), dict) else {}
+        result = upstream.get("result") if isinstance(upstream.get("result"), dict) else data
+        if not result.get("ok") and str(result.get("processingStatus") or "").lower() == "failed":
+            problem = _transient(result.get("error"))
+            if problem:
+                return {"state": "error", "error": problem[:120], "code": "bank_unavailable"}
+        return {"state": "done", "data": data}
+    err = data.get("error")
+    code = err.get("code") if isinstance(err, dict) else ""
+    message = err.get("message") if isinstance(err, dict) else (err or reason)
+    # 400 without a code is "bad link or the bank was busy"; treat it like a receipt that wasn't found.
+    if status_code == 400 and not code:
+        return {"state": "done", "data": {"ok": False, "error": message or "Receipt not found"}}
+    return {"state": "error", "error": f"{status_code} {code or ''} {message or ''}".strip(), "code": code or ""}
+
+
+def new_key():
+    return f"degaf-{uuid.uuid4()}"
+
+
 class LinksEt:
     """Small client for the links.et API (https://links.et/docs)."""
 
@@ -220,51 +281,104 @@ class LinksEt:
         self.base = getattr(settings, "LINKS_ET_URL", "https://links.et").rstrip("/")
         self.key = api_key()
         self.wait_ms = int(getattr(settings, "LINKS_ET_WAIT_MS", 8000))
+        self.image_timeout = int(getattr(settings, "LINKS_ET_IMAGE_TIMEOUT", 25))
 
-    def _headers(self):
-        # A new idempotency key for every call (links.et replays the first answer for a reused key).
-        return {"x-api-key": self.key, "content-type": "application/json", "Idempotency-Key": f"degaf-{uuid.uuid4()}"}
+    def _headers(self, idempotency_key=None):
+        # links.et answers a repeated Idempotency-Key with the first call's answer (no second check, no second
+        # charge), so the same key is used again only to collect the answer of a call that timed out.
+        return {"x-api-key": self.key, "content-type": "application/json",
+                "Idempotency-Key": idempotency_key or new_key()}
 
-    def _call(self, method, path, body=None):
+    def _call(self, method, path, body=None, timeout=None, idempotency_key=None):
         try:
-            res = requests.request(method, f"{self.base}{path}", json=body, headers=self._headers(),
-                                   timeout=self.wait_ms / 1000 + 8)
+            res = requests.request(method, f"{self.base}{path}", json=body, headers=self._headers(idempotency_key),
+                                   timeout=timeout or (self.wait_ms / 1000 + 8))
         except requests.RequestException as exc:
-            return {"state": "error", "error": f"Verification service unreachable: {exc.__class__.__name__}"}
+            # No answer: the check may still be running at links.et (it then calls our webhook).
+            return {"state": "error", "error": f"Verification service unreachable: {exc.__class__.__name__}",
+                    "network": True}
         try:
             data = res.json()
         except ValueError:
             data = {}
-        if res.status_code == 202:
-            return {"state": "queued", "request_id": data.get("requestId", ""), "data": data}
-        if res.status_code == 200:
-            if data.get("processingStatus") in ("queued", "running"):
-                return {"state": "queued", "request_id": data.get("requestId", ""), "data": data}
-            return {"state": "done", "data": data}
-        err = data.get("error")
-        code = err.get("code") if isinstance(err, dict) else ""
-        message = err.get("message") if isinstance(err, dict) else (err or res.reason)
-        logger.warning("links.et %s %s -> %s %s", method, path, res.status_code, code)
-        # 400 without a code is "bad link or the bank was busy"; treat it like a receipt that wasn't found.
-        if res.status_code == 400 and not code:
-            return {"state": "done", "data": {"ok": False, "error": message or "Receipt not found"}}
-        return {"state": "error", "error": f"{res.status_code} {code or ''} {message or ''}".strip(), "code": code}
+        out = interpret(res.status_code, data, res.reason)
+        if out["state"] == "error":
+            logger.warning("links.et %s %s -> %s %s", method, path, res.status_code, out.get("code", ""))
+        return out
 
-    def verify(self, url="", reference="", image_b64="", expect=None):
+    def verify(self, url="", reference="", image_b64="", expect=None, webhook_url="", idempotency_key=None,
+               timeout=None):
+        """Ask links.et to check a receipt link, a reference or a screenshot. With `webhook_url` links.et also
+        sends the result there – that's how an answer slower than our wait still arrives."""
         expect = {k: v for k, v in (expect or {}).items() if v not in (None, "")}
         if image_b64:
             body = {"images": [{"imageBase64": image_b64}]}
-            if expect:
-                body["expect"] = expect
-            return self._call("POST", "/api/verify-image", body)
-        body = {"url": url} if url else {"reference": reference}
-        body["waitMs"] = self.wait_ms
+            path, timeout = "/api/verify-image", timeout or self.image_timeout
+        else:
+            body = {"url": url} if url else {"reference": reference}
+            body["waitMs"] = self.wait_ms
+            path = "/api/verify"
         if expect:
             body["expect"] = expect
-        return self._call("POST", "/api/verify", body)
+        if webhook_url:
+            body["webhookUrl"] = webhook_url
+        return self._call("POST", path, body, timeout=timeout, idempotency_key=idempotency_key)
 
     def poll(self, request_id):
         return self._call("GET", f"/api/verify/{request_id}")
+
+
+WEBHOOK_SECRET_CACHE = "links-et-webhook-secret"
+
+
+def webhook_secret(fresh=False):
+    """The secret links.et signs its webhooks with: from the settings, else asked from links.et (and kept)."""
+    secret = getattr(settings, "LINKS_ET_WEBHOOK_SECRET", "")
+    if secret:
+        return secret
+    if not fresh:
+        secret = cache.get(WEBHOOK_SECRET_CACHE)
+        if secret:
+            return secret
+    client = LinksEt()
+    if not client.key:
+        return ""
+    try:
+        res = requests.get(f"{client.base}/api/webhooks/secret", headers={"x-api-key": client.key}, timeout=8)
+        secret = str((res.json() or {}).get("secret") or "") if res.status_code == 200 else ""
+    except (requests.RequestException, ValueError, AttributeError):
+        secret = ""
+    if secret:
+        cache.set(WEBHOOK_SECRET_CACHE, secret, 6 * 3600)
+    return secret
+
+
+def signature_ok(raw_body, header, secret, now=None, tolerance=300):
+    """Links-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256 of "t." + raw body, keyed with the whole secret>."""
+    if not (secret and header):
+        return False
+    stamp, signatures = "", []
+    for part in header.split(","):
+        name, _, value = part.strip().partition("=")
+        if name == "t":
+            stamp = value
+        elif name == "v1" and value:
+            signatures.append(value)
+    if not (stamp.isdigit() and signatures):
+        return False
+    if abs((now if now is not None else time.time()) - int(stamp)) > tolerance:
+        return False  # an old (replayed) message
+    expected = hmac.new(secret.encode(), stamp.encode() + b"." + raw_body, hashlib.sha256).hexdigest()
+    return any(hmac.compare_digest(expected, sig) for sig in signatures)
+
+
+def valid_webhook(raw_body, header):
+    """True when links.et signed this body. The secret is asked again once in case it was replaced."""
+    if signature_ok(raw_body, header, webhook_secret()):
+        return True
+    if getattr(settings, "LINKS_ET_WEBHOOK_SECRET", ""):
+        return False
+    return signature_ok(raw_body, header, webhook_secret(fresh=True))
 
 
 def check_connection():

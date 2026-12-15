@@ -70,6 +70,9 @@ class ManualPaymentSerializer(serializers.ModelSerializer):
     can_confirm = serializers.SerializerMethodField()
     is_open = serializers.BooleanField(read_only=True)
     booking_reference = serializers.CharField(source="booking.reference", read_only=True, default="")
+    try_number = serializers.SerializerMethodField(help_text="This was try n of tries_max for its payment")
+    tries_max = serializers.SerializerMethodField()
+    tries_left = serializers.SerializerMethodField(help_text="Receipts the customer may still send for this payment")
 
     class Meta:
         model = ManualPayment
@@ -78,8 +81,31 @@ class ManualPaymentSerializer(serializers.ModelSerializer):
                   "receipt_url", "receipt_file_url", "file_kind", "note", "checks", "failure_reason",
                   "verified_amount", "verified_sender", "verified_receiver", "verified_receiver_account",
                   "verified_reference", "verified_paid_at", "payer_name", "payee", "payee_name", "can_confirm",
-                  "rejection_reason", "receiver_confirmed_at", "created_at")
+                  "rejection_reason", "receiver_confirmed_at", "try_number", "tries_max", "tries_left", "created_at")
         read_only_fields = fields
+
+    def _sent(self, obj):
+        from .manual import sent_for
+
+        cache = self.context.setdefault("_sent_ids", {})
+        key = (obj.purpose, obj.booking_id, obj.subscription_id)
+        if key not in cache:
+            cache[key] = list(sent_for(obj.purpose, obj.booking_id, obj.subscription_id).values_list("id", flat=True))
+        return cache[key]
+
+    def get_try_number(self, obj) -> int:
+        ids = self._sent(obj)
+        return len(ids) - ids.index(obj.id) if obj.id in ids else 1
+
+    def get_tries_max(self, obj) -> int:
+        from .manual import max_tries
+
+        return max_tries()
+
+    def get_tries_left(self, obj) -> int:
+        from .manual import max_tries
+
+        return max(0, max_tries() - len(self._sent(obj)))
 
     def get_payee(self, obj) -> str:
         return "degaf" if obj.payee_id is None else "professional"
@@ -122,4 +148,8 @@ class ManualOptionsSerializer(serializers.Serializer):
     accounts = PaymentAccountSerializer(many=True)
     verification = serializers.BooleanField()
     open_payment = ManualPaymentSerializer(allow_null=True)
+    last_payment = ManualPaymentSerializer(allow_null=True, help_text="The newest transfer sent for this payment")
+    tries_max = serializers.IntegerField(help_text="Receipts a customer may send for one payment")
+    tries_used = serializers.IntegerField()
+    tries_left = serializers.IntegerField(help_text="0: transfer is closed for this payment – pay with Chapa")
 

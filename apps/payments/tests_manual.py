@@ -1,6 +1,10 @@
 """Manual payments: pay by transfer, send the proof, checked with the bank (links.et, simulated here) and
 confirmed by whoever received the money."""
+import hashlib
+import hmac
+import json
 import tempfile
+import time
 from datetime import timedelta
 from decimal import Decimal
 from unittest import mock
@@ -10,6 +14,7 @@ from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from apps.accounts.models import User
 from apps.bookings import services as booking_services
@@ -18,7 +23,7 @@ from apps.core.tests_utils import PlatformTestCase
 from apps.notifications.models import Notification
 from apps.notifications.services import localized, user_language
 
-from . import receipts
+from . import manual, receipts
 from .models import ManualPayment, Payment, PaymentAccount
 
 JOB = {"latitude": 9.0102, "longitude": 38.7631}
@@ -76,10 +81,32 @@ class ManualPaymentTests(PlatformTestCase):
         self.client.post(f"/api/v1/bookings/{bid}/accept/", {}, format="json")
         return bid
 
-    def send(self, bid, account, purpose="booking_fee", **extra):
+    def send(self, bid, account, purpose="booking_fee", secure=False, **extra):
         self.login(self.customer)
         return self.client.post("/api/v1/manual-payments/", {"purpose": purpose, "booking": bid,
-                                                             "account": account.id, **extra}, format="multipart")
+                                                             "account": account.id, **extra}, format="multipart",
+                                secure=secure)
+
+    def options(self, bid, purpose="booking_fee"):
+        self.login(self.customer)
+        return self.client.get("/api/v1/manual-payments/options/", {"purpose": purpose, "booking": bid}).data
+
+    def hook(self, path, raw, secret="whsec_test"):
+        """links.et calling our webhook: Links-Signature t=<unix>,v1=<HMAC-SHA256 of "t." + body>."""
+        stamp = int(time.time())
+        sig = hmac.new(secret.encode(), f"{stamp}.".encode() + raw, hashlib.sha256).hexdigest()
+        return self.client.post(path, data=raw, content_type="application/json",
+                                HTTP_LINKS_SIGNATURE=f"t={stamp},v1={sig}")
+
+    def age(self, mp, seconds):
+        """Make a pending check look `seconds` older."""
+        mp.refresh_from_db()
+        info = dict(mp.verification)
+        back = lambda value: (parse_datetime(value) - timedelta(seconds=seconds)).isoformat()  # noqa: E731
+        info["pending"] = {**info["pending"], "since": back(info["pending"]["since"]),
+                           "asked": back(info["pending"]["asked"])}
+        ManualPayment.objects.filter(pk=mp.pk).update(verification=info,
+                                                      verify_polled_at=timezone.now() - timedelta(seconds=seconds))
 
     # ------------------------------------------------------------------ booking fee → Degaf
     @override_settings(**KEY)
@@ -132,18 +159,19 @@ class ManualPaymentTests(PlatformTestCase):
         self.assertEqual(calls[0]["url"], "https://apps.cbe.com.et:100/?id=FT24123ABCD923456789")
         self.assertEqual(res.data["status"], "verified")
 
-    @override_settings(**KEY)
+    @override_settings(**KEY, MANUAL_PAYMENT_MAX_TRIES=10)
     def test_fraud_checks(self, _get):
         bid = self.accepted()
         cases = [
-            (receipt(amount="500.00") | {"amountCheck": {"match": False, "result": "under", "paid": 500}}, "amount"),
-            (receipt(match=False, receiver="Someone Else"), "receiver"),
-            (receipt(when=timezone.now() - timedelta(days=20)), "date"),
+            (receipt(amount="500.00", ref="CHQ0FJ4XX1") | {"amountCheck": {"match": False, "result": "under", "paid": 500}},
+             "amount"),
+            (receipt(match=False, receiver="Someone Else", ref="CHQ0FJ4XX2"), "receiver"),
+            (receipt(when=timezone.now() - timedelta(days=20), ref="CHQ0FJ4XX3"), "date"),
             ({"ok": False, "error": "Receipt not found", "receipt": None}, "genuine"),
         ]
-        for data, failed in cases:
+        for i, (data, failed) in enumerate(cases, start=1):
             with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, data)):
-                res = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ4XXX")
+                res = self.send(bid, self.degaf_telebirr, proof=f"CHQ0FJ4XX{i}")
             self.assertEqual(res.data["status"], "failed", failed)
             self.assertFalse(next(c for c in res.data["checks"] if c["key"] == failed)["ok"], failed)
         # A receipt already used for an accepted payment can't be used again.
@@ -190,6 +218,10 @@ class ManualPaymentTests(PlatformTestCase):
         self.assertEqual(res.data["status"], "review")
         self.login(self.staff)
         mp_id = res.data["id"]
+        self.login(self.customer)
+        res = self.client.post(f"/api/v1/manual-payments/{mp_id}/recheck/")
+        self.assertEqual(res.status_code, 400)  # each bank check costs: customers can't repeat it, a person checks
+        self.login(self.staff)
         res = self.client.post(f"/api/v1/manual-payments/{mp_id}/reject/", {"reason": "No money arrived"})
         self.assertEqual(res.data["status"], "rejected")
         title = localized(user_language(self.customer), "Payment not confirmed")  # in the customer's language
@@ -329,7 +361,7 @@ class ManualPaymentTests(PlatformTestCase):
     @override_settings(**KEY)
     def test_checking_again_is_limited(self, _get):
         bid = self.accepted()
-        bad = receipt(match=False, receiver="Someone Else")
+        bad = receipt(match=False, receiver="Someone Else", ref="CHQ0FJ4XXX")
         with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, bad)):
             failed = self.send(bid, self.degaf_telebirr, proof="CHQ0FJ4XXX").data
         with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, receipt())):
@@ -343,6 +375,139 @@ class ManualPaymentTests(PlatformTestCase):
         self.assertEqual(res.data["status"], "verified")
         codes = [self.client.post(f"/api/v1/manual-payments/{newer['id']}/recheck/").status_code for _ in range(12)]
         self.assertEqual(codes[-1], 429)  # sending proof and checking again: 12 an hour
+
+    # ------------------------------------------------------------------ two tries, then Chapa only
+    @override_settings(**KEY)
+    def test_two_tries_then_only_chapa(self, _get):
+        bid = self.accepted()
+        opts = self.options(bid)
+        self.assertEqual((opts["tries_max"], opts["tries_used"], opts["tries_left"], opts["last_payment"]),
+                         (2, 0, 2, None))
+        wrong = receipt(match=False, receiver="Someone Else", ref="CHQ1111111")
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, wrong)):
+            first = self.send(bid, self.degaf_telebirr, proof="CHQ1111111").data
+        self.assertEqual((first["status"], first["try_number"], first["tries_left"]), ("failed", 1, 1))
+        with mock.patch("apps.payments.receipts.requests.request") as call:
+            res = self.send(bid, self.degaf_telebirr, proof="chq1111111")  # the same wrong receipt again
+        call.assert_not_called()
+        self.assertEqual(res.status_code, 400)  # refused before the bank is asked: it doesn't use the last try
+        opts = self.options(bid)
+        self.assertEqual((opts["tries_used"], opts["tries_left"], opts["last_payment"]["id"]), (1, 1, first["id"]))
+
+        wrong = receipt(when=timezone.now() - timedelta(days=20), ref="CHQ2222222")
+        with mock.patch("apps.payments.receipts.requests.request", return_value=FakeRes(200, wrong)):
+            second = self.send(bid, self.degaf_telebirr, proof="CHQ2222222").data
+        self.assertEqual((second["status"], second["try_number"], second["tries_left"]), ("failed", 2, 0))
+        with mock.patch("apps.payments.receipts.requests.request") as call:
+            self.login(self.customer)
+            res = self.client.post("/api/v1/manual-payments/", {"purpose": "booking_fee", "booking": bid,
+                                                                "account": self.degaf_telebirr.id, "proof": "CHQ0FJ403O"},
+                                   format="multipart", HTTP_ACCEPT_LANGUAGE="en")
+        call.assert_not_called()
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("Please pay with Chapa", res.data["detail"])
+        opts = self.options(bid)
+        self.assertEqual((opts["tries_used"], opts["tries_left"], opts["open_payment"]), (2, 0, None))
+        self.assertEqual(ManualPayment.objects.filter(booking_id=bid).count(), 2)
+        # The first try's card says no tries are left either.
+        self.assertEqual(self.client.get(f"/api/v1/manual-payments/{first['id']}/").data["tries_left"], 0)
+
+    @override_settings(**KEY)
+    def test_unreadable_picture_is_refused(self, _get):
+        bid = self.accepted()
+        png = SimpleUploadedFile("cat.png", b"\x89PNG\r\n\x1a\n" + b"2" * 200, content_type="image/png")
+        bad = FakeRes(502, {"error": {"code": "detection_failed", "message": "No receipt found in the image"}})
+        with mock.patch("apps.payments.receipts.requests.request", return_value=bad):
+            res = self.send(bid, self.degaf_telebirr, file=png)
+        self.assertEqual((res.data["status"], res.data["checks"][0]["key"], res.data["tries_left"]), ("failed", "readable", 1))
+
+    # ------------------------------------------------------------------ slow bank: "Pending", then the answer
+    @override_settings(**KEY, LINKS_ET_WEBHOOK_SECRET="whsec_test")
+    def test_slow_screenshot_is_pending_and_the_webhook_brings_the_answer(self, _get):
+        bid = self.accepted()
+        png = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"1" * 200, content_type="image/png")
+        calls = []
+
+        def slow(method, url, json=None, headers=None, **kw):
+            calls.append((url, json, kw.get("timeout")))
+            raise requests.ReadTimeout("no answer in time")
+
+        with mock.patch("apps.payments.receipts.requests.request", side_effect=slow):
+            res = self.send(bid, self.degaf_telebirr, file=png, secure=True)
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual((res.data["status"], res.data["try_number"], res.data["tries_left"]), ("checking", 1, 1))
+        mp = ManualPayment.objects.get(pk=res.data["id"])
+        url, body, timeout = calls[0]
+        self.assertEqual((url, timeout), ("https://links.test/api/verify-image", 25))
+        hook = body["webhookUrl"]
+        self.assertTrue(hook.startswith(f"https://testserver/api/v1/payments/links-et/webhook/?mp={mp.id}&token="))
+
+        # links.et finishes later and sends the answer, signed, to the webhook.
+        good = receipt()
+        event = {"id": "evt_1", "type": "image.completed", "createdAt": "2026-12-15T10:00:00Z",
+                 "data": {"upstream": {"result": good}, "receiverCheck": good["receiverCheck"],
+                          "amountCheck": good["amountCheck"]}}
+        raw = json.dumps(event).encode()
+        path = hook.replace("https://testserver", "")
+        self.assertEqual(self.hook(path, raw, secret="whsec_wrong").status_code, 401)
+        self.assertEqual(self.hook(path.replace("token=", "token=0"), raw).status_code, 404)
+        self.assertEqual(ManualPayment.objects.get(pk=mp.id).status, "checking")
+        self.assertEqual(self.hook(path, raw).status_code, 200)
+        self.assertEqual(ManualPayment.objects.get(pk=mp.id).status, "verified")
+        title = localized(user_language(self.customer), "Receipt verified")  # they may have left the screen
+        self.assertEqual(Notification.objects.filter(recipient=self.customer, title=title).count(), 1)
+        self.assertEqual(self.hook(path, raw).status_code, 200)  # delivered twice: applied once
+        self.assertEqual(Notification.objects.filter(recipient=self.customer, title=title).count(), 1)
+
+    @override_settings(**KEY)
+    def test_pending_answer_is_collected_with_the_same_key(self, _get):
+        bid = self.accepted()
+        png = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"3" * 200, content_type="image/png")
+        good = receipt()
+        answers = [requests.ReadTimeout("slow"),
+                   FakeRes(200, {"upstream": {"result": good}, "receiverCheck": good["receiverCheck"],
+                                 "amountCheck": good["amountCheck"]})]
+        calls = []
+
+        def fake(method, url, json=None, headers=None, **kw):
+            calls.append((url, headers["Idempotency-Key"], json))
+            answer = answers.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        with mock.patch("apps.payments.receipts.requests.request", side_effect=fake):
+            res = self.send(bid, self.degaf_telebirr, file=png)
+            self.assertEqual(res.data["status"], "checking")
+            mp = ManualPayment.objects.get(pk=res.data["id"])
+            self.client.get(f"/api/v1/manual-payments/{mp.id}/")
+            self.assertEqual(len(calls), 1)  # asked a moment ago: not again yet
+            self.age(mp, seconds=40)
+            res = self.client.get(f"/api/v1/manual-payments/{mp.id}/")
+        self.assertEqual(res.data["status"], "verified")
+        # The same call with the same key: links.et answers with the first call's result (no second check).
+        self.assertEqual((calls[1][0], calls[1][1]), (calls[0][0], calls[0][1]))
+        self.assertEqual(calls[1][2]["images"], calls[0][2]["images"])
+
+    @override_settings(**KEY, LINKS_ET_WEBHOOK_SECRET="whsec_test")
+    def test_no_answer_for_10_minutes_goes_to_a_person(self, _get):
+        bid = self.accepted()
+        png = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"4" * 200, content_type="image/png")
+        with mock.patch("apps.payments.receipts.requests.request", side_effect=requests.ReadTimeout("slow")):
+            res = self.send(bid, self.degaf_telebirr, file=png)
+            mp = ManualPayment.objects.get(pk=res.data["id"])
+            self.age(mp, seconds=11 * 60)
+            res = self.client.get(f"/api/v1/manual-payments/{mp.id}/")
+        self.assertEqual(res.data["status"], "review")
+        title = localized(user_language(self.customer), "Receipt waiting for a check")
+        self.assertTrue(Notification.objects.filter(recipient=self.customer, title=title).exists())
+        # A late answer is still used while nobody has confirmed the payment.
+        raw = json.dumps({"id": "evt_9", "type": "image.failed",
+                          "data": {"error": {"code": "detection_failed", "message": "No receipt in the image"}}}).encode()
+        path = manual.webhook_url(mp, "https://testserver").replace("https://testserver", "")
+        self.assertEqual(self.hook(path, raw).status_code, 200)
+        mp.refresh_from_db()
+        self.assertEqual((mp.status, mp.checks[0]["key"]), ("failed", "readable"))
 
     def test_customers_cannot_add_accounts(self, _get):
         self.login(self.customer)
@@ -358,6 +523,35 @@ class ManualPaymentTests(PlatformTestCase):
 
 
 class LinksEtSetupTests(PlatformTestCase):
+
+    def test_answers_are_read_the_same_way_everywhere(self):
+        queued = receipts.interpret(200, {"upstream": {"result": {"processingStatus": "queued", "requestId": "r-7"}}})
+        self.assertEqual((queued["state"], queued["request_id"]), ("queued", "r-7"))  # read, bank still busy
+        busy = receipts.interpret(200, {"processingStatus": "failed", "ok": False,
+                                        "error": {"code": "upstream_timeout", "message": "Bank did not answer"}})
+        self.assertEqual(busy["state"], "error")  # the bank's problem: a person checks, the try isn't wasted
+        fake = receipts.interpret(200, {"processingStatus": "failed", "ok": False,
+                                        "error": {"code": "receipt_not_found", "message": "No such receipt"}})
+        self.assertEqual(fake["state"], "done")  # the customer's problem: evaluated as not genuine
+        self.assertEqual(receipts.interpret(400, {})["state"], "done")
+        self.assertEqual(receipts.interpret(502, {"error": {"code": "detection_failed"}})["code"], "detection_failed")
+
+    def test_webhook_signature(self):
+        body, now = b'{"id":"evt_1"}', 1_700_000_000
+        sig = hmac.new(b"whsec_abc", b"1700000000." + body, hashlib.sha256).hexdigest()
+        self.assertTrue(receipts.signature_ok(body, f"t={now},v1={sig}", "whsec_abc", now=now + 10))
+        self.assertTrue(receipts.signature_ok(body, f"t={now},v1=00ff,v1={sig}", "whsec_abc", now=now))
+        self.assertFalse(receipts.signature_ok(body, f"t={now},v1={sig}", "whsec_other", now=now))
+        self.assertFalse(receipts.signature_ok(body + b" ", f"t={now},v1={sig}", "whsec_abc", now=now))
+        self.assertFalse(receipts.signature_ok(body, f"t={now},v1={sig}", "whsec_abc", now=now + 301))  # too old
+        self.assertFalse(receipts.signature_ok(body, "", "whsec_abc", now=now))
+
+    def test_webhook_address_is_public_https_only(self):
+        mp = ManualPayment(pk=5)
+        self.assertTrue(manual.webhook_url(mp, "https://degaf.vercel.app/").startswith(
+            "https://degaf.vercel.app/api/v1/payments/links-et/webhook/?mp=5&token="))
+        for site in ("http://degaf.vercel.app", "https://localhost:8000", "https://192.168.1.4", "https://127.0.0.1", ""):
+            self.assertEqual(manual.webhook_url(mp, site), "", site)
     """The key as pasted into Vercel, and the console's "Test links.et" button."""
 
     @override_settings(LINKS_ET_API_KEY=" vk_live_abc123\n")

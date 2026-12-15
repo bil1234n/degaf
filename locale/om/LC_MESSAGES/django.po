@@ -859,6 +859,39 @@ msgstr "%(who)s kaffaltii keessan kan %(amount)s mirkaneessuu hin dandeenye: %(r
 msgid "Unknown payment."
 msgstr "Kaffaltii hin beekamne."
 
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. Please pay with Chapa."
+msgstr "%(who)s kaffaltii keessan kan %(amount)s mirkaneessuu hin dandeenye: %(reason)s. Maaloo Chapa’n kaffalaa."
+
+msgid "You've used all %(max)s tries to send a receipt for this payment. Please pay with Chapa."
+msgstr "Kaffaltii kanaaf nagahee erguuf yaaliiwwan %(max)s hunda fayyadamtaniittu. Maaloo Chapa’n kaffalaa."
+
+msgid "You already sent this receipt and it didn't pass the check. Send the receipt of your payment to the account shown."
+msgstr "Nagahee kana duraan ergitaniittu; mirkaneessa hin darbne. Nagahee kaffaltii herrega agarsiifametti raawwattanii ergaa."
+
+msgid "Only Degaf staff can check this payment with the bank again."
+msgstr "Kaffaltii kana baankii waliin irra deebi’anii mirkaneessuu kan danda’an hojjettoota Degaf qofa."
+
+msgid "Receipt verified"
+msgstr "Nagaheen mirkanaa’eera"
+
+msgid "The bank confirmed your transfer of %(amount)s. %(name)s will confirm it soon."
+msgstr "Baankiin dabarsa keessan kan %(amount)s mirkaneesseera. %(name)s yeroo dhihootti ni mirkaneessa."
+
+msgid "Receipt waiting for a check"
+msgstr "Nagaheen mirkaneessa eegaa jira"
+
+msgid "We couldn't check your transfer of %(amount)s automatically. %(name)s will check the account and confirm."
+msgstr "Dabarsa keessan kan %(amount)s ofumaan mirkaneessuu hin dandeenye. %(name)s herrega ilaalee ni mirkaneessa."
+
+msgid "Receipt not accepted"
+msgstr "Nagaheen hin fudhatamne"
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Send the right receipt (tries left: %(left)s)."
+msgstr "Nagaheen keessan kan %(amount)s mirkaneessa baankii hin darbne. Nagahee sirrii ergaa (yaaliiwwan hafan: %(left)s)."
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Please pay with Chapa."
+msgstr "Nagaheen keessan kan %(amount)s mirkaneessa baankii hin darbne. Maaloo Chapa’n kaffalaa."
+
 msgid "Paying by transfer is turned off. Please use Chapa."
 msgstr "Dabarsaan kaffaluun cufameera. Maaloo Chapa fayyadamaa."
 

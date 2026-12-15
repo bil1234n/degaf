@@ -1,3 +1,4 @@
+import hmac
 import json
 import logging
 
@@ -19,7 +20,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from apps.bookings.models import Booking
 from apps.memberships.models import Subscription
 
-from . import chapa, manual, services
+from . import chapa, manual, receipts, services
 from .models import ManualPayment, Payment, PaymentAccount
 from .serializers import (CheckoutSerializer, ManualOptionsSerializer, ManualPaymentSerializer,
                           ManualPaymentSubmitSerializer, PaymentAccountSerializer, PaymentSerializer)
@@ -118,6 +119,27 @@ def chapa_webhook(request):
     return HttpResponse(status=200)
 
 
+@csrf_exempt
+@require_POST
+def links_et_webhook(request):
+    """links.et sends a receipt check's result here – also when our own call stopped waiting for it.
+
+    The address carries the payment and a token only we can make; the body must carry links.et's signature."""
+    mp_id, token = request.GET.get("mp", ""), request.GET.get("token", "")
+    if not (mp_id.isdigit() and hmac.compare_digest(token.encode(), manual.webhook_token(int(mp_id)).encode())):
+        return HttpResponse(status=404)
+    if not receipts.valid_webhook(request.body, request.headers.get("Links-Signature", "")):
+        logger.warning("Rejected links.et webhook with an invalid signature (payment %s)", mp_id)
+        return HttpResponse(status=401)
+    try:
+        event = json.loads(request.body or b"{}")
+    except ValueError:
+        return HttpResponse(status=400)
+    if isinstance(event, dict):
+        manual.apply_webhook(int(mp_id), event)
+    return HttpResponse(status=200)
+
+
 def payment_return(request, tx_ref):
     """Page the customer lands on after the Chapa checkout."""
     payment = get_object_or_404(Payment.objects.select_related("booking", "subscription__plan", "user"), tx_ref=tx_ref)
@@ -169,7 +191,9 @@ class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, vie
     GET  /manual-payments/?booking=12   payments of a booking (as payer or receiver)
     POST /manual-payments/{id}/confirm/   the receiver: "I received it"  (Degaf staff for booking fees)
     POST /manual-payments/{id}/reject/    the receiver: "Not received" + reason
-    POST /manual-payments/{id}/recheck/   check with the bank again
+    POST /manual-payments/{id}/recheck/   while "Pending": ask for the bank's answer (staff: check again)
+
+    A customer may send proof at most MANUAL_PAYMENT_MAX_TRIES times (2) per payment; then only Chapa.
     """
 
     serializer_class = ManualPaymentSerializer
@@ -191,7 +215,7 @@ class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, vie
     def list(self, request, *args, **kwargs):
         qs = self.filter_queryset(self.get_queryset())
         for mp in qs.filter(status=ManualPayment.Status.CHECKING)[:3]:
-            manual.refresh(mp)  # the bank was still busy: ask again
+            manual.refresh(mp, slow=False)  # the bank was still busy: ask again (quick questions only)
         return super().list(request, *args, **kwargs)
 
     def retrieve(self, request, *args, **kwargs):
@@ -206,7 +230,7 @@ class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, vie
         booking, subscription = _manual_target(request, data)
         mp = manual.submit(request.user, data["purpose"], data["account"], proof_text=data.get("proof", ""),
                            receipt_url=data.get("receipt_url", ""), file=data.get("file"), note=data.get("note", ""),
-                           booking=booking, subscription=subscription)
+                           booking=booking, subscription=subscription, site=services.public_url(request))
         return Response(self.get_serializer(mp).data, status=201)
 
     @extend_schema(responses={200: ManualOptionsSerializer})
@@ -232,7 +256,7 @@ class ManualPaymentViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, vie
 
     @action(detail=True, methods=["post"])
     def recheck(self, request, pk=None):
-        mp = manual.recheck(self.get_object(), request.user)
+        mp = manual.recheck(self.get_object(), request.user, site=services.public_url(request))
         return Response(self.get_serializer(mp).data)
 
 

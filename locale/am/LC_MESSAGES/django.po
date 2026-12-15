@@ -3913,6 +3913,39 @@ msgstr "%(who)s የ%(amount)s ክፍያዎን ማረጋገጥ አልቻሉም፦
 msgid "Unknown payment."
 msgstr "ያልታወቀ ክፍያ።"
 
+msgid "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. Please pay with Chapa."
+msgstr "%(who)s የ%(amount)s ክፍያዎን ማረጋገጥ አልቻሉም፦ %(reason)s። እባክዎ በቻፓ ይክፈሉ።"
+
+msgid "You've used all %(max)s tries to send a receipt for this payment. Please pay with Chapa."
+msgstr "ለዚህ ክፍያ ደረሰኝ ለመላክ ያለዎትን %(max)s ሙከራዎች በሙሉ ተጠቅመዋል። እባክዎ በቻፓ ይክፈሉ።"
+
+msgid "You already sent this receipt and it didn't pass the check. Send the receipt of your payment to the account shown."
+msgstr "ይህን ደረሰኝ አስቀድመው ልከውታል፤ ማረጋገጫውን አላለፈም። ወደሚታየው ሂሳብ የከፈሉበትን ደረሰኝ ይላኩ።"
+
+msgid "Only Degaf staff can check this payment with the bank again."
+msgstr "ይህን ክፍያ ከባንኩ ጋር እንደገና ማረጋገጥ የሚችሉት የደጋፍ ሠራተኞች ብቻ ናቸው።"
+
+msgid "Receipt verified"
+msgstr "ደረሰኙ ተረጋግጧል"
+
+msgid "The bank confirmed your transfer of %(amount)s. %(name)s will confirm it soon."
+msgstr "ባንኩ የ%(amount)s ዝውውርዎን አረጋግጧል። %(name)s ገንዘቡ መድረሱን በቅርቡ ያረጋግጣሉ።"
+
+msgid "Receipt waiting for a check"
+msgstr "ደረሰኙ ማረጋገጫ በመጠባበቅ ላይ ነው"
+
+msgid "We couldn't check your transfer of %(amount)s automatically. %(name)s will check the account and confirm."
+msgstr "የ%(amount)s ዝውውርዎን በራስ-ሰር ማረጋገጥ አልቻልንም። %(name)s ሂሳቡን አይተው ያረጋግጣሉ።"
+
+msgid "Receipt not accepted"
+msgstr "ደረሰኙ ተቀባይነት አላገኘም"
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Send the right receipt (tries left: %(left)s)."
+msgstr "የ%(amount)s ደረሰኝዎ የባንክ ማረጋገጫውን አላለፈም። ትክክለኛውን ደረሰኝ ይላኩ (የቀሩ ሙከራዎች፦ %(left)s)።"
+
+msgid "Your receipt for %(amount)s didn't pass the bank check. Please pay with Chapa."
+msgstr "የ%(amount)s ደረሰኝዎ የባንክ ማረጋገጫውን አላለፈም። እባክዎ በቻፓ ይክፈሉ።"
+
 msgid "Paying by transfer is turned off. Please use Chapa."
 msgstr "በዝውውር መክፈል ተዘግቷል። እባክዎ ቻፓን ይጠቀሙ።"
 

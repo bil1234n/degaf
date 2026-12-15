@@ -352,7 +352,7 @@ def manual_payment_action(request, pk, action):
             manual.reject(mp, request.user, request.POST.get("reason", ""))
             messages.success(request, _("Payment rejected. The customer was told why."))
         elif action == "recheck":
-            mp = manual.recheck(mp, request.user)
+            mp = manual.recheck(mp, request.user, site=request.build_absolute_uri("/").rstrip("/"))
             messages.info(request, _("Checked again: %(s)s") % {"s": mp.get_status_display()})
     except Exception as exc:  # noqa: BLE001
         _error(request, exc)

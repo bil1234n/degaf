@@ -257,6 +257,14 @@ CHAPA_TEST_MODE = env.bool("CHAPA_TEST_MODE", default=DEBUG)
 LINKS_ET_API_KEY = env("LINKS_ET_API_KEY", default="").strip()
 LINKS_ET_URL = env("LINKS_ET_URL", default="https://links.et").strip()
 LINKS_ET_WAIT_MS = env.int("LINKS_ET_WAIT_MS", default=8000)
+# A screenshot is first read by links.et's AI, then the bank is asked: wait this long (seconds) for that answer.
+# A slower answer isn't lost: the payment shows "Pending" and links.et sends the result to our webhook.
+LINKS_ET_IMAGE_TIMEOUT = env.int("LINKS_ET_IMAGE_TIMEOUT", default=25)
+# Signing secret of links.et webhooks (whsec_…, links.et → Webhooks). Optional: without it the server fetches it
+# from links.et with the API key.
+LINKS_ET_WEBHOOK_SECRET = env("LINKS_ET_WEBHOOK_SECRET", default="").strip()
+# Receipts a customer may send for one payment (each one costs a bank check). After that: Chapa only.
+MANUAL_PAYMENT_MAX_TRIES = env.int("MANUAL_PAYMENT_MAX_TRIES", default=2)
 
 # ---------------------------------------------------------------------------
 # Place search for the map picker (see apps/core/places.py); empty URL turns a service off

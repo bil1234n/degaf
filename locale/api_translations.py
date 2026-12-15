@@ -400,6 +400,54 @@ MESSAGES = {
         "تعذّر على %(who)s تأكيد دفعتك البالغة %(amount)s: %(reason)s. يمكنك إرسال الإثبات مرة أخرى.",
     ),
     "Unknown payment.": ("ያልታወቀ ክፍያ።", "Kaffaltii hin beekamne.", "دفعة غير معروفة."),
+    "%(who)s couldn't confirm your %(amount)s payment: %(reason)s. Please pay with Chapa.": (
+        "%(who)s የ%(amount)s ክፍያዎን ማረጋገጥ አልቻሉም፦ %(reason)s። እባክዎ በቻፓ ይክፈሉ።",
+        "%(who)s kaffaltii keessan kan %(amount)s mirkaneessuu hin dandeenye: %(reason)s. Maaloo Chapa’n kaffalaa.",
+        "تعذّر على %(who)s تأكيد دفعتك البالغة %(amount)s: %(reason)s. يرجى الدفع عبر Chapa.",
+    ),
+    "You've used all %(max)s tries to send a receipt for this payment. Please pay with Chapa.": (
+        "ለዚህ ክፍያ ደረሰኝ ለመላክ ያለዎትን %(max)s ሙከራዎች በሙሉ ተጠቅመዋል። እባክዎ በቻፓ ይክፈሉ።",
+        "Kaffaltii kanaaf nagahee erguuf yaaliiwwan %(max)s hunda fayyadamtaniittu. Maaloo Chapa’n kaffalaa.",
+        "لقد استخدمت جميع المحاولات (%(max)s) لإرسال إيصال لهذه الدفعة. يرجى الدفع عبر Chapa.",
+    ),
+    "You already sent this receipt and it didn't pass the check. Send the receipt of your payment to the account "
+    "shown.": (
+        "ይህን ደረሰኝ አስቀድመው ልከውታል፤ ማረጋገጫውን አላለፈም። ወደሚታየው ሂሳብ የከፈሉበትን ደረሰኝ ይላኩ።",
+        "Nagahee kana duraan ergitaniittu; mirkaneessa hin darbne. Nagahee kaffaltii herrega agarsiifametti "
+        "raawwattanii ergaa.",
+        "لقد أرسلت هذا الإيصال من قبل ولم يجتز التحقق. أرسل إيصال الدفعة التي حوّلتها إلى الحساب المعروض.",
+    ),
+    "Only Degaf staff can check this payment with the bank again.": (
+        "ይህን ክፍያ ከባንኩ ጋር እንደገና ማረጋገጥ የሚችሉት የደጋፍ ሠራተኞች ብቻ ናቸው።",
+        "Kaffaltii kana baankii waliin irra deebi’anii mirkaneessuu kan danda’an hojjettoota Degaf qofa.",
+        "يمكن لموظفي Degaf فقط إعادة التحقق من هذه الدفعة مع البنك.",
+    ),
+    "Receipt verified": ("ደረሰኙ ተረጋግጧል", "Nagaheen mirkanaa’eera", "تم التحقق من الإيصال"),
+    "The bank confirmed your transfer of %(amount)s. %(name)s will confirm it soon.": (
+        "ባንኩ የ%(amount)s ዝውውርዎን አረጋግጧል። %(name)s ገንዘቡ መድረሱን በቅርቡ ያረጋግጣሉ።",
+        "Baankiin dabarsa keessan kan %(amount)s mirkaneesseera. %(name)s yeroo dhihootti ni mirkaneessa.",
+        "أكّد البنك تحويلك البالغ %(amount)s. سيؤكد %(name)s استلامه قريبًا.",
+    ),
+    "Receipt waiting for a check": ("ደረሰኙ ማረጋገጫ በመጠባበቅ ላይ ነው", "Nagaheen mirkaneessa eegaa jira",
+                                    "الإيصال بانتظار التحقق"),
+    "We couldn't check your transfer of %(amount)s automatically. %(name)s will check the account and confirm.": (
+        "የ%(amount)s ዝውውርዎን በራስ-ሰር ማረጋገጥ አልቻልንም። %(name)s ሂሳቡን አይተው ያረጋግጣሉ።",
+        "Dabarsa keessan kan %(amount)s ofumaan mirkaneessuu hin dandeenye. %(name)s herrega ilaalee ni "
+        "mirkaneessa.",
+        "تعذّر علينا التحقق من تحويلك البالغ %(amount)s تلقائيًا. سيتحقق %(name)s من الحساب ثم يؤكد.",
+    ),
+    "Receipt not accepted": ("ደረሰኙ ተቀባይነት አላገኘም", "Nagaheen hin fudhatamne", "لم يتم قبول الإيصال"),
+    "Your receipt for %(amount)s didn't pass the bank check. Send the right receipt (tries left: %(left)s).": (
+        "የ%(amount)s ደረሰኝዎ የባንክ ማረጋገጫውን አላለፈም። ትክክለኛውን ደረሰኝ ይላኩ (የቀሩ ሙከራዎች፦ %(left)s)።",
+        "Nagaheen keessan kan %(amount)s mirkaneessa baankii hin darbne. Nagahee sirrii ergaa (yaaliiwwan hafan: "
+        "%(left)s).",
+        "لم يجتز إيصالك البالغ %(amount)s تحقق البنك. أرسل الإيصال الصحيح (المحاولات المتبقية: %(left)s).",
+    ),
+    "Your receipt for %(amount)s didn't pass the bank check. Please pay with Chapa.": (
+        "የ%(amount)s ደረሰኝዎ የባንክ ማረጋገጫውን አላለፈም። እባክዎ በቻፓ ይክፈሉ።",
+        "Nagaheen keessan kan %(amount)s mirkaneessa baankii hin darbne. Maaloo Chapa’n kaffalaa.",
+        "لم يجتز إيصالك البالغ %(amount)s تحقق البنك. يرجى الدفع عبر Chapa.",
+    ),
     "Paying by transfer is turned off. Please use Chapa.": (
         "በዝውውር መክፈል ተዘግቷል። እባክዎ ቻፓን ይጠቀሙ።",
         "Dabarsaan kaffaluun cufameera. Maaloo Chapa fayyadamaa.",
