@@ -27,7 +27,8 @@ from .models import ManualPayment, Payment, PaymentAccount
 logger = logging.getLogger(__name__)
 P = Payment.Purpose
 MS = ManualPayment.Status
-MAX_FILE_BYTES = 10 * 1024 * 1024
+# Vercel refuses request bodies over 4.5 MB, so files stay under 4 MB (the app shrinks screenshots well below).
+MAX_FILE_BYTES = 4 * 1024 * 1024
 POLL_EVERY = timedelta(seconds=3)
 
 
@@ -151,7 +152,7 @@ def submit(user, purpose, account_id, proof_text="", receipt_url="", file=None, 
     file_kind, file_hash, pdf_text = "", "", ""
     if file is not None:
         if file.size > MAX_FILE_BYTES:
-            raise ValidationError({"file": "The file is too big (10 MB at most)."})
+            raise ValidationError({"file": "The file is too big (4 MB at most). Send a screenshot instead."})
         file_kind, ext = _file_kind(file)
         if not file_kind:
             raise ValidationError({"file": "Send a screenshot (JPG or PNG) or a PDF receipt."})

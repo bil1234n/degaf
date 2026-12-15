@@ -5,6 +5,7 @@ from datetime import timedelta
 from decimal import Decimal
 from unittest import mock
 
+import requests
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
@@ -202,6 +203,25 @@ class ManualPaymentTests(PlatformTestCase):
         self.assertEqual(res.status_code, 201, res.data)
         self.assertEqual((res.data["file_kind"], res.data["reference"]), ("pdf", "FT24999XYZ12"))
 
+    def test_receipt_alone_is_enough(self, _get):
+        # No reference typed: the screenshot (or a PDF without a readable reference) goes to a person, who confirms.
+        bid = self.accepted()
+        png = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"0" * 200, content_type="image/png")
+        res = self.send(bid, self.degaf_cbe, file=png)
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual((res.data["status"], res.data["file_kind"], res.data["reference"]), ("review", "image", ""))
+        self.assertTrue(res.data["receipt_file_url"])
+        self.login(self.staff)
+        res = self.client.post(f"/api/v1/manual-payments/{res.data['id']}/confirm/")
+        self.assertEqual(res.data["status"], "confirmed")
+        self.assertEqual(Booking.objects.get(pk=bid).fee_status, "paid")
+
+        other = self.accepted()
+        pdf = SimpleUploadedFile("receipt.pdf", minimal_pdf("Thank you for banking with us"), content_type="application/pdf")
+        res = self.send(other, self.degaf_cbe, file=pdf)
+        self.assertEqual(res.status_code, 201, res.data)
+        self.assertEqual((res.data["status"], res.data["file_kind"], res.data["reference"]), ("review", "pdf", ""))
+
     # ------------------------------------------------------------------ job price → the professional
     @override_settings(**KEY)
     def test_job_paid_to_professional_confirmed_by_professional(self, _get):
@@ -252,6 +272,14 @@ class ManualPaymentTests(PlatformTestCase):
         self.assertFalse(Payment.objects.filter(booking=booking, purpose="booking").exists())  # not Degaf's money
 
     # ------------------------------------------------------------------ safety
+    def test_file_over_4mb_is_refused(self, _get):
+        # Vercel refuses request bodies over 4.5 MB, so the limit is 4 MB with a clear message.
+        bid = self.accepted()
+        big = SimpleUploadedFile("shot.png", b"\x89PNG\r\n\x1a\n" + b"0" * (4 * 1024 * 1024), content_type="image/png")
+        res = self.send(bid, self.degaf_cbe, file=big)
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("4 MB", str(res.data))
+
     def test_only_real_screenshots_and_pdfs_are_stored(self, _get):
         bid = self.accepted()
         svg = SimpleUploadedFile("receipt.png", b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script>'
@@ -325,6 +353,51 @@ class ManualPaymentTests(PlatformTestCase):
         self.commission(allow_manual_payments=False)
         res = self.send(bid, self.degaf_cbe, proof="FT24123ABCD9")
         self.assertEqual(res.status_code, 400)
+
+
+class LinksEtSetupTests(PlatformTestCase):
+    """The key as pasted into Vercel, and the console's "Test links.et" button."""
+
+    @override_settings(LINKS_ET_API_KEY=" vk_live_abc123\n")
+    def test_key_with_space_or_line_break_still_works(self):
+        self.assertEqual(receipts.LinksEt().key, "vk_live_abc123")
+        self.assertTrue(receipts.configured())
+
+    @override_settings(LINKS_ET_API_KEY="")
+    def test_no_key(self):
+        ok, message = receipts.check_connection()
+        self.assertFalse(ok)
+        self.assertIn("redeploy", message)
+
+    @override_settings(LINKS_ET_API_KEY="vk_live_abc123", LINKS_ET_URL="https://links.test")
+    def test_connection_answers(self):
+        with mock.patch("apps.payments.receipts.requests.post", return_value=FakeRes(400, {"error": {"code": "bad_request"}})) as call:
+            self.assertEqual(receipts.check_connection()[0], True)  # key accepted, the empty request refused
+        self.assertEqual(call.call_args.kwargs["json"], {})  # no receipt sent: no bank asked, nothing counted
+        self.assertEqual(call.call_args.kwargs["headers"]["x-api-key"], "vk_live_abc123")
+        with mock.patch("apps.payments.receipts.requests.post", return_value=FakeRes(401, {"error": {"code": "invalid_key"}})):
+            ok, message = receipts.check_connection()
+        self.assertFalse(ok)
+        self.assertIn("refused the key", message)
+        with mock.patch("apps.payments.receipts.requests.post", side_effect=requests.ConnectionError()):
+            ok, message = receipts.check_connection()
+        self.assertFalse(ok)
+        self.assertIn("can't reach links.et", message)
+
+    @override_settings(LINKS_ET_API_KEY="vk_live_abc123", LINKS_ET_URL="https://links.test")
+    def test_console_button(self):
+        from django.test import Client
+
+        staff = User.objects.create_user(phone="+251900000019", password="x", first_name="Admin",
+                                         role=User.Role.ADMIN, is_staff=True)
+        web = Client()
+        web.force_login(staff)
+        page = web.get("/console/manual-payments/")
+        self.assertContains(page, "vk_live_abc123")
+        self.assertContains(page, "Test links.et")
+        with mock.patch("apps.payments.receipts.requests.post", return_value=FakeRes(400, {})):
+            res = web.post("/console/manual-payments/test-links/", follow=True)
+        self.assertContains(res, "links.et accepted the key")
 
 
 class ExtractTests(PlatformTestCase):

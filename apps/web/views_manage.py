@@ -305,6 +305,7 @@ def manual_payments(request):
         "page_obj": paginate(request, qs), "tab": tab, "tabs": tabs, "q": q,
         "accounts": PaymentAccount.objects.filter(owner__isnull=True), "account_form": PaymentAccountForm(),
         "checker_ready": receipts.configured(),
+        "checker_key": receipts.api_key()[:14],
         "enabled": booking_services.BookingSettings.load().allow_manual_payments,
     })
 
@@ -323,6 +324,17 @@ def manual_payment_detail(request, pk):
         "mp": mp, "others": others, "lx": (mp.verification or {}).get("links_et") or {},
         "receipt": ((mp.verification or {}).get("links_et") or {}).get("receipt") or {},
     })
+
+
+@staff_required
+@require_POST
+def manual_payments_test_links(request):
+    """Ask links.et whether it accepts this server's key (no receipt is sent)."""
+    from apps.payments import receipts
+
+    ok, message = receipts.check_connection()
+    (messages.success if ok else messages.error)(request, message)
+    return redirect("console:manual-payments")
 
 
 @staff_required

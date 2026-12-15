@@ -51,8 +51,12 @@ TOKEN_RE = re.compile(r"\b[A-Z0-9][A-Z0-9-]{5,40}\b", re.I)
 OK_STATUSES = {"", "completed", "complete", "success", "successful", "approved", "paid", "settled"}
 
 
+def api_key():
+    return (getattr(settings, "LINKS_ET_API_KEY", "") or "").strip()
+
+
 def configured():
-    return bool(getattr(settings, "LINKS_ET_API_KEY", ""))
+    return bool(api_key())
 
 
 def digits(value):
@@ -214,7 +218,7 @@ class LinksEt:
 
     def __init__(self):
         self.base = getattr(settings, "LINKS_ET_URL", "https://links.et").rstrip("/")
-        self.key = getattr(settings, "LINKS_ET_API_KEY", "")
+        self.key = api_key()
         self.wait_ms = int(getattr(settings, "LINKS_ET_WAIT_MS", 8000))
 
     def _headers(self):
@@ -261,6 +265,31 @@ class LinksEt:
 
     def poll(self, request_id):
         return self._call("GET", f"/api/verify/{request_id}")
+
+
+def check_connection():
+    """(ok, message) for the console's "Test links.et" button. Sends an empty request – no receipt, so no bank
+    is asked and nothing counts as a check: links.et answers 401 when it refuses the key, a validation error when
+    it accepts it."""
+    client = LinksEt()
+    if not client.key:
+        return False, "LINKS_ET_API_KEY is not set on this server. Add it to the server settings (on Vercel: " \
+                      "Settings → Environment Variables), then redeploy so the server picks it up."
+    try:
+        res = requests.post(f"{client.base}/api/verify", json={}, headers=client._headers(), timeout=15)
+    except requests.RequestException as exc:
+        return False, f"This server can't reach links.et ({exc.__class__.__name__}). Try again in a minute."
+    try:
+        err = (res.json() or {}).get("error")
+    except ValueError:
+        err = None
+    code = err.get("code", "") if isinstance(err, dict) else ""
+    if res.status_code in (401, 403):
+        return False, f"links.et refused the key ({res.status_code} {code}".strip() + "). Copy it again from " \
+                      "links.et → Your keys (no spaces or line breaks), save it and redeploy."
+    if res.status_code >= 500:
+        return False, f"links.et is having problems right now ({res.status_code}). Try again later."
+    return True, f"links.et accepted the key {client.key[:14]}… – receipts are checked automatically."
 
 
 def image_base64(file_obj, max_bytes=3_600_000):

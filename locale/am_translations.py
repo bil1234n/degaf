@@ -1153,4 +1153,7 @@ TR = {
     "Use digits only (account number, or phone number for a wallet).": "ቁጥሮችን ብቻ ይጠቀሙ (የሂሳብ ቁጥር ወይም ለዋሌት የስልክ ቁጥር)።",
     "Enter the bank's name.": "የባንኩን ስም ያስገቡ።",
     "Not a bank's receipt site – don't open it unless you trust it.": "የባንክ ደረሰኝ ድረ-ገጽ አይደለም – ካላመኑት አይክፈቱት።",
+    "The automatic bank check is on (links.et key <code>%(key)s…</code>).": "አውቶማቲክ የባንክ ማረጋገጫ በርቷል (links.et ቁልፍ <code>%(key)s…</code>)።",
+    "Test links.et": "links.etን ሞክር",
+    "The automatic bank check is off, so every receipt waits here for a person. Create a free key at <a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a>, add <code>LINKS_ET_API_KEY</code> to the server settings (on Vercel: Settings → Environment Variables) and redeploy – a new key only reaches the server with the next deployment.": "አውቶማቲክ የባንክ ማረጋገጫ ጠፍቷል፣ ስለዚህ እያንዳንዱ ደረሰኝ እዚህ ሰው እስኪያረጋግጠው ይጠብቃል። በ<a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a> ነፃ ቁልፍ ይፍጠሩ፣ <code>LINKS_ET_API_KEY</code>ን በሰርቨሩ ቅንብሮች ውስጥ ያክሉ (በVercel: Settings → Environment Variables) እና እንደገና ያሰማሩ (redeploy) – አዲስ ቁልፍ ሰርቨሩ ላይ የሚደርሰው በሚቀጥለው ማሰማራት ብቻ ነው።",
 }

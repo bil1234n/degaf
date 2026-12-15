@@ -41,6 +41,7 @@ console = ([
     path("plans/new/", m.plan_form, name="plan-new"),
     path("plans/<int:pk>/", m.plan_form, name="plan-edit"),
     path("manual-payments/", m.manual_payments, name="manual-payments"),
+    path("manual-payments/test-links/", m.manual_payments_test_links, name="manual-payments-test-links"),
     path("manual-payments/<int:pk>/", m.manual_payment_detail, name="manual-payment"),
     path("manual-payments/<int:pk>/<str:action>/", m.manual_payment_action, name="manual-payment-action"),
     path("payment-accounts/add/", m.payment_account_save, name="payment-account-add"),

@@ -3294,3 +3294,12 @@ msgstr "የባንኩን ስም ያስገቡ።"
 
 msgid "Not a bank's receipt site – don't open it unless you trust it."
 msgstr "የባንክ ደረሰኝ ድረ-ገጽ አይደለም – ካላመኑት አይክፈቱት።"
+
+msgid "The automatic bank check is on (links.et key <code>%(key)s…</code>)."
+msgstr "አውቶማቲክ የባንክ ማረጋገጫ በርቷል (links.et ቁልፍ <code>%(key)s…</code>)።"
+
+msgid "Test links.et"
+msgstr "links.etን ሞክር"
+
+msgid "The automatic bank check is off, so every receipt waits here for a person. Create a free key at <a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a>, add <code>LINKS_ET_API_KEY</code> to the server settings (on Vercel: Settings → Environment Variables) and redeploy – a new key only reaches the server with the next deployment."
+msgstr "አውቶማቲክ የባንክ ማረጋገጫ ጠፍቷል፣ ስለዚህ እያንዳንዱ ደረሰኝ እዚህ ሰው እስኪያረጋግጠው ይጠብቃል። በ<a class=\"link\" href=\"https://links.et/signup\" target=\"_blank\" rel=\"noopener\">links.et</a> ነፃ ቁልፍ ይፍጠሩ፣ <code>LINKS_ET_API_KEY</code>ን በሰርቨሩ ቅንብሮች ውስጥ ያክሉ (በVercel: Settings → Environment Variables) እና እንደገና ያሰማሩ (redeploy) – አዲስ ቁልፍ ሰርቨሩ ላይ የሚደርሰው በሚቀጥለው ማሰማራት ብቻ ነው።"

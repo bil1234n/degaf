@@ -252,8 +252,9 @@ CHAPA_TEST_MODE = env.bool("CHAPA_TEST_MODE", default=DEBUG)
 # Manual payments (transfer + receipt): checked with the bank through links.et (https://links.et).
 # Without a key every transfer waits for a person to check it (console → Manual payments).
 # ---------------------------------------------------------------------------
-LINKS_ET_API_KEY = env("LINKS_ET_API_KEY", default="")
-LINKS_ET_URL = env("LINKS_ET_URL", default="https://links.et")
+# .strip(): a key pasted with a space or line break (Vercel shows a ⚠ for that) would otherwise be refused.
+LINKS_ET_API_KEY = env("LINKS_ET_API_KEY", default="").strip()
+LINKS_ET_URL = env("LINKS_ET_URL", default="https://links.et").strip()
 LINKS_ET_WAIT_MS = env.int("LINKS_ET_WAIT_MS", default=8000)
 
 # ---------------------------------------------------------------------------
